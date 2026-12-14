@@ -1,5 +1,6 @@
 # End-to-end test of the multi-shop app against a real local Redis.
 # Run: python3 test/e2e.py   (needs redis-server and Playwright's Chromium)
+from urllib.parse import parse_qs, urlparse
 import asyncio, json, os, subprocess, time, urllib.request, datetime
 from playwright.async_api import async_playwright
 
@@ -131,21 +132,28 @@ async def main():
         ok("approval note reaches customer", bk.get("shopMsg") == "5 dk erken gel", bk.get("shopMsg"))
         # login without shop code, and the QR login card
         ok("login with username only (no shop code)", post("/api/auth?action=login", {"username": user0, "password": pass0})[0] == 200)
-        await ow.click("header [data-act=go][data-v=hesap]"); await ow.wait_for_timeout(400)
         await ow.goto(BASE + "/panel"); await ow.wait_for_timeout(800)
-        await ow.click("[data-v=ayar]"); await ow.wait_for_timeout(600); await ow.screenshot(path=OUT + "05a_settings_qr.png")
-        await ow.click("main [data-act=card]"); await ow.wait_for_timeout(1500)
-        ok("login card (QR image) opens", await ow.locator(".sc-ov img").count() == 1)
-        await ow.screenshot(path=OUT + "05b_card_overlay.png")
-        card_png = await ow.evaluate("document.querySelector('.sc-ov img').src")
+        await ow.click("[data-v=ayar]"); await ow.wait_for_timeout(600)
+        ok("kuaför cannot open her own QR card", await ow.locator("[data-act=card]").count() == 0 and (await ow.evaluate("fetch('/api/staff?action=card').then(r => r.status)")) == 403)
+        # the platform admin hands out the card
+        sid = (await ad.evaluate(f"fetch('/api/platform?action=shops').then(r => r.json()).then(j => j.shops.find(x => x.slug === '{slug}').id)"))
+        await ad.evaluate(f"call('userCard', {{id: '{sid}', username: '{user0}'}}).then(d => NextUpCard.show({{...d, url: location.origin + '/panel?k=' + encodeURIComponent(d.token)}}, {{onRenew: () => call('userCard', {{id: '{sid}', username: '{user0}', renew: true}}).then(d2 => {{ document.querySelector('.sc-ov') && document.querySelector('.sc-ov').remove(); return NextUpCard.show({{...d2, url: location.origin + '/panel?k=' + encodeURIComponent(d2.token)}}); }})}}))")
+        await ad.wait_for_timeout(1500)
+        ok("login card (QR image) opens from admin", await ad.locator(".sc-ov img").count() == 1)
+        await ad.screenshot(path=OUT + "05b_card_overlay.png")
+        card_png = await ad.evaluate("document.querySelector('.sc-ov img').src")
         import base64 as _b; open(OUT + "05c_card.png", "wb").write(_b.b64decode(card_png.split(",")[1]))
-        tok = (await ow.evaluate("fetch('/api/staff?action=card').then(r => r.json())"))["token"]
+        tok = parse_qs(urlparse(await ad.evaluate("NextUpCard.parse ? document.querySelector('.sc-ov img') && '' : ''") or "x").query).get("k", [""])[0] or (await ad.evaluate(f"call('userCard', {{id: '{sid}', username: '{user0}'}}).then(d => d.token)"))
         ok("card logs in without password", post("/api/auth?action=card", {"k": tok})[0] == 200 and post("/api/auth?action=card", {"k": tok + "x"})[0] == 401)
         qc, qp = await ctx(); await qp.goto(BASE + "/panel?k=" + tok); await qp.wait_for_timeout(900)
         ok("scanning the card link opens the panel", "Nil Aksoy" in await qp.text_content("header") and "k=" not in qp.url, qp.url)
-        await ow.click(".sc-ov [data-x=renew]"); await ow.click(".sc-ov [data-x=renew]"); await ow.wait_for_timeout(1500)
-        ok("new card cancels the old one", post("/api/auth?action=card", {"k": tok})[0] == 401 and await ow.locator(".sc-ov img").count() == 1)
-        await ow.click(".sc-ov [data-x=close]"); await ow.click("nav [data-v=ajanda]"); await ow.wait_for_timeout(400)
+        gc, gp = await ctx(); await gp.goto(BASE + "/panel"); await gp.wait_for_timeout(700)
+        await gp.click("[data-act=qrLogin]"); await gp.wait_for_timeout(500)
+        await gp.set_input_files(".sc-ov input[type=file]", OUT + "05c_card.png"); await gp.wait_for_timeout(2500)
+        ok("QR login from a gallery photo of the card", "Nil Aksoy" in (await gp.text_content("header") or ""), await gp.text_content("body"))
+        await ad.click(".sc-ov [data-x=renew]"); await ad.click(".sc-ov [data-x=renew]"); await ad.wait_for_timeout(1500)
+        ok("new card cancels the old one", post("/api/auth?action=card", {"k": tok})[0] == 401 and await ad.locator(".sc-ov img").count() == 1)
+        await ad.click(".sc-ov [data-x=close]"); await ow.click("nav [data-v=ajanda]"); await ow.wait_for_timeout(400)
         # 5. owner: reject flow on a second customer, phone booking, block
         d2 = bk["date"]
         st, r2 = post(f"/api/public?shop={slug}&action=book", {"serviceId": "s1", "barberId": "any", "date": d2, "time": "15:00", "name": "Mehmet Kaya", "phone": "05441234567"})

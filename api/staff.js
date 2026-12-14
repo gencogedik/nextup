@@ -15,6 +15,7 @@ export default handle(async (req, res) => {
   const BK = K(S, "bk"), BL = K(S, "bl");
   // QR login card: owner for anyone in the shop, kuaför only for themself
   if (a === "card" && (req.method === "GET" || req.method === "POST")) {
+    if (!u.imp) return fail(res, 403, "QR giriş kartını yönetici verir.");
     const want = String(q.u || (req.method === "POST" ? body(req).u : "") || u.username);
     if (!owner && want !== u.username) return fail(res, 403, "Sadece kendi kartını görebilirsin.");
     if (u.imp && req.method === "POST") return fail(res, 400, "Yönetici modunda kart yenilenemez; yönetim panelinden yap.");

@@ -105,15 +105,23 @@
   async function scan(onToken) {
     style();
     const ov = document.createElement("div"); ov.className = "sc-ov";
-    ov.innerHTML = `<div class="sc-cam"><video playsinline muted></video><div class="sc-frame"></div></div><p class="sc-note">Giriş kartındaki QR kodu çerçevenin içine getir.</p><div class="sc-acts"><button data-x="close">Vazgeç</button></div>`;
+    ov.innerHTML = `<div class="sc-cam"><video playsinline muted></video><div class="sc-frame"></div></div><p class="sc-note">Giriş kartındaki QR kodu çerçevenin içine getir.</p><div class="sc-acts"><button class="y" data-x="pick">Galeriden seç</button><button data-x="close">Vazgeç</button></div><input type="file" accept="image/*" hidden>`;
     document.body.appendChild(ov);
+    const picker = ov.querySelector("input[type=file]");
+    picker.onchange = async () => {
+      const f = picker.files && picker.files[0]; picker.value = ""; if (!f) return;
+      fail("Fotoğraf okunuyor…");
+      const txt = await readImage(f).catch(() => null), tok = txt && parse(txt);
+      if (tok) { close(); onToken(tok); return; }
+      fail(txt ? "Bu bir NextUp giriş kartı değil." : "Bu fotoğrafta QR kod bulunamadı. Kartın tamamı görünen net bir fotoğraf seç.");
+    };
     let stream = null, stop = false;
     const close = () => { stop = true; if (stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); };
-    ov.onclick = (e) => { if (e.target.dataset && e.target.dataset.x === "close") close(); };
+    ov.onclick = (e) => { const x = e.target.dataset && e.target.dataset.x; if (x === "close") close(); if (x === "pick") picker.click(); };
     const fail = (m) => { ov.querySelector(".sc-note").textContent = m; };
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail("Bu tarayıcı kamerayı açamıyor. Kartı telefonun kamera uygulamasıyla okut.");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail("Bu tarayıcı kamerayı açamıyor. Kartın fotoğrafını galeriden seçebilirsin.");
     try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); }
-    catch (e) { return fail("Kamera izni verilmedi. Tarayıcı ayarlarından bu site için kameraya izin ver."); }
+    catch (e) { return fail("Kamera izni verilmedi. Kartın fotoğrafını galeriden seçebilir ya da tarayıcı ayarlarından kameraya izin verebilirsin."); }
     if (stop) return close();
     const v = ov.querySelector("video"); v.srcObject = stream; await v.play().catch(() => {});
     let detect;
@@ -132,6 +140,23 @@
       setTimeout(tick, 180);
     };
     tick();
+  }
+  // reads a QR code from a photo (gallery / screenshot of the card)
+  async function readImage(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      if ("BarcodeDetector" in window) { try { const r = await new BarcodeDetector({ formats: ["qr_code"] }).detect(img); if (r[0]) return r[0].rawValue; } catch (e) {} }
+      await load(CDN_JSQR);
+      for (const max of [1200, 800, 1800]) {
+        const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.naturalWidth * s); cv.height = Math.round(img.naturalHeight * s);
+        const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: "attemptBoth" });
+        if (r && r.data) return r.data;
+      }
+      return null;
+    } finally { URL.revokeObjectURL(url); }
   }
   function parse(txt) {
     try { const u = new URL(txt); const k = u.searchParams.get("k"); if (k) return k; } catch (e) {}

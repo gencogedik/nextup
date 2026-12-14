@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="/assets/fonts.css?v=sq1">
 <link rel="stylesheet" href="/assets/base.css?v=sq3">
-<script src="/assets/card.js?v=sq2" defer></script>
+<script src="/assets/card.js?v=sq3" defer></script>
 <style>
 .or { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: .85rem }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--hair) }
@@ -407,11 +407,11 @@ function bCard(b, i) {
   return `<div class="bc ${b.active ? "" : "off"}"><div class="hd"><span class="av" style="background:${COLORS[i % COLORS.length]}">${esc(ini(b.name))}</span>
       <b>${esc(b.name)}${b.id === me.barberId ? ' <span class="tag mut">Sen</span>' : ""}${b.active ? "" : ' <span class="tag iptal">Gizli</span>'}</b>
       <button class="btn light sm" data-act="editB" data-v="${b.id}" style="grid-row:span 2">${open ? "Kapat" : "Düzenle"}</button>
-      <span class="soft small">${b.title ? esc(b.title) + ", " : ""}${b.step} dakikada bir, ${esc(b.open)}–${esc(b.close)}${b.closed.length ? "<br>İzinli: " + b.closed.map(d => DAYS[d]).join(", ") : ""}<br>${l ? "Giriş: <span class='mono'>" + esc(l.username) + "</span>" + (l.disabled ? " (kapalı)" : "") : "Giriş hesabı yok"}</span>${l && !l.disabled ? `<button class="link small" data-act="card" data-u="${esc(l.username)}" style="grid-column:2;justify-self:start;margin-top:4px">Giriş kartını göster</button>` : ""}</div>
+      <span class="soft small">${b.title ? esc(b.title) + ", " : ""}${b.step} dakikada bir, ${esc(b.open)}–${esc(b.close)}${b.closed.length ? "<br>İzinli: " + b.closed.map(d => DAYS[d]).join(", ") : ""}<br>${l ? "Giriş: <span class='mono'>" + esc(l.username) + "</span>" + (l.disabled ? " (kapalı)" : "") : "Giriş hesabı yok"}</span>${l && !l.disabled ? `${me.imp ? `<button class="link small" data-act="card" data-u="${esc(l.username)}" style="grid-column:2;justify-self:start;margin-top:4px">Giriş kartını göster</button>` : ""}` : ""}</div>
     ${open ? `<form class="line" data-rename="${b.id}" novalidate><label class="fld" for="bn-${b.id}"><span>Ad</span><input id="bn-${b.id}" maxlength="40" value="${esc(b.name)}"></label><button class="btn light sm" type="submit">Adı kaydet</button></form>
       ${vHours(b.id, false, team.barbers)}
       <div class="sec" style="padding-top:6px"><h2 style="font-size:1.2rem">Giriş hesabı</h2>
-        ${l ? `<div class="line"><label class="fld" for="pw-${b.id}"><span>Yeni şifre <span class="soft">(${esc(l.username)})</span></span><input id="pw-${b.id}" type="text" autocomplete="off" placeholder="En az 8 karakter"></label><button class="btn light sm" data-act="resetPw" data-v="${b.id}">Şifreyi değiştir</button><button class="btn sm" data-act="card" data-u="${esc(l.username)}">Giriş kartı</button>
+        ${l ? `<div class="line"><label class="fld" for="pw-${b.id}"><span>Yeni şifre <span class="soft">(${esc(l.username)})</span></span><input id="pw-${b.id}" type="text" autocomplete="off" placeholder="En az 8 karakter"></label><button class="btn light sm" data-act="resetPw" data-v="${b.id}">Şifreyi değiştir</button>${me.imp ? `<button class="btn sm" data-act="card" data-u="${esc(l.username)}">Giriş kartı</button>` : ""}
             ${l.role !== "sahip" ? `<button class="btn light sm" data-act="toggleLogin" data-v="${b.id}" data-d="${l.disabled ? 0 : 1}">${l.disabled ? "Girişi aç" : "Girişi kapat"}</button>` : ""}</div>`
           : `<div class="line"><label class="fld" for="lu-${b.id}"><span>Kullanıcı adı</span><input id="lu-${b.id}" autocapitalize="none" placeholder="kuaför"></label><label class="fld" for="lp-${b.id}"><span>Şifre</span><input id="lp-${b.id}" type="text" value="${genPw()}"></label><button class="btn light sm" data-act="giveLogin" data-v="${b.id}">Giriş hesabı ver</button></div>`}
       </div>
@@ -440,7 +440,7 @@ function vSettings() {
   const opt = (id, v, list) => `<select id="${id}">${list.map(([x, l]) => `<option value="${x}" ${+v === x ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const link = location.origin + "/" + shopSlug;
   return `<div class="ph"><div><h1>Ayarlar</h1></div></div>
-    <div class="note" style="max-width:520px;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>QR giriş kartı</b><br><span class="soft small">Başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>
+    ${me.imp ? `<div class="note" style="max-width:520px;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>QR giriş kartı</b><br><span class="soft small">Başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>` : ""}
     <div class="linkbox"><span class="soft small">Müşteri bağlantın</span><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Kopyala</button><a class="btn light sm" href="/${esc(shopSlug)}" target="_blank" rel="noopener">Aç</a></div>
     <div class="sec"><h2>Salon</h2><div class="grid2">
       <label class="fld" for="cShop"><span>Salon adı</span><input id="cShop" maxlength="40" value="${esc(c.shopName)}"></label>
@@ -541,7 +541,7 @@ function vAccount() {
   return `<div class="ph"><div><h1>Hesabım</h1></div></div>
     <div class="rows" style="max-width:520px"><div><span>Kullanıcı adı</span><span class="mono">${esc(me.username)}</span></div><div><span>Salon kodu</span><span class="mono">${esc(shopSlug)}</span></div></div>
     <div class="linkbox" style="margin-top:12px;max-width:520px"><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Bağlantıyı kopyala</button></div>
-    <div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>
+    ${me.imp ? `<div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>` : ""}
     <div style="max-width:520px">${me.imp ? "" : pushCard(false)}</div>
     <form class="sec" id="nmF" novalidate style="max-width:520px"><h2>Adım</h2><div class="line"><label class="fld" for="nName"><span>Görünen ad</span><input id="nName" maxlength="40" value="${esc(me.name)}"></label><button class="btn light" type="submit">Kaydet</button></div></form>
     <form class="sec" id="pwF" novalidate style="max-width:520px"><h2>Şifre değiştir</h2>
