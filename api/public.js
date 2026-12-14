@@ -13,6 +13,12 @@ export default handle(async (req, res) => {
   if (!shop) return fail(res, 404, "Salon bulunamadı. Bağlantıyı kontrol et.");
   if (shop.disabled) return fail(res, 403, "Bu salon şu an online randevu almıyor.");
   const c = await getCfg(shop.id);
+  if (req.method === "GET" && a === "manifest") {   // lets customers add this salon's page to the home screen
+    const name = String(c.shopName || "Randevu").slice(0, 40), start = "/" + shop.slug;
+    return send(res, 200, { id: start, name, short_name: name.length > 12 ? name.split(/\s+/)[0].slice(0, 12) : name, description: name + " online randevu", lang: "tr", start_url: start, scope: "/", display: "standalone", orientation: "portrait", background_color: "#f6f6f5", theme_color: "#f6f6f5",
+      icons: [{ src: "/assets/app-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/app-512.png", sizes: "512x512", type: "image/png" }, { src: "/assets/app-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] },
+      { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "public, max-age=300" });
+  }
   if (req.method === "GET" && a === "init") {
     const now = trNow(), from = now.date, to = addDays(now.date, Number(c.horizon) - 1);
     const [bk, bl] = await Promise.all([hallJSON(K(shop.id, "bk")), hallJSON(K(shop.id, "bl"))]);

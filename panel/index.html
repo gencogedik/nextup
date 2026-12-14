@@ -6,6 +6,7 @@
 <title>NextUp panel</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f6f5">
+<script src="/assets/install.js?v=1"></script>
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/panel/manifest.webmanifest">
@@ -440,6 +441,7 @@ function vSettings() {
   const opt = (id, v, list) => `<select id="${id}">${list.map(([x, l]) => `<option value="${x}" ${+v === x ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const link = location.origin + "/" + shopSlug;
   return `<div class="ph"><div><h1>Ayarlar</h1></div></div>
+    ${instCard()}
     ${me.imp ? `<div class="note" style="max-width:520px;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>QR giriş kartı</b><br><span class="soft small">Başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>` : ""}
     <div class="linkbox"><span class="soft small">Müşteri bağlantın</span><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Kopyala</button><a class="btn light sm" href="/${esc(shopSlug)}" target="_blank" rel="noopener">Aç</a></div>
     <div class="sec"><h2>Salon</h2><div class="grid2">
@@ -567,6 +569,7 @@ document.addEventListener("click", async (e) => {
     case "open": openId = openId === v ? null : v; cancelAsk = null; render(true); break;
     case "approve": { const m = (($("rm-" + id) || {}).value || reqMsg[id] || "").trim(); delete reqMsg[id]; await act("/api/staff?action=approve", { id, msg: m }, m ? "Onaylandı, notun müşteriye gitti" : "Onaylandı"); break; }
     case "rejAsk": { const i = $("rm-" + id); if (i) reqMsg[id] = i.value; rejectAsk = id; render(true); setTimeout(() => $("rm-" + id) && $("rm-" + id).focus(), 20); break; }
+    case "install": if (NextUpInstall.state() === "prompt") await NextUpInstall.prompt(); else { instHelp = !instHelp; render(true); } break;
     case "qrLogin": if (window.NextUpCard) NextUpCard.scan((k) => cardLogin(k)); else toast("Sayfa yükleniyor, tekrar dene."); break;
     case "showShop": { const u = $("lUser").value, p = $("lPass").value; renderAuth(null, false, true); $("lUser").value = u; $("lPass").value = p; $("lShop").focus(); break; }
     case "card": await openCard(el.dataset.u || me.username); break;
@@ -640,6 +643,15 @@ async function boot2() { page = "ajanda"; date = null; A = null; range = null; r
   else if (!me) renderAuth(); else boot2();
   setInterval(() => { if (me && document.visibilityState === "visible" && page === "ajanda" && !sheet && !typing() && !openId && !rejectAsk) loadAgenda(true); }, 20000);
 })();
+
+// install as an app on the phone (Android: one tap; iPhone: Safari share menu)
+var instHelp = false;
+function instCard() {
+  const st = window.NextUpInstall ? NextUpInstall.state() : "installed";
+  if (st === "installed" || me.imp) return "";
+  return `<div class="note" style="max-width:520px;margin:0 0 20px;display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Telefona uygulama olarak ekle</b><br><span class="soft small">Ana ekranda simgesi olur, tam ekran açılır.</span></span><button class="btn sm" data-act="install">${st === "prompt" ? "Uygulamayı kur" : "Nasıl eklenir?"}</button></div>${instHelp && st !== "prompt" ? `<p class="small" style="margin:0">${esc(NextUpInstall.help(st))}</p>` : ""}</div>`;
+}
+document.addEventListener("nextup-install", () => { if (me && page === "ayar") render(true); });
 </script>
 </body>
 </html>
