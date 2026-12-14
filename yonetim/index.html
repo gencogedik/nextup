@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NextUp Yönetim</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eceaef">
+<meta name="theme-color" content="#f6f6f5">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/fonts.css?v=3">
-<link rel="stylesheet" href="/assets/base.css?v=nu3">
-<script src="/assets/card.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/fonts.css?v=sq1">
+<link rel="stylesheet" href="/assets/base.css?v=sq1">
+<script src="/assets/card.js?v=sq1" defer></script>
 <style>
 .wrap { max-width: 980px }
 .auth { max-width: 400px; margin: 9vh auto 0; display: grid; gap: 18px }
@@ -20,7 +20,7 @@ header.top { display: flex; align-items: center; gap: 12px; padding-block: 16px 
 header.top b { font-family: var(--serif); font-weight: 800; letter-spacing: -.02em; font-size: 1.35rem; margin-right: auto }
 .ph { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; padding-block: 24px 12px }
 .ph h1 { font-size: clamp(2rem, 7vw, 2.8rem) }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-radius: 14px; background: var(--card); margin-bottom: 16px }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-radius: 0; background: var(--card); margin-bottom: 16px }
 .kpis > div { padding: 12px 14px; border-left: 1px solid var(--hair) } .kpis > div:first-child { border-left: 0 }
 .kpis b { display: block; font-family: var(--mono); font-size: 1.5rem }
 @media (max-width: 600px) { .kpis { grid-template-columns: 1fr 1fr } .kpis > div:nth-child(3) { border-left: 0 } .kpis > div:nth-child(n+3) { border-top: 1px solid var(--hair) } }
@@ -30,20 +30,20 @@ th { text-align: left; font-size: .72rem; letter-spacing: .06em; text-transform:
 td { padding: 11px 8px; border-bottom: 1px solid var(--hair); vertical-align: top }
 td.n, th.n { text-align: right; font-family: var(--mono) }
 tr.off td { color: var(--soft) }
-.creds { border-radius: 14px; background: var(--deep); color: var(--on-band); padding: 16px; display: grid; gap: 12px; margin-bottom: 18px }
+.creds { border-radius: 0; background: var(--deep); color: var(--on-band); padding: 16px; display: grid; gap: 12px; margin-bottom: 18px }
 .creds table { min-width: 560px; font-family: var(--mono); font-size: .88rem }
 .creds th, .creds td { border-color: color-mix(in srgb, var(--on-band) 20%, transparent); color: var(--on-band) }
 .creds .btn { background: var(--on-band); color: var(--band) }
 .mini { display: flex; gap: 6px; flex-wrap: wrap }
 .inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: end }
 .inline .fld { flex: 1 1 140px }
-.det { border-radius: 16px; background: var(--card); padding: 18px; display: grid; gap: 16px; margin-bottom: 18px; box-shadow: inset 0 0 0 1.5px var(--ink) }
+.det { border-radius: 0; background: var(--card); padding: 18px; display: grid; gap: 16px; margin-bottom: 18px; box-shadow: inset 0 0 0 1.5px var(--ink) }
 .det h2 { font-size: 1.8rem }
 .urow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 12px 0; border-top: 1px solid var(--hair) }
 .urow .meta { grid-column: 1 / -1; font-size: .85rem; color: var(--soft) }
 @media (max-width: 640px) { .urow { grid-template-columns: 1fr } }
-.state { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r); background: var(--paper); font-size: .93rem }
-.state .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--ok) }
+.state { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 0; background: var(--paper); font-size: .93rem }
+.state .dot { width: 10px; height: 10px; border-radius: 0; margin-top: 6px; flex: none; background: var(--ok) }
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ async function call(action, data) {
   if (!r.ok) throw new Error(j.error || "Bağlantı hatası.");
   return j;
 }
-const MARK = '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const MARK = '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 0H32V25L25 32H0V7Z" fill="#0b0b0b"/><path d="M10.5 22V10l11 12V10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
 const day = (ts) => ts ? new Date(ts).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) : "—";
 let admin = null, needsSetup = false, shops = null, made = null, reset = null, editSlug = null, detail = null, D = null, delAsk = false;
 let recover = false;

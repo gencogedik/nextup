@@ -5,102 +5,107 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NextUp</title>
 <meta name="description" content="Saç randevunu al: hizmeti, günü ve saati seç, onay gelsin.">
-<meta name="theme-color" content="#eceaef">
+<meta name="theme-color" content="#f6f6f5">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/fonts.css?v=3">
-<link rel="stylesheet" href="/assets/base.css?v=nu3">
+<link rel="stylesheet" href="/assets/fonts.css?v=sq1">
+<link rel="stylesheet" href="/assets/base.css?v=sq1">
 <style>
-header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px 0; min-height: 52px }
-header.top .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; font-size: .95rem }
-header.top .brand svg { width: 26px; height: 26px }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px 0; min-height: 64px }
+/* logo: a box with two chamfered corners */
+.brand { display: inline-grid; place-items: center; height: 44px; padding: 0 22px; background: var(--ink); text-decoration: none;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px) }
+.brand span { display: grid; place-items: center; height: 40px; padding: 0 18px; margin: 0 -20px; background: var(--paper); font-family: var(--serif); font-weight: 800; font-size: 1.15rem; letter-spacing: -.04em;
+  clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px) }
+header.top .right { display: flex; gap: 6px }
 
-/* hero: the stylist's name as a salon sign */
-.hero { padding-block: 22px 0; display: grid; gap: 6px }
-.hero .name { font-size: clamp(3.4rem, 17vw, 6.2rem); line-height: .86; letter-spacing: .005em; text-transform: none; color: var(--maun) }
-.hero .where { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--soft) }
-.hero .where a { color: var(--ink); font-weight: 700; text-decoration: none }
-.nextfree { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; padding: 16px 16px 16px 18px; border-radius: var(--clip); background: var(--card) }
-.nextfree .k { color: var(--soft); font-size: .95rem }
-.nextfree .v { font-family: var(--serif); font-weight: 900; font-size: 2.6rem; line-height: .9; grid-column: 1 }
+.hero { padding-block: 26px 0; display: grid; gap: 12px }
+.hero .name { font-size: clamp(2.8rem, 13vw, 4.8rem); line-height: .92; letter-spacing: -.055em }
+.hero .where { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
+.hero .where a { color: var(--ink); text-decoration: none }
+
+/* the next free slot: orange rule on top, like a series marker */
+.nextfree { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; padding-top: 14px; border-top: 4px solid var(--orange) }
+.nextfree .k { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-ink) }
+.nextfree .v { font-family: var(--serif); font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -.05em; color: var(--orange-ink); grid-column: 1 }
 .nextfree .btn { grid-column: 2; grid-row: 1 / span 2 }
 
-section.step { padding-block: 30px 0; display: grid; gap: 12px }
-section.step > .h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+section.step { padding-block: 34px 0; display: grid; gap: 12px }
+section.step > .h { display: grid; gap: 6px }
 section.step > .h h2 { font-size: 2rem }
-section.step > .h .soft { font-size: .92rem }
+section.step > .h .sub { font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
 
-/* women / men switch */
-.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--clip); background: var(--card) }
-.seg button { position: relative; z-index: 1; min-height: 46px; border-radius: var(--clip-sm); font-weight: 700; font-size: 1.02rem; color: var(--soft); transition: color .15s ease-out }
-.seg button[aria-pressed="true"] { color: #fff }
-.seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: var(--clip-sm); background: var(--ink); transition: transform .2s cubic-bezier(.2, .8, .2, 1) }
-.seg[data-v="erkek"] .thumb { transform: translateX(100%) }
+/* women / men: coloured rules, like the rarity columns */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.seg button { padding: 10px 2px 8px; text-align: left; border-top: 4px solid var(--hair); font-family: var(--mono); font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft) }
+.seg button[data-v="kadin"][aria-pressed="true"] { border-color: var(--pink); color: var(--pink-ink) }
+.seg button[data-v="erkek"][aria-pressed="true"] { border-color: var(--blue); color: var(--blue-ink) }
+.seg button b { display: block; font-family: var(--serif); font-size: 1.9rem; letter-spacing: -.05em; text-transform: none; margin-top: 2px }
 
-/* services: a price list, not a card grid */
-.svcs { display: grid; gap: 4px }
-.svc { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 16px; align-items: baseline; text-align: left; padding: 14px 16px; border-radius: var(--clip-sm); background: var(--card) }
-.svc b { font-weight: 700; font-size: 1.05rem }
-.svc .d { color: var(--soft); font-size: .92rem; font-variant-numeric: tabular-nums }
-.svc .p { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right }
-.svc:hover { box-shadow: inset 0 0 0 2px var(--hair-2) }
-.svc[aria-pressed="true"] { background: var(--maun); color: #fff; box-shadow: none }
-.svc[aria-pressed="true"] .d { color: color-mix(in srgb, #fff 75%, transparent) }
+/* services: a price list */
+.svcs { display: grid; border-top: 1px solid var(--ink) }
+.svc { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 18px; align-items: baseline; text-align: left; padding: 14px 4px; border-bottom: 1px solid var(--hair) }
+.svc b { font-weight: 700; font-size: 1.08rem; letter-spacing: -.01em }
+.svc .d { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft) }
+.svc .p { font-family: var(--mono); font-weight: 500; min-width: 5.5em; text-align: right }
+.svc:hover { background: var(--card) }
+.svc[aria-pressed="true"] { background: var(--ink); color: #fff; padding-inline: 12px }
+.svc[aria-pressed="true"] .d { color: #bdbdbd }
 
-.barbers { display: grid; gap: 6px }
-.bcard { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; text-align: left; padding: 12px 16px; border-radius: var(--clip-sm); background: var(--card) }
+.barbers { display: grid; border-top: 1px solid var(--ink) }
+.bcard { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; text-align: left; padding: 12px 4px; border-bottom: 1px solid var(--hair) }
 .bcard b { font-weight: 700 }
-.bcard .s { color: var(--soft); font-size: .9rem; grid-column: 1 }
-.bcard .nx { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--serif); font-weight: 800; font-size: 1.3rem }
-.bcard[aria-pressed="true"] { background: var(--maun); color: #fff }
-.bcard[aria-pressed="true"] .s { color: color-mix(in srgb, #fff 75%, transparent) }
+.bcard .s { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); grid-column: 1 }
+.bcard .nx { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--mono); font-weight: 500 }
+.bcard[aria-pressed="true"] { background: var(--ink); color: #fff; padding-inline: 12px }
+.bcard[aria-pressed="true"] .s { color: #bdbdbd }
 
-.group { display: grid; gap: 8px; margin-top: 6px }
-.group > .lbl { font-weight: 700; color: var(--ink) }
+.group { display: grid; gap: 8px; margin-top: 4px }
 
-/* the next-up bar: appears once a time is chosen */
-.nextbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--paper) 30%); transform: translateY(110%); transition: transform .22s cubic-bezier(.2, .8, .2, 1) }
+/* bar that appears once a time is chosen */
+.nextbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--ink); transform: translateY(110%); transition: transform .2s cubic-bezier(.2, .8, .2, 1); border-top: 4px solid var(--orange) }
+.nextbar:not(.on) { visibility: hidden; transition: transform .2s, visibility 0s .2s }
 .nextbar.on { transform: none }
-.nextbar button { width: 100%; max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; text-align: left; padding: 12px 18px 12px 16px; border-radius: var(--clip); background: var(--maun); color: #fff; box-shadow: 0 10px 30px rgba(29, 21, 25, .25) }
-.nextbar .t { font-family: var(--serif); font-weight: 900; font-size: 2.5rem; line-height: .9; color: var(--karamel) }
-.nextbar .w { display: grid; line-height: 1.25; min-width: 0 }
+.nextbar button { width: 100%; max-width: 792px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 16px; text-align: left; padding: 14px 16px; color: #fff }
+.nextbar .t { font-family: var(--serif); font-weight: 800; font-size: 2.4rem; line-height: .9; letter-spacing: -.05em; color: var(--orange) }
+.nextbar .w { display: grid; line-height: 1.3; min-width: 0 }
 .nextbar .w span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.nextbar .w span + span { color: color-mix(in srgb, #fff 75%, transparent); font-size: .9rem }
-.nextbar .go { font-weight: 700 }
+.nextbar .w span + span { color: #bdbdbd; font-size: .9rem }
+.nextbar .go { font-family: var(--mono); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; padding: 12px 14px; background: #fff; color: var(--ink) }
 body.barred { padding-bottom: 120px }
 
-/* after booking: the time as a sign */
+/* after booking: the time, framed */
 .done { padding-block: 26px 0; display: grid; gap: 14px }
-.big { display: grid; gap: 2px }
-.big .t { font-family: var(--serif); font-weight: 900; font-size: clamp(6rem, 36vw, 10rem); line-height: .8; color: var(--maun); font-variant-numeric: tabular-nums }
+.big { display: grid; gap: 4px }
+.big .t { font-family: var(--serif); font-weight: 800; font-size: clamp(5.5rem, 30vw, 9rem); line-height: .85; letter-spacing: -.06em; font-variant-numeric: tabular-nums }
 .big .t.off { color: var(--hair-2); text-decoration: line-through; text-decoration-thickness: 6px }
-.big .d { font-family: var(--serif); font-weight: 800; font-size: 1.9rem; line-height: 1 }
+.big .d { font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em }
 .big .s { color: var(--soft) }
-.big .count { font-weight: 700; color: var(--ink) }
-.state { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: var(--clip-sm); background: var(--card) }
-.state .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--karamel) }
+.big .count { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-ink) }
+.state { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair) }
+.state .dot { width: 10px; height: 10px; margin-top: 7px; flex: none; background: var(--orange) }
 .state.ok .dot { background: var(--ok) } .state.bad .dot { background: var(--bad) }
-.umsg { padding: 14px 16px; border-radius: var(--clip-sm); background: var(--karamel-soft) }
+.umsg { padding: 14px 16px; background: var(--card); border-top: 4px solid var(--pink) }
 .umsg p { margin: 2px 0 0; font-size: 1.05rem; font-weight: 500 }
 
-.mine { display: grid; gap: 4px; margin-top: 14px }
-.mine > a { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 12px 16px; border-radius: var(--clip-sm); background: var(--card); text-decoration: none }
-.mine .tm { font-family: var(--serif); font-weight: 900; font-size: 2rem; line-height: .9 }
-.mine .tm small { display: block; font-family: var(--sans); font-weight: 500; font-size: .8rem; color: var(--soft); margin-top: 4px }
+.mine { display: grid; margin-top: 14px; border-top: 1px solid var(--ink) }
+.mine > a { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--hair); text-decoration: none }
+.mine .tm { font-family: var(--serif); font-weight: 800; font-size: 1.9rem; line-height: .9; letter-spacing: -.05em }
+.mine .tm small { display: block; font-family: var(--mono); font-weight: 500; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-top: 6px }
 
 .land { padding-block: 10vh 0; display: grid; gap: 16px; max-width: 560px }
-.land h1 { font-size: clamp(4rem, 20vw, 7rem); line-height: .85; color: var(--maun) }
-.land form { display: flex; gap: 8px; flex-wrap: wrap }
+.land h1 { font-size: clamp(3.4rem, 15vw, 6rem); line-height: .9; letter-spacing: -.055em }
+.land form { display: flex; gap: 6px; flex-wrap: wrap }
 .land form input { flex: 1 1 220px }
 
-footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .875rem; color: var(--soft) }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="brand" id="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>NextUp</a><button class="link small" data-act="mine" id="mineBtn" hidden>Randevularım</button></header>
+  <header class="top"><a class="brand" id="brand" href="/"><span>NextUp</span></a><div class="right"><button class="btn light sm" data-act="mine" id="mineBtn" hidden>Randevularım</button></div></header>
   <main id="app"><div class="empty" style="margin-top:30px">Yükleniyor…</div></main>
-  <footer><span id="foot">NextUp</span><a class="link" id="stilistLink" href="/panel">Stilist girişi</a></footer>
+  <footer><span id="foot">NextUp</span><a class="link small" id="stilistLink" href="/panel">Stilist girişi</a></footer>
 </div>
 <div class="nextbar" id="nextbar" aria-live="polite"></div>
 <div id="sheet"></div>
@@ -195,7 +200,7 @@ function render() {
   if (!S) return;
   const c = S.cfg;
   document.title = c.shopName + " randevu"; $("brand").href = "/" + SLUG;
-  $("foot").textContent = "NextUp ile randevu"; $("stilistLink").href = "/panel?d=" + encodeURIComponent(SLUG);
+  $("foot").textContent = "NextUp // online randevu"; $("stilistLink").href = "/panel?d=" + encodeURIComponent(SLUG);
   $("mineBtn").hidden = !myList().length || view === "mine";
   const app = $("app");
   if (S.setup) { bar0(); app.innerHTML = `<div class="hero"><h1 class="name">${esc(c.shopName)}</h1><p class="soft" style="margin:8px 0 0">Online randevu birkaç gün içinde açılacak. O zamana kadar telefonla ulaşabilirsin${c.phone ? `: <a class="link" href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a>` : "."}</p></div>`; return; }
@@ -220,17 +225,17 @@ function render() {
     ${fast ? `<div class="nextfree"><span class="k">Sıradaki boş yer${sel.barber !== "any" && !solo() ? ", " + esc(bar(sel.barber).name) : ""}</span><span class="v">${dayName(fast.d)} ${fmt(fast.m)}</span><button class="btn y" data-act="fast" data-d="${fast.d}" data-m="${fast.m}">Bunu tut</button></div>` : ""}
   </section>
   ${opens.length ? `<div class="state" style="margin-top:14px"><span class="dot"></span><span>Açık randevun var: ${opens.map(o => `<b>${esc(dayLong(o.date))} ${esc(o.time)}</b>`).join(", ")}. Yeni bir saat için önce onu iptal et. <button class="link" data-act="mine">Randevularım</button></span></div>` : ""}
-  <section class="step"><div class="h"><h2>Ne yaptıracaksın?</h2></div>
-    ${g ? `<div class="seg" data-v="${sel.grp}" role="group" aria-label="Kimin için"><span class="thumb" aria-hidden="true"></span><button data-act="grp" data-v="kadin" aria-pressed="${sel.grp === "kadin"}">Kadın</button><button data-act="grp" data-v="erkek" aria-pressed="${sel.grp === "erkek"}">Erkek</button></div>` : ""}
+  <section class="step"><div class="h"><span class="lbl">01 // Hizmet</span><h2>Ne yaptıracaksın?</h2></div>
+    ${g ? `<div class="seg" role="group" aria-label="Kimin için">${["kadin", "erkek"].map(k => `<button data-act="grp" data-v="${k}" aria-pressed="${sel.grp === k}">${S.cfg.services.filter(x => x.grp === k).length} hizmet<b>${k === "kadin" ? "Kadın" : "Erkek"}</b></button>`).join("")}</div>` : ""}
     <div class="svcs">${list.map(x => `<button class="svc" data-act="svc" data-v="${x.id}" aria-pressed="${sel.service === x.id}"><b>${esc(x.name)}</b><span class="d">${durText(x.dur)}</span><span class="p">${tl(x.price)}</span></button>`).join("")}</div></section>
-  ${c.barbers.length > 1 ? `<section class="step"><div class="h"><h2>Kiminle?</h2></div>
+  ${c.barbers.length > 1 ? `<section class="step"><div class="h"><span class="lbl">02 // Stilist</span><h2>Kiminle?</h2></div>
     <div class="barbers">
       <button class="bcard" data-act="barber" data-v="any" aria-pressed="${sel.barber === "any"}"><b>Fark etmez</b><span class="s">İlk boş olan</span><span class="nx">${fast && sel.barber === "any" ? fmt(fast.m) : ""}</span></button>
       ${c.barbers.map(b => { const e = earliestFor(b.id); return `<button class="bcard" data-act="barber" data-v="${b.id}" aria-pressed="${sel.barber === b.id}"><b>${esc(b.name)}</b><span class="s">${b.title ? esc(b.title) : e ? "En erken " + dayName(e.d).toLocaleLowerCase("tr-TR") : "Yakında boş yer yok"}</span><span class="nx">${e ? fmt(e.m) : ""}</span></button>`; }).join("")}
     </div></section>` : ""}
-  <section class="step"><div class="h"><h2>Hangi gün?</h2></div>
+  <section class="step"><div class="h"><span class="lbl">${c.barbers.length > 1 ? "03" : "02"} // Gün</span><h2>Hangi gün?</h2></div>
     <div class="days">${days.map(d => `<button class="day" data-act="day" data-v="${d}" aria-pressed="${sel.date === d}" ${dayClosed(d) ? "disabled" : ""}><span class="dn">${dayName(d)}</span><span class="dd">${dn(d)}</span><span class="dm">${dm(d)}</span></button>`).join("")}</div></section>
-  <section class="step"><div class="h"><h2>Saat</h2><span class="soft">${esc(dayLong(sel.date))}</span></div>
+  <section class="step"><div class="h"><span class="lbl">${c.barbers.length > 1 ? "04" : "03"} // Saat</span><h2>${esc(dayLong(sel.date))}</h2></div>
     ${ts.some(x => x.ok) ? grp("Sabah", ts.filter(x => x.m < 720)) + grp("Öğleden sonra", ts.filter(x => x.m >= 720 && x.m < 1020)) + grp("Akşam", ts.filter(x => x.m >= 1020))
       : `<div class="empty"><b>${dayClosed(sel.date) ? "Bu gün kapalı." : "Bu gün dolu."}</b>${fast ? ` En yakın boş yer ${dayLong(fast.d).toLocaleLowerCase("tr-TR")}, ${fmt(fast.m)}.` : ""}</div>`}
   </section>`;
@@ -288,7 +293,7 @@ function stateBox(b) {
 }
 function bigTime(b) {
   const live = b.status === "talep" || b.status === "onayli";
-  return `<div class="big"><span class="t ${live ? "" : "off"}">${esc(b.time)}</span><span class="d">${esc(dayLong(b.date))}</span>
+  return `<div class="big frame"><span class="t ${live ? "" : "off"}">${esc(b.time)}</span><span class="d">${esc(dayLong(b.date))}</span>
     <span class="s">${esc(b.serviceName)}${S && S.cfg.barbers.length > 1 ? ", " + esc(b.barberName) : ""}, ${tl(b.price)}</span>${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
     ${b.note ? `<span class="soft small">Notun: ${esc(b.note)}</span>` : ""}</div>`;
 }

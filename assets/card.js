@@ -6,18 +6,18 @@
   const load = (src) => loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete loaded[src]; no(new Error("Kütüphane yüklenemedi. İnternet bağlantını kontrol et.")); }; document.head.appendChild(s); }));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const css = `
-.sc-ov{position:fixed;inset:0;z-index:200;background:rgba(29,21,25,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.sc-ov img{max-width:min(420px,100%);max-height:calc(100dvh - 150px);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#eceaef}
+.sc-ov{position:fixed;inset:0;z-index:200;background:rgba(11,11,11,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sc-ov img{max-width:min(420px,100%);max-height:calc(100dvh - 150px);border-radius:0;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#f6f6f5}
 .sc-ov .sc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.sc-ov .sc-acts button{font:700 .95rem/1 "Big Shoulders Text",system-ui,sans-serif;border:0;border-radius:12px 12px 12px 3px;padding:12px 16px;background:#eceaef;color:#1d1519;cursor:pointer}
-.sc-ov .sc-acts button.y{background:#d79a5b;color:#1d1519}
-.sc-ov .sc-acts button.ghost{background:transparent;color:#eceaef;box-shadow:inset 0 0 0 1.5px rgba(244,246,245,.5)}
-.sc-ov .sc-note{color:#eceaef;font:500 .9rem/1.4 "Big Shoulders Text",system-ui,sans-serif;text-align:center;max-width:420px;opacity:.85}
-.sc-full{position:fixed;inset:0;z-index:210;background:#eceaef;display:flex;align-items:center;justify-content:center}
+.sc-ov .sc-acts button{letter-spacing:.12em;text-transform:uppercase;font:500 .8rem/1 "JetBrains Mono",system-ui,sans-serif;border:0;border-radius:0;padding:12px 16px;background:#f6f6f5;color:#0b0b0b;cursor:pointer}
+.sc-ov .sc-acts button.y{background:#e9a35e;color:#0b0b0b}
+.sc-ov .sc-acts button.ghost{background:transparent;color:#f6f6f5;box-shadow:inset 0 0 0 1.5px rgba(244,246,245,.5)}
+.sc-ov .sc-note{color:#f6f6f5;font:500 .9rem/1.4 "Archivo",system-ui,sans-serif;text-align:center;max-width:420px;opacity:.85}
+.sc-full{position:fixed;inset:0;z-index:210;background:#f6f6f5;display:flex;align-items:center;justify-content:center}
 .sc-full img{width:100%;height:100%;object-fit:contain}
-.sc-cam{position:relative;width:min(420px,100%);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#000}
+.sc-cam{position:relative;width:min(420px,100%);aspect-ratio:3/4;border-radius:0;overflow:hidden;background:#000}
 .sc-cam video{width:100%;height:100%;object-fit:cover}
-.sc-cam .sc-frame{position:absolute;inset:18%;border:3px solid #d79a5b;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}`;
+.sc-cam .sc-frame{position:absolute;inset:18%;border:3px solid #e9a9cf;border-radius:0;box-shadow:0 0 0 999px rgba(0,0,0,.35)}`;
   function style() { if (document.getElementById("sc-css")) return; const s = document.createElement("style"); s.id = "sc-css"; s.textContent = css; document.head.appendChild(s); }
 
   const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>';
@@ -25,44 +25,42 @@
   function wrap(ctx, text, maxW) { const words = String(text).split(/\s+/), lines = []; let cur = ""; for (const w of words) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
   function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
-  // draws a 1080x1920 card shaped like a NextUp queue ticket and returns a PNG blob + data URL
+  // draws a 1080x1920 login card: square, white, QR inside corner brackets
   async function render(d) {
     await load(CDN_QR);
-    try { await Promise.all([document.fonts.load('900 80px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Text"')]); } catch (e) {}
-    const DISP = '"Big Shoulders Display", "Big Shoulders Text", sans-serif', SANS = '"Big Shoulders Text", sans-serif', MONO = '"Big Shoulders Text", sans-serif';
+    try { await Promise.all([document.fonts.load('800 80px "Archivo"'), document.fonts.load('500 40px "JetBrains Mono"')]); } catch (e) {}
+    const HEAD = '"Archivo", "Helvetica Neue", Arial, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
     const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
-    const INK = "#1d1519", SOFT = "#6c6170", PAPER = "#eceaef", DEEP = "#6b1d2c", COPPER = "#a3271f", PEACH = "#d79a5b";
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H); ctx.textBaseline = "alphabetic";
-    // header
-    const logo = await img("data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO));
-    ctx.drawImage(logo, 90, 104, 116, 116);
-    ctx.fillStyle = INK; ctx.font = `900 72px ${DISP}`; ctx.fillText("NextUp", 232, 176);
-    ctx.fillStyle = SOFT; ctx.font = `700 34px ${SANS}`; ctx.fillText("Stilist giriş kartı", 234, 216);
+    const INK = "#0b0b0b", SOFT = "#6b6b6b", PAPER = "#f6f6f5", PINK = "#e9a9cf", RED = "#c0261c";
+    const track = (t, x, y, sp) => { let cx = x; for (const ch of t) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; } };
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H); ctx.fillStyle = PINK; ctx.fillRect(0, 0, W, 14); ctx.textBaseline = "alphabetic";
+    // logo: box with two chamfered corners
+    const lx = 90, ly = 100, lw = 330, lh = 110, ch = 30;
+    const cham = (x, y, w, h, c) => { ctx.beginPath(); ctx.moveTo(x + c, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - c); ctx.lineTo(x + w - c, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + c); ctx.closePath(); };
+    ctx.fillStyle = INK; cham(lx, ly, lw, lh, ch); ctx.fill(); ctx.fillStyle = PAPER; cham(lx + 5, ly + 5, lw - 10, lh - 10, ch - 3); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = `800 62px ${HEAD}`; ctx.textAlign = "center"; ctx.fillText("NextUp", lx + lw / 2, ly + 77); ctx.textAlign = "left";
+    ctx.fillStyle = SOFT; ctx.font = `500 30px ${MONO}`; track("STİLİST // GİRİŞ KARTI", 90, 300, 7);
     // salon name
-    ctx.font = `900 120px ${DISP}`; const shopLines = wrap(ctx, d.shopName || "Salon", W - 180).slice(0, 2);
-    let y = 392; ctx.fillStyle = INK;
-    ctx.fillStyle = DEEP; for (const ln of shopLines) { ctx.fillText(ln, 90, y); y += 112; }
-    // the ticket
-    const tx = 72, tw = W - 144, ty = y - 20, box = shopLines.length > 1 ? 660 : 750;
-    const qy0 = ty + 84, tear = qy0 + box + 70, th = tear - ty + 230;
-    ctx.fillStyle = DEEP; rrect(ctx, tx, ty, tw, th, 36); ctx.fill();
-    // QR on white
+    ctx.fillStyle = INK; ctx.font = `800 104px ${HEAD}`;
+    const shopLines = wrap(ctx, d.shopName || "Salon", W - 180).slice(0, 2); let y = 410;
+    for (const ln of shopLines) { ctx.fillText(ln, 86, y); y += 100; }
+    // QR inside corner brackets
+    const box = shopLines.length > 1 ? 700 : 780, px = Math.round((W - box) / 2), py = y + 10;
+    ctx.fillStyle = "#fff"; ctx.fillRect(px, py, box, box);
+    const L = 70, T = 10; ctx.fillStyle = INK;
+    for (const [cx, cy, sx, sy] of [[px, py, 1, 1], [px + box, py, -1, 1], [px, py + box, 1, -1], [px + box, py + box, -1, -1]]) {
+      ctx.fillRect(sx > 0 ? cx : cx - L, sy > 0 ? cy : cy - T, L, T); ctx.fillRect(sx > 0 ? cx : cx - T, sy > 0 ? cy : cy - L, T, L); }
     const qr = qrcode(0, "M"); qr.addData(d.url); qr.make();
-    const n = qr.getModuleCount(), px = Math.round((W - box) / 2);
-    ctx.fillStyle = "#fff"; rrect(ctx, px, qy0, box, box, 28); ctx.fill();
-    const pad = 54, cell = Math.floor((box - pad * 2) / n), q = cell * n, qx = Math.round(px + (box - q) / 2), qy = Math.round(qy0 + (box - q) / 2);
-    ctx.fillStyle = INK; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, cell + 0.5, cell + 0.5);
-    // tear line with notches
-    ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 5; ctx.setLineDash([18, 14]);
-    ctx.beginPath(); ctx.moveTo(tx + 50, tear); ctx.lineTo(tx + tw - 50, tear); ctx.stroke(); ctx.restore();
-    
-    // stub: who
-    ctx.fillStyle = "#fff"; ctx.font = `900 84px ${DISP}`; ctx.fillText(wrap(ctx, d.name || d.username, tw - 120)[0], tx + 60, tear + 104);
-    ctx.fillStyle = PEACH; ctx.font = `700 38px ${MONO}`; ctx.fillText(d.username + (d.role === "sahip" ? " · salon sahibi" : " · stilist"), tx + 62, tear + 166);
-    // how to + warning
-    y = ty + th + 82; ctx.fillStyle = INK; ctx.font = `600 40px ${SANS}`;
-    for (const ln of wrap(ctx, "Stilist panelinde “QR ile giriş”e bas ve bu kartı okut. Telefon kamerasıyla okutmak da olur.", W - 180)) { ctx.fillText(ln, 90, y); y += 48; }
-    ctx.fillStyle = COPPER; ctx.font = `700 34px ${SANS}`; ctx.fillText("Bu kart giriş anahtarıdır, müşterilerle paylaşma.", 90, Math.min(H - 70, y + 40));
+    const n = qr.getModuleCount(), pad = 70, cell = Math.floor((box - pad * 2) / n), q = cell * n, qx = Math.round(px + (box - q) / 2), qy = Math.round(py + (box - q) / 2);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(qx + c * cell, qy + r * cell, cell + 0.5, cell + 0.5);
+    // who
+    y = py + box + 100;
+    ctx.fillStyle = INK; ctx.font = `800 84px ${HEAD}`; ctx.fillText(wrap(ctx, d.name || d.username, W - 180)[0], 86, y);
+    ctx.fillStyle = SOFT; ctx.font = `500 32px ${MONO}`; track((d.username + (d.role === "sahip" ? " // SALON SAHİBİ" : " // STİLİST")).toLocaleUpperCase("tr-TR"), 90, y + 62, 5);
+    ctx.fillStyle = INK; ctx.fillRect(90, y + 100, W - 180, 3);
+    ctx.font = `400 34px ${HEAD}`; y += 160;
+    for (const ln of wrap(ctx, "Stilist panelinde QR ile giriş'e bas ve bu kartı okut. Telefon kamerasıyla okutmak da olur.", W - 180)) { ctx.fillText(ln, 90, y); y += 46; }
+    ctx.fillStyle = RED; ctx.font = `500 26px ${MONO}`; track("BU KART GİRİŞ ANAHTARIDIR. MÜŞTERİYLE PAYLAŞMA.", 90, Math.min(H - 70, y + 50), 2);
     const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
     return { blob, url: cv.toDataURL("image/png") };
   }

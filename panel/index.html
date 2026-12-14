@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NextUp panel</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eceaef">
+<meta name="theme-color" content="#f6f6f5">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/panel/manifest.webmanifest">
@@ -14,9 +14,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NextUp Stilist">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="/assets/fonts.css?v=3">
-<link rel="stylesheet" href="/assets/base.css?v=nu3">
-<script src="/assets/card.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/fonts.css?v=sq1">
+<link rel="stylesheet" href="/assets/base.css?v=sq1">
+<script src="/assets/card.js?v=sq1" defer></script>
 <style>
 .or { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: .85rem }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--hair) }
@@ -28,21 +28,21 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
 header.top { display: flex; align-items: center; gap: 12px; padding-block: 16px 10px; border-bottom: 1px solid var(--hair) }
 header.top .shop { margin-right: auto; min-width: 0 }
 header.top .shop b { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; font-size: 1.3rem; display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.me { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: .9rem }
+.me { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 0; font-weight: 600; font-size: .9rem }
 .me:hover { background: var(--card) }
-.av { width: 30px; height: 30px; border-radius: 50%; background: var(--karamel-soft); color: var(--ink); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
+.av { width: 30px; height: 30px; border-radius: 0; background: var(--karamel-soft); color: var(--ink); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 4px; background: var(--paper); border-top: 1px solid var(--hair); padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) }
-nav.tabs button { flex: 1; max-width: 150px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; font-size: .78rem; font-weight: 600; color: var(--soft); position: relative }
+nav.tabs button { flex: 1; max-width: 150px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 0; font-size: .78rem; font-weight: 600; color: var(--soft); position: relative }
 nav.tabs button svg { width: 22px; height: 22px }
 nav.tabs button[aria-current="page"] { color: var(--ink); background: var(--card) }
-nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .65rem; font-weight: 700; line-height: 18px }
+nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 0; background: var(--bad); color: #fff; font-size: .65rem; font-weight: 700; line-height: 18px }
 @media (min-width: 900px) { nav.tabs { position: static; justify-content: flex-start; border: 0; padding: 12px 0 0; background: none } nav.tabs button { flex: none; grid-auto-flow: column; gap: 8px; padding: 8px 14px; font-size: .9rem } nav.tabs .badge { position: static; margin: 0 } body { padding-bottom: 40px } }
 .ph { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; padding-block: 24px 12px }
 .ph h1 { font-size: clamp(2rem, 7vw, 2.8rem) }
 .ph .acts > .btn { flex: none }
 .sum { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: .92rem }
 .sum b { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums }
-.inbox { margin-top: 14px; border-radius: 14px; background: var(--card); padding: 4px 14px }
+.inbox { margin-top: 14px; border-radius: 0; background: var(--card); padding: 4px 14px }
 .inbox > .h { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px }
 .inbox > .h b { font-family: var(--serif); font-weight: 700; font-size: 1.3rem }
 .req { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--hair); align-items: center }
@@ -69,30 +69,30 @@ nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min
 .gap .mono { font-size: .82rem }
 .blk { background: repeating-linear-gradient(-45deg, transparent 0 7px, var(--hair) 7px 8px) }
 .cn { font-size: .92rem }
-.sn { font-size: .9rem; color: var(--soft); background: var(--paper); border-radius: 8px; padding: 6px 10px }
+.sn { font-size: .9rem; color: var(--soft); background: var(--paper); border-radius: 0; padding: 6px 10px }
 .sec { padding-block: 22px 0; display: grid; gap: 12px }
 .sec > h2 { font-size: 1.45rem }
 .erow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding-block: 6px; border-bottom: 1px solid var(--hair) }
 .erow > [id^="sN-"] { grid-column: 1 / 4; grid-row: 1 } .erow > .xb { grid-column: 4; grid-row: 1 }
 @media (max-width: 560px) { .erow { grid-template-columns: 1fr 1fr 44px } .erow > :first-child { grid-column: 1 / -1 } }
-.xb { width: 44px; height: 44px; border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--hair-2); font-size: 1.1rem }
+.xb { width: 44px; height: 44px; border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--hair-2); font-size: 1.1rem }
 .tgl { display: flex; gap: 6px; flex-wrap: wrap }
-.tgl button { padding: 8px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--hair-2); font-weight: 600; font-size: .9rem }
+.tgl button { padding: 8px 12px; border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--hair-2); font-weight: 600; font-size: .9rem }
 .tgl button[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none }
 .switch { display: flex; gap: 10px; align-items: center; font-weight: 600 }
 .switch input { width: 20px; height: 20px }
 .cust { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid var(--hair) }
 .cust .r { text-align: right; font-size: .88rem }
-.bc { border-radius: 14px; background: var(--card); padding: 14px; display: grid; gap: 12px }
+.bc { border-radius: 0; background: var(--card); padding: 14px; display: grid; gap: 12px }
 .bc .hd { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center }
 .bc .hd .av { width: 44px; height: 44px; grid-row: span 2 }
 .bc .hd b { font-weight: 600 }
 .bc.off { opacity: .6 }
 .cards { display: grid; gap: 10px }
-.savebar { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); margin-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--band); color: var(--on-band); font-weight: 600 }
+.savebar { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); margin-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 0; background: var(--band); color: var(--on-band); font-weight: 600 }
 @media (min-width: 900px) { .savebar { bottom: 12px } }
 .savebar .btn { background: var(--on-band); color: var(--band) }
-.linkbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--r); background: var(--card) }
+.linkbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 0; background: var(--card) }
 .linkbox .mono { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; user-select: all }
 </style>
 </head>
@@ -137,7 +137,7 @@ const ICON = {
   saatler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   ayar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
 };
-const SCISSORS = '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const SCISSORS = '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 0H32V25L25 32H0V7Z" fill="#0b0b0b"/><path d="M10.5 22V10l11 12V10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
 
 let me = null, shopSlug = null, page = "ajanda", A = null, range = null;
 let date = null, filter = "all", openId = null, cancelAsk = null, rejectAsk = null;
