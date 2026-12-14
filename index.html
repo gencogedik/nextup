@@ -6,9 +6,6 @@
 <title>NextUp</title>
 <meta name="description" content="Saç randevunu al: hizmeti, günü ve saati seç, onay gelsin.">
 <meta name="theme-color" content="#f6f6f5">
-<link rel="apple-touch-icon" href="/assets/app-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<script src="/assets/install.js?v=1"></script>
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css?v=sq1">
@@ -85,14 +82,12 @@ body.barred { padding-bottom: 120px }
 .land form input { flex: 1 1 220px }
 
 footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
-.inst{margin:28px 0 8px;display:grid;gap:10px;justify-items:start}.inst p{margin:0;max-width:36ch}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top"><a class="brand" id="brand" href="/"><span>NextUp</span></a><div class="right"><button class="btn light sm" data-act="mine" id="mineBtn" hidden>Randevularım</button></div></header>
   <main id="app"><div class="empty" style="margin-top:30px">Yükleniyor…</div></main>
-  <div id="inst"></div>
   <footer><span id="foot">NextUp</span><a class="link small" id="stilistLink" href="/panel">Kuaför girişi</a></footer>
 </div>
 <div class="nextbar" id="nextbar" aria-live="polite"></div>
@@ -186,9 +181,6 @@ function render() {
   if (!S) return;
   const c = S.cfg;
   document.title = c.shopName + " randevu"; $("brand").href = "/" + SLUG;
-  if (!document.querySelector('link[rel=manifest]')) { const l = document.createElement("link"); l.rel = "manifest"; l.href = `/api/public?shop=${encodeURIComponent(SLUG)}&action=manifest`; document.head.appendChild(l);
-    const t = document.createElement("meta"); t.name = "apple-mobile-web-app-title"; t.content = c.shopName; document.head.appendChild(t); }
-  instBox();
   $("foot").textContent = "NextUp // online randevu"; $("stilistLink").href = "/panel?d=" + encodeURIComponent(SLUG);
   $("mineBtn").hidden = !myList().length || view === "mine";
   const app = $("app");
@@ -368,21 +360,6 @@ async function load() {
   setInterval(() => { if (document.visibilityState === "visible" && !sheet && view === "book" && !done && !manage) load(); }, 30000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !sheet && S) load(); });
 })();
-
-// customers who come back often can keep the salon on their home screen
-var instOpen = false;
-function instBox() {
-  const box = $("inst"), st = window.NextUpInstall ? NextUpInstall.state() : "installed";
-  if (!box) return;
-  if (st === "installed" || !SLUG) { box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="inst"><button class="btn light sm" data-act="install">Ana ekrana ekle</button>${instOpen && st !== "prompt" ? `<p class="soft small">${esc(NextUpInstall.help(st))}</p>` : ""}</div>`;
-}
-document.addEventListener("nextup-install", instBox);
-document.addEventListener("click", async (e) => {
-  if (!e.target.closest('[data-act="install"]')) return;
-  if (NextUpInstall.state() === "prompt") await NextUpInstall.prompt(); else instOpen = !instOpen;
-  instBox();
-});
 </script>
 </body>
 </html>
