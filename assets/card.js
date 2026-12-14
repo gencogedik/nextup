@@ -32,7 +32,21 @@
     const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
     const INK = "#0b0b0b", SOFT = "#6b6b6b", PAPER = "#f6f6f5", PINK = "#e9a9cf", RED = "#c0261c";
     const track = (t, x, y, sp) => { let cx = x; for (const ch of t) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + sp; } };
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H); ctx.fillStyle = PINK; ctx.fillRect(0, 0, W, 14); ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+    // mascot marks scattered behind everything, same layout for the same user
+    const marks = await Promise.all([1, 2, 3, 4, 5].map((i) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = `/assets/marks/m${i}.png`; })));
+    let seed = 0; for (const c of String(d.username || "x") + (d.shopName || "")) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const placed = [];
+    for (let k = 0; k < 400 && placed.length < 26; k++) {
+      const s = 70 + rnd() * 90, x = rnd() * W, y = 40 + rnd() * (H - 80);
+      if (placed.some((p) => Math.hypot(p.x - x, p.y - y) < (p.s + s) * 0.62)) continue;
+      placed.push({ x, y, s });
+      const im = marks[Math.floor(rnd() * 5)]; if (!im) continue;
+      const r = (rnd() - 0.5) * 0.9, h = s * im.height / im.width;
+      ctx.save(); ctx.globalAlpha = 0.09 + rnd() * 0.06; ctx.translate(x, y); ctx.rotate(r); ctx.drawImage(im, -s / 2, -h / 2, s, h); ctx.restore();
+    }
+    ctx.fillStyle = PINK; ctx.fillRect(0, 0, W, 14); ctx.textBaseline = "alphabetic";
     // logo: box with two chamfered corners
     const lx = 90, ly = 100, lw = 330, lh = 110, ch = 30;
     const cham = (x, y, w, h, c) => { ctx.beginPath(); ctx.moveTo(x + c, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - c); ctx.lineTo(x + w - c, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + c); ctx.closePath(); };
