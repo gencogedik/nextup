@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Stilist paneli · NextUp</title>
+<title>NextUp panel</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f6f5">
+<meta name="theme-color" content="#eceaef">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/panel/manifest.webmanifest">
@@ -14,9 +14,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="NextUp Stilist">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="/assets/fonts.css?v=1">
-<link rel="stylesheet" href="/assets/base.css?v=nu1">
-<script src="/assets/card.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/fonts.css?v=3">
+<link rel="stylesheet" href="/assets/base.css?v=nu3">
+<script src="/assets/card.js?v=3" defer></script>
 <style>
 .or { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: .85rem }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--hair) }
@@ -30,7 +30,7 @@ header.top .shop { margin-right: auto; min-width: 0 }
 header.top .shop b { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; font-size: 1.3rem; display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .me { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: .9rem }
 .me:hover { background: var(--card) }
-.av { width: 30px; height: 30px; border-radius: 50%; background: var(--band-soft); color: var(--ink); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
+.av { width: 30px; height: 30px; border-radius: 50%; background: var(--karamel-soft); color: var(--ink); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 4px; background: var(--paper); border-top: 1px solid var(--hair); padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) }
 nav.tabs button { flex: 1; max-width: 150px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; font-size: .78rem; font-weight: 600; color: var(--soft); position: relative }
 nav.tabs button svg { width: 22px; height: 22px }
@@ -72,7 +72,8 @@ nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min
 .sn { font-size: .9rem; color: var(--soft); background: var(--paper); border-radius: 8px; padding: 6px 10px }
 .sec { padding-block: 22px 0; display: grid; gap: 12px }
 .sec > h2 { font-size: 1.45rem }
-.erow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: center }
+.erow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding-block: 6px; border-bottom: 1px solid var(--hair) }
+.erow > [id^="sN-"] { grid-column: 1 / 4; grid-row: 1 } .erow > .xb { grid-column: 4; grid-row: 1 }
 @media (max-width: 560px) { .erow { grid-template-columns: 1fr 1fr 44px } .erow > :first-child { grid-column: 1 / -1 } }
 .xb { width: 44px; height: 44px; border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--hair-2); font-size: 1.1rem }
 .tgl { display: flex; gap: 6px; flex-wrap: wrap }
@@ -136,7 +137,7 @@ const ICON = {
   saatler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   ayar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
 };
-const SCISSORS = '<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="nu-m"><rect width="32" height="32" rx="7" fill="#fff"/><circle cx="0" cy="16" r="4.2" fill="#000"/><circle cx="32" cy="16" r="4.2" fill="#000"/></mask></defs><rect width="32" height="32" rx="7" fill="#134e44" mask="url(#nu-m)"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#e8673f" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const SCISSORS = '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>';
 
 let me = null, shopSlug = null, page = "ajanda", A = null, range = null;
 let date = null, filter = "all", openId = null, cancelAsk = null, rejectAsk = null;
@@ -189,7 +190,7 @@ function render(force) {
   if (!force && (typing() || sheet)) { pending = true; return; }
   pending = false;
   const c = A ? A.cfg : null, pc = A ? A.pending.length : 0;
-  document.title = (pc ? `(${pc}) ` : "") + (c ? c.shopName + " · " : "") + "Stilist paneli";
+  document.title = (pc ? `(${pc}) ` : "") + (c ? c.shopName + ", " : "") + "panel";
   $("root").innerHTML = `${me.imp ? `<div class="note" style="margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:var(--ink);color:var(--paper)"><span><b style="color:var(--band)">Yönetici modu.</b> Bu salona ${esc(me.imp)} olarak, sahip yetkisiyle girdin.</span><span class="acts" style="flex:none"><a class="btn y sm" href="/yonetim">Yönetime dön</a><button class="btn sm" style="background:var(--paper);color:var(--ink)" data-act="logout">Salondan çık</button></span></div>` : ""}<header class="top"><div class="shop"><b>${esc(c ? c.shopName : "")}</b><span class="lbl">${owner() ? "Salon sahibi" : "Stilist paneli"}</span></div>
     <button class="me" data-act="go" data-v="hesap" aria-label="Hesabım"><span class="av">${esc(ini(me.name))}</span><span>${esc(me.name)}</span></button></header>
     <nav class="tabs" aria-label="Menü">${pages().map(([k, l]) => `<button data-act="go" data-v="${k}" ${page === k ? 'aria-current="page"' : ""}>${ICON[k]}<span>${l}</span>${k === "ajanda" && pc ? `<span class="badge">${pc}</span>` : ""}</button>`).join("")}</nav>
@@ -253,12 +254,12 @@ function vAgenda() {
   const strip = Array.from({ length: 16 }, (_, i) => addDays(n.date, i - 1));
   const noChair = !barbers().length;
   return `${noChair ? `<div class="note" style="margin-top:16px;box-shadow:inset 0 0 0 1.5px var(--bad)"><b>Müşteri sayfan şu an kapalı: hiç stilist yok.</b> Müşterilerin randevu alabilmesi için ${owner() ? `kendi koltuğunu aç ya da stilist ekle.<div class="acts" style="margin-top:10px"><button class="btn sm" data-act="chair" data-v="1">Ben de müşteri alıyorum</button><button class="btn light sm" data-act="go" data-v="stilistler">Stilist ekle</button></div>` : "salon sahibinin bir stilist koltuğu açması gerekiyor."}</div>` : ""}
-  <div class="ph"><div><span class="lbl">${esc(dayLong(date))}${closed ? " · kapalı" : ""}</span><h1>${date === n.date ? "Bugün" : esc(dshort(date) + " " + dnum(date) + " " + dmon(date))}</h1></div>
+  <div class="ph"><div><h1>${date === n.date ? "Bugün" : esc(dayLong(date))}</h1>${closed ? `<span class="soft">Bu gün kapalı</span>` : date === n.date ? `<span class="soft">${esc(dayLong(date))}</span>` : ""}</div>
     <div class="acts"><button class="btn" data-act="newBook">+ Randevu</button><button class="btn light" data-act="newBlock">Saat kapat</button></div></div>
-  ${A.pending.length ? `<div class="inbox"><div class="h"><b>Onay bekleyen ${A.pending.length} talep</b><span class="soft small">Onaylayınca kesinleşir</span></div>
+  ${A.pending.length ? `<div class="inbox"><div class="h"><b>${A.pending.length === 1 ? "Bir istek seni bekliyor" : A.pending.length + " istek seni bekliyor"}</b></div>
     ${A.pending.slice(0, 20).map(p => `<div class="req"><span class="tm">${p.time}<small>${esc(dshort(p.date))} ${dnum(p.date)} ${dmon(p.date)}</small></span>
-      <div style="min-width:0"><b>${esc(p.name)}</b> <span class="soft small">· ${esc(p.serviceName)}${owner() && barbers().length > 1 ? " · " + esc(bname(p.barberId)) : ""} · ${ago(p.createdAt)}</span>${p.note ? `<div class="cn"><span class="band">${esc(p.note)}</span></div>` : ""}
-        <label class="fld rmsg" for="rm-${p.id}"><span>Müşteriye not <span class="soft">(isteğe bağlı · onay ya da redle birlikte gider)</span></span><input id="rm-${p.id}" data-rm="${p.id}" maxlength="160" value="${esc(reqMsg[p.id] || "")}" placeholder="${rejectAsk === p.id ? "Örn. o saatte doluyum, 16:00 uygun" : "Örn. 5 dk erken gel"}"></label>
+      <div style="min-width:0"><b>${esc(p.name)}</b> <span class="soft small">${esc(p.serviceName)}${owner() && barbers().length > 1 ? ", " + esc(bname(p.barberId)) : ""}, ${ago(p.createdAt)}</span>${p.note ? `<div class="cn"><span class="band">${esc(p.note)}</span></div>` : ""}
+        <label class="fld rmsg" for="rm-${p.id}"><span>Müşteriye not <span class="soft">(isteğe bağlı)</span></span><input id="rm-${p.id}" data-rm="${p.id}" maxlength="160" value="${esc(reqMsg[p.id] || "")}" placeholder="${rejectAsk === p.id ? "Örn. o saatte doluyum, 16:00 uygun" : "Örn. 5 dk erken gel"}"></label>
         ${rejectAsk === p.id ? `<div class="line" style="margin-top:8px"><span class="soft small">Talep reddedilsin mi?</span><button class="btn light sm" data-act="rejNo">Vazgeç</button><button class="btn danger sm" data-act="rejYes" data-id="${p.id}">Evet, reddet</button></div>` : ""}</div>
       <div class="q">${rejectAsk === p.id ? "" : `<button class="btn sm" data-act="approve" data-id="${p.id}">Onayla</button><button class="btn light sm" data-act="rejAsk" data-id="${p.id}">Reddet</button>`}</div></div>`).join("")}</div>` : ""}
   ${pushCard(true)}
@@ -266,31 +267,31 @@ function vAgenda() {
     <label class="day" style="cursor:pointer" title="Başka gün"><span class="dn">Diğer</span><span class="dd">…</span><input type="date" id="pick" value="${date}" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Gün seç"></label></div>
   ${owner() && barbers().length > 1 ? `<div class="tgl" style="margin-top:8px"><button data-act="filter" data-v="all" aria-pressed="${filter === "all"}">Tüm stilistler</button>${barbers().map(b => `<button data-act="filter" data-v="${b.id}" aria-pressed="${filter === b.id}">${esc(b.name)}</button>`).join("")}</div>` : ""}
   <div class="sum"><span><b>${act.length}</b> randevu</span><span><b>${day.filter(b => b.status === "talep").length}</b> onay bekliyor</span><span><b>${day.filter(b => b.status === "geldi").length}</b> geldi</span><span><b>${tl(ciro)}</b> ciro</span>
-    <span class="soft">Son 7 gün ${A.stats.online7} online · gelmeme %${A.stats.noshow}</span>${fbar ? `<span class="soft">${fbar.step} dk dilim</span>` : ""}</div>
-  <div class="list">${items.map(i => i.k === "b" ? rowB(i.b) : i.k === "k" ? rowK(i.g) : i.k === "br" ? `<div class="gap blk"><span class="mono">${fmt(i.s)}</span><span>Öğle arası · ${fmt(i.s)}–${fmt(i.e)}</span></div>` : `<div class="gap"><span class="mono">${fmt(i.s)}</span><span>Boş · ${fmt(i.s)}–${fmt(i.e)}</span></div>`).join("")
+    <span class="soft">Son 7 günde ${A.stats.online7} online istek, gelmeyen %${A.stats.noshow}</span></div>
+  <div class="list">${items.map(i => i.k === "b" ? rowB(i.b) : i.k === "k" ? rowK(i.g) : i.k === "br" ? `<div class="gap blk"><span class="mono">${fmt(i.s)}</span><span>Öğle arası, ${fmt(i.s)}–${fmt(i.e)}</span></div>` : `<div class="gap"><span class="mono">${fmt(i.s)}</span><span>Boş · ${fmt(i.s)}–${fmt(i.e)}</span></div>`).join("")
     || `<div class="empty" style="margin-top:14px"><b>${closed ? "Kapalı gün." : "Randevu yok."}</b> ${owner() && filter === "all" && !closed ? "Boş aralıkları görmek için bir stilist seç. " : ""}Müşteriler online talep gönderdikçe yukarıda onayına düşer; telefonla arayanları “+ Randevu” ile ekle.</div>`}</div>`;
 }
-function rowK(g) { return `<div class="row blk"><span class="tm">${g.time}<small>${fmt(toMin(g.time) + g.dur)}</small></span><div class="x"><b>${esc(g.label)}</b><span class="soft small">${owner() ? esc(bname(g.barberId)) + " · " : ""}Müşterilere kapalı</span></div><div class="q"><button class="btn light sm" data-act="unblock" data-v="${g.id}">Aç</button></div></div>`; }
+function rowK(g) { return `<div class="row blk"><span class="tm">${g.time}<small>${fmt(toMin(g.time) + g.dur)}</small></span><div class="x"><b>${esc(g.label)}</b><span class="soft small">${owner() && barbers().length > 1 ? esc(bname(g.barberId)) + ", " : ""}Müşterilere kapalı</span></div><div class="q"><button class="btn light sm" data-act="unblock" data-v="${g.id}">Aç</button></div></div>`; }
 function rowB(b) {
   const open = openId === b.id, v = A.visits[b.phone] || 0, live = OPEN.includes(b.status);
-  const who = b.source === "online" ? "Online talep" : `Telefon · ${esc(A.names[b.by] || "salon")} ekledi`;
+  const who = b.source === "online" ? "online istedi" : `${esc(A.names[b.by] || "salon")} ekledi`;
   const wa = `https://wa.me/9${b.phone}?text=${encodeURIComponent(`Merhaba ${b.name}, ${A.cfg.shopName} randevunuz ${dayLong(b.date)} saat ${b.time}. Görüşmek üzere!`)}`;
   const q = b.status === "talep" ? `<button class="btn sm" data-act="approve" data-id="${b.id}">Onayla</button><button class="btn light sm" data-act="open" data-v="${b.id}">Detay</button>`
     : b.status === "onayli" ? `<button class="btn sm" data-act="st" data-id="${b.id}" data-v="geldi">Geldi</button><button class="btn light sm" data-act="st" data-id="${b.id}" data-v="gelmedi">Gelmedi</button>`
     : b.status === "iptal" || b.status === "red" ? `<button class="btn light sm" data-act="restore" data-id="${b.id}">Geri al</button>` : `<button class="btn light sm" data-act="st" data-id="${b.id}" data-v="onayli">Geri al</button>`;
   return `<div class="row ${b.status}"><span class="tm">${b.time}<small>${fmt(toMin(b.time) + b.dur)}</small></span>
     <div class="x" data-act="open" data-v="${b.id}"><div><b>${esc(b.name)}</b> <span class="tag ${TAG[b.status]}">${ST[b.status]}</span>${v === 0 && live ? ` <span class="tag mut">Yeni</span>` : v > 1 ? ` <span class="tag mut">${v}. ziyaret</span>` : ""}</div>
-      <span class="soft small">${esc(b.serviceName)} · ${tl(b.price)}${owner() && filter === "all" ? " · " + esc(bname(b.barberId)) : ""} · ${who} ${ago(b.createdAt)}${live && b.date >= nowTR().date ? " · " + until(b.date, b.time) : ""}</span>
+      <span class="soft small">${esc(b.serviceName)}, ${tl(b.price)}${owner() && filter === "all" && barbers().length > 1 ? ", " + esc(bname(b.barberId)) : ""}<br>${who} ${ago(b.createdAt)}${live && b.date >= nowTR().date ? ", " + until(b.date, b.time) : ""}</span>
       ${b.note ? `<span class="cn">Not: <span class="band">${esc(b.note)}</span></span>` : ""}${b.staffNote ? `<span class="sn">${esc(b.staffNote)}</span>` : ""}</div>
     <div class="q">${q}</div>
     ${open ? `<div class="det">
-      ${b.phone ? `<div class="line"><a class="btn light sm" href="tel:${b.phone}">Ara · ${esc(pretty(b.phone))}</a><a class="btn light sm" href="${wa}" target="_blank" rel="noopener">WhatsApp mesajı</a></div>` : `<span class="soft small">Telefon numarası girilmemiş.</span>`}
+      ${b.phone ? `<div class="line"><a class="btn light sm" href="tel:${b.phone}">Ara ${esc(pretty(b.phone))}</a><a class="btn light sm" href="${wa}" target="_blank" rel="noopener">WhatsApp mesajı</a></div>` : `<span class="soft small">Telefon numarası girilmemiş.</span>`}
       <label class="fld" for="sn-${b.id}"><span>Stilist notu <span class="soft">(müşteri görmez)</span></span><textarea id="sn-${b.id}" maxlength="300" placeholder="Örn. 7.1 küllü kahve, 30 dk beklesin">${esc(b.staffNote)}</textarea></label>
       <div><button class="btn light sm" data-act="note" data-id="${b.id}">Notu kaydet</button></div>
       ${live ? `<div class="line"><label class="fld" for="mvD-${b.id}"><span>Yeni gün</span><input type="date" id="mvD-${b.id}" value="${b.date}" min="${nowTR().date}" data-mv="${b.id}"></label>
         <label class="fld" for="mvT-${b.id}"><span>Yeni saat</span><select id="mvT-${b.id}">${freeOpts(b.barberId, b.date, b.dur, b.id, b.time)}</select></label><button class="btn sm" data-act="move" data-id="${b.id}">Taşı</button></div>
       ${cancelAsk === b.id ? `<div class="line"><span style="font-weight:600;align-self:center">İptal edilsin mi?</span><button class="btn light sm" data-act="cancelNo">Vazgeç</button><button class="btn danger sm" data-act="cancelYes" data-id="${b.id}">Evet, iptal et</button></div>` : `<div><button class="btn danger sm" data-act="cancelAsk" data-id="${b.id}">Randevuyu iptal et</button></div>`}`
-      : `<span class="soft small">${b.status === "red" ? "Reddedildi" + (b.rejectReason ? " · müşteriye not: " + esc(b.rejectReason) : "") : b.status === "iptal" ? "İptal eden: " + (b.closedBy === "musteri" ? "müşteri" : "salon") : ""}</span>`}
+      : `<span class="soft small">${b.status === "red" ? "Reddedildi" + (b.rejectReason ? ". Müşteriye notun: " + esc(b.rejectReason) : "") : b.status === "iptal" ? "İptal eden: " + (b.closedBy === "musteri" ? "müşteri" : "salon") : ""}</span>`}
       ${b.shopMsg && b.status !== "red" ? `<span class="soft small">Müşteriye notun: “${esc(b.shopMsg)}”</span>` : ""}
       ${b.history && b.history.length ? `<span class="soft small">Taşındı: ${b.history.map(h => esc(h.from.slice(5) + " → " + h.to.slice(5))).join(", ")}</span>` : ""}
     </div>` : ""}</div>`;
@@ -308,7 +309,7 @@ function renderSheet() {
     const s = c.services.find(x => x.id === sheet.svc) || c.services[0]; sheet.svc = s.id;
     w.innerHTML = `<div class="scrim" data-act="close"><form class="sheet" id="bf" novalidate><h2>Randevu <span class="band">ekle</span></h2><p class="soft small" style="margin:-8px 0 0">Telefonla ya da salonda alınan randevular doğrudan onaylı kaydedilir.</p>
       <div class="grid2">
-        <label class="fld" for="bSvc"><span>Hizmet</span><select id="bSvc" data-re>${c.services.map(x => `<option value="${x.id}" ${x.id === s.id ? "selected" : ""}>${esc(x.name)} · ${x.dur} dk · ${tl(x.price)}</option>`).join("")}</select></label>
+        <label class="fld" for="bSvc"><span>Hizmet</span><select id="bSvc" data-re>${c.services.map(x => `<option value="${x.id}" ${x.id === s.id ? "selected" : ""}>${esc(x.name)}, ${x.dur} dk, ${tl(x.price)}</option>`).join("")}</select></label>
         ${bs.length > 1 ? `<label class="fld" for="bBar"><span>Stilist</span><select id="bBar" data-re>${bs.map(b => `<option value="${b.id}" ${b.id === sheet.barber ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></label>` : ""}
         <label class="fld" for="bDate"><span>Gün</span><input type="date" id="bDate" value="${sheet.date}" min="${nowTR().date}" data-re></label>
         <label class="fld" for="bTime"><span>Saat</span><select id="bTime">${freeOpts(sheet.barber, sheet.date, s.dur, null, sheet.time)}</select></label>
@@ -338,13 +339,13 @@ async function saveBook() {
   readBook(); if (!sheet.time) { sheet.err = "Boş bir saat seç."; return renderSheet(); }
   busy = true; renderSheet();
   try { const r = await call("/api/staff?action=book", { serviceId: sheet.svc, barberId: sheet.barber, date: sheet.date, time: sheet.time, name: sheet.name, phone: sheet.phone, note: sheet.note });
-    busy = false; date = r.booking.date; sheet = null; renderSheet(); toast(r.booking.name + " · " + r.booking.time + " eklendi"); await loadAgenda(true);
+    busy = false; date = r.booking.date; sheet = null; renderSheet(); toast(r.booking.name + ", " + r.booking.time + " eklendi"); await loadAgenda(true);
   } catch (e) { busy = false; sheet.err = e.message; renderSheet(); }
 }
 async function saveBlock() {
   busy = true;
   try { const bid = owner() ? $("kBar").value : me.barberId; const r = await call("/api/staff?action=block", { barberId: bid, date: $("kDate").value, from: $("kFrom").value, to: $("kTo").value, label: $("kLabel").value });
-    busy = false; date = $("kDate").value; sheet = null; renderSheet(); toast(r.skipped ? "Kapatıldı · dolu dakikalar atlandı" : "Saat kapatıldı"); await loadAgenda(true);
+    busy = false; date = $("kDate").value; sheet = null; renderSheet(); toast(r.skipped ? "Kapatıldı. Dolu dakikalar atlandı." : "Saat kapatıldı"); await loadAgenda(true);
   } catch (e) { busy = false; sheet.err = e.message; renderSheet(); }
 }
 
@@ -405,7 +406,7 @@ function bCard(b, i) {
   return `<div class="bc ${b.active ? "" : "off"}"><div class="hd"><span class="av" style="background:${COLORS[i % COLORS.length]}">${esc(ini(b.name))}</span>
       <b>${esc(b.name)}${b.id === me.barberId ? ' <span class="tag mut">Sen</span>' : ""}${b.active ? "" : ' <span class="tag iptal">Gizli</span>'}</b>
       <button class="btn light sm" data-act="editB" data-v="${b.id}" style="grid-row:span 2">${open ? "Kapat" : "Düzenle"}</button>
-      <span class="soft small">${b.title ? esc(b.title) + " · " : ""}${b.step} dk dilim · ${esc(b.open)}–${esc(b.close)}${b.closed.length ? " · " + b.closed.map(d => DAYS[d]).join(", ") + " izinli" : ""} · ${l ? "giriş: <span class='mono'>" + esc(l.username) + "</span>" + (l.disabled ? " (kapalı)" : "") : "giriş hesabı yok"}</span>${l && !l.disabled ? `<button class="link small" data-act="card" data-u="${esc(l.username)}" style="justify-self:start">Giriş kartı</button>` : ""}</div>
+      <span class="soft small">${b.title ? esc(b.title) + ", " : ""}${b.step} dakikada bir, ${esc(b.open)}–${esc(b.close)}${b.closed.length ? "<br>İzinli: " + b.closed.map(d => DAYS[d]).join(", ") : ""}<br>${l ? "Giriş: <span class='mono'>" + esc(l.username) + "</span>" + (l.disabled ? " (kapalı)" : "") : "Giriş hesabı yok"}</span>${l && !l.disabled ? `<button class="link small" data-act="card" data-u="${esc(l.username)}" style="grid-column:2;justify-self:start;margin-top:4px">Giriş kartını göster</button>` : ""}</div>
     ${open ? `<form class="line" data-rename="${b.id}" novalidate><label class="fld" for="bn-${b.id}"><span>Ad</span><input id="bn-${b.id}" maxlength="40" value="${esc(b.name)}"></label><button class="btn light sm" type="submit">Adı kaydet</button></form>
       ${vHours(b.id, false, team.barbers)}
       <div class="sec" style="padding-top:6px"><h2 style="font-size:1.2rem">Giriş hesabı</h2>
@@ -454,7 +455,8 @@ function vSettings() {
       <label class="fld" for="cCan"><span>Müşteri en geç ne zaman iptal eder</span>${opt("cCan", c.cancelHours, [[0, "Son ana kadar"], [1, "1 saat önce"], [2, "2 saat önce"], [6, "6 saat önce"], [24, "1 gün önce"]])}</label></div></div>
     <div class="sec"><h2>Hizmetler</h2>${c.services.map(s => `<div class="erow"><input aria-label="Hizmet adı" id="sN-${s.id}" maxlength="40" value="${esc(s.name)}">
       <select aria-label="Süre" id="sD-${s.id}">${DURS.map(d => `<option value="${d}" ${s.dur === d ? "selected" : ""}>${d} dk</option>`).join("")}</select>
-      <input aria-label="Fiyat (TL)" id="sP-${s.id}" type="number" min="0" step="10" value="${s.price}"><button class="xb" data-act="delSvc" data-v="${s.id}" aria-label="${esc(s.name)} sil">×</button></div>`).join("")}
+      <input aria-label="Fiyat (TL)" id="sP-${s.id}" type="number" min="0" step="10" value="${s.price}">
+      <select aria-label="Kimin için" id="sG-${s.id}"><option value="kadin" ${s.grp === "kadin" ? "selected" : ""}>Kadın</option><option value="erkek" ${s.grp === "erkek" ? "selected" : ""}>Erkek</option><option value="" ${!s.grp ? "selected" : ""}>Herkes</option></select><button class="xb" data-act="delSvc" data-v="${s.id}" aria-label="${esc(s.name)} sil">×</button></div>`).join("")}
       <div><button class="btn light sm" data-act="addSvc">+ Hizmet ekle</button></div></div>
     ${saveBar(JSON.stringify(c) !== JSON.stringify(cfgBase()))}`;
 }
@@ -464,7 +466,7 @@ function updateSaveBar() { const b = $("saveBar"); const ch = JSON.stringify(dra
 function readDraft() {
   if (!draft || !$("cShop")) return; const v = (i) => $(i).value;
   Object.assign(draft, { shopName: v("cShop"), slug: v("cSlug").trim().toLowerCase(), address: v("cAddr"), phone: v("cPhone"), open: v("cOpen"), close: v("cClose"), breakStart: v("cBs"), breakEnd: v("cBe"), horizon: +v("cHor"), minNotice: +v("cMin"), cancelHours: +v("cCan") });
-  draft.services.forEach(s => { if ($("sN-" + s.id)) { s.name = v("sN-" + s.id); s.dur = +v("sD-" + s.id); s.price = Math.max(0, Math.round(+v("sP-" + s.id) || 0)); } });
+  draft.services.forEach(s => { if ($("sN-" + s.id)) { s.name = v("sN-" + s.id); s.dur = +v("sD-" + s.id); s.price = Math.max(0, Math.round(+v("sP-" + s.id) || 0)); s.grp = v("sG-" + s.id) || ""; } });
 }
 
 /* ---------- phone notifications ---------- */
@@ -535,7 +537,7 @@ async function openCard(username, renew) {
 /* ---------- account ---------- */
 function vAccount() {
   const link = location.origin + "/" + shopSlug;
-  return `<div class="ph"><div><span class="lbl">${owner() ? "Salon sahibi" : "Stilist"} · ${esc(shopSlug)}</span><h1>Hesabım</h1></div></div>
+  return `<div class="ph"><div><h1>Hesabım</h1></div></div>
     <div class="rows" style="max-width:520px"><div><span>Kullanıcı adı</span><span class="mono">${esc(me.username)}</span></div><div><span>Salon kodu</span><span class="mono">${esc(shopSlug)}</span></div></div>
     <div class="linkbox" style="margin-top:12px;max-width:520px"><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Bağlantıyı kopyala</button></div>
     <div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">Kartı göster</button></div>
@@ -595,7 +597,7 @@ document.addEventListener("click", async (e) => {
     case "hideB": try { await call("/api/admin?action=barber", { barberId: v, active: el.dataset.d === "1" }); team = null; await loadAgenda(true); toast("Güncellendi"); } catch (x) { toast(x.message); } render(true); break;
     case "delB": if (el.dataset.sure) { try { await call("/api/admin?action=removeBarber", { barberId: v }); editB = null; team = null; await loadAgenda(true); toast("Stilist silindi"); } catch (x) { toast(x.message); } render(true); } else { el.dataset.sure = "1"; el.textContent = "Emin misin? Sil"; } break;
     case "closed": { const d = +v; draft.closed = draft.closed.includes(d) ? draft.closed.filter(x => x !== d) : [...draft.closed, d]; render(true); break; }
-    case "addSvc": draft.services.push({ id: "s" + Date.now().toString(36), name: "Yeni hizmet", dur: 30, price: 0 }); render(true); break;
+    case "addSvc": draft.services.push({ id: "s" + Date.now().toString(36), name: "Yeni hizmet", dur: 30, price: 0, grp: "kadin" }); render(true); break;
     case "delSvc": if (draft.services.length > 1) draft.services = draft.services.filter(s => s.id !== v); else toast("En az bir hizmet kalmalı"); render(true); break;
     case "resetCfg": draft = null; render(true); break;
     case "saveCfg": try { const r = await call("/api/admin?action=config", { cfg: draft }); shopSlug = r.slug; lsSet("nextup_salon", shopSlug); draft = null; toast("Ayarlar kaydedildi"); await loadAgenda(true); } catch (x) { toast(x.message); } render(true); break;

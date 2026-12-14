@@ -33,7 +33,7 @@ export default handle(async (req, res) => {
     next.minNotice = [0, 30, 60, 120, 240].includes(+n.minNotice) ? +n.minNotice : c.minNotice;
     next.cancelHours = [0, 1, 2, 6, 24].includes(+n.cancelHours) ? +n.cancelHours : c.cancelHours;
     if (Array.isArray(n.services)) {
-      const sv = n.services.slice(0, 30).map(s => ({ id: /^[\w-]{1,20}$/.test(s.id || "") ? s.id : "s" + rid(4), name: clip(s.name, 40) || "Hizmet", dur: DURS.includes(+s.dur) ? +s.dur : 30, price: Math.max(0, Math.round(+s.price || 0)) }));
+      const sv = n.services.slice(0, 30).map(s => ({ id: /^[\w-]{1,20}$/.test(s.id || "") ? s.id : "s" + rid(4), name: clip(s.name, 40) || "Hizmet", dur: DURS.includes(+s.dur) ? +s.dur : 30, price: Math.max(0, Math.round(+s.price || 0)), grp: ["kadin", "erkek"].includes(s.grp) ? s.grp : "" }));
       if (!sv.length) return fail(res, 400, "En az bir hizmet olmalı.");
       next.services = sv;
     }

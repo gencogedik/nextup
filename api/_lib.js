@@ -123,11 +123,14 @@ export const DEFAULT_CFG = {
   open: "09:00", close: "20:00", breakStart: "", breakEnd: "",
   closed: [1], horizon: 14, minNotice: 30, cancelHours: 2,
   services: [
-    { id: "s1", name: "Kesim + fön", dur: 60, price: 900 },
-    { id: "s2", name: "Fön", dur: 30, price: 400 },
-    { id: "s3", name: "Dip boya", dur: 90, price: 1500 },
-    { id: "s4", name: "Balyaj", dur: 180, price: 4000 },
-    { id: "s5", name: "Keratin bakım", dur: 120, price: 2500 }
+    { id: "s1", name: "Kesim ve fön", dur: 60, price: 900, grp: "kadin" },
+    { id: "s2", name: "Fön", dur: 30, price: 400, grp: "kadin" },
+    { id: "s3", name: "Dip boya", dur: 90, price: 1500, grp: "kadin" },
+    { id: "s4", name: "Balyaj", dur: 180, price: 4000, grp: "kadin" },
+    { id: "s5", name: "Keratin bakım", dur: 120, price: 2500, grp: "kadin" },
+    { id: "s6", name: "Erkek kesim", dur: 30, price: 450, grp: "erkek" },
+    { id: "s7", name: "Kesim ve sakal", dur: 45, price: 600, grp: "erkek" },
+    { id: "s8", name: "Erkek renk", dur: 60, price: 900, grp: "erkek" }
   ],
   barbers: []
 };

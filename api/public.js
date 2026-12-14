@@ -5,6 +5,10 @@ import { send, fail, body, query, ip, rateLimit, handle, getCfg, publicCfg, hall
 
 export default handle(async (req, res) => {
   const q = query(req), a = q.action;
+  if (req.method === "GET" && a === "only") {   // the home page opens the salon directly when the platform has exactly one
+    const open = Object.values(await hallJSON("shops")).filter(s => !s.disabled);
+    return send(res, 200, { slug: open.length === 1 ? open[0].slug : null });
+  }
   const shop = await shopBySlug(q.shop);
   if (!shop) return fail(res, 404, "Salon bulunamadı. Bağlantıyı kontrol et.");
   if (shop.disabled) return fail(res, 403, "Bu salon şu an online randevu almıyor.");
