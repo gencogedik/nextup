@@ -440,6 +440,7 @@ function vSettings() {
   const opt = (id, v, list) => `<select id="${id}">${list.map(([x, l]) => `<option value="${x}" ${+v === x ? "selected" : ""}>${l}</option>`).join("")}</select>`;
   const link = location.origin + "/" + shopSlug;
   return `<div class="ph"><div><h1>Ayarlar</h1></div></div>
+    <div class="note" style="max-width:520px;margin:0 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>QR giriş kartı</b><br><span class="soft small">Başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>
     <div class="linkbox"><span class="soft small">Müşteri bağlantın</span><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Kopyala</button><a class="btn light sm" href="/${esc(shopSlug)}" target="_blank" rel="noopener">Aç</a></div>
     <div class="sec"><h2>Salon</h2><div class="grid2">
       <label class="fld" for="cShop"><span>Salon adı</span><input id="cShop" maxlength="40" value="${esc(c.shopName)}"></label>
@@ -540,7 +541,7 @@ function vAccount() {
   return `<div class="ph"><div><h1>Hesabım</h1></div></div>
     <div class="rows" style="max-width:520px"><div><span>Kullanıcı adı</span><span class="mono">${esc(me.username)}</span></div><div><span>Salon kodu</span><span class="mono">${esc(shopSlug)}</span></div></div>
     <div class="linkbox" style="margin-top:12px;max-width:520px"><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Bağlantıyı kopyala</button></div>
-    <div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">Kartı göster</button></div>
+    <div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">QR kartı aç</button></div>
     <div style="max-width:520px">${me.imp ? "" : pushCard(false)}</div>
     <form class="sec" id="nmF" novalidate style="max-width:520px"><h2>Adım</h2><div class="line"><label class="fld" for="nName"><span>Görünen ad</span><input id="nName" maxlength="40" value="${esc(me.name)}"></label><button class="btn light" type="submit">Kaydet</button></div></form>
     <form class="sec" id="pwF" novalidate style="max-width:520px"><h2>Şifre değiştir</h2>

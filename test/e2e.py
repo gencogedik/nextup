@@ -132,6 +132,8 @@ async def main():
         # login without shop code, and the QR login card
         ok("login with username only (no shop code)", post("/api/auth?action=login", {"username": user0, "password": pass0})[0] == 200)
         await ow.click("header [data-act=go][data-v=hesap]"); await ow.wait_for_timeout(400)
+        await ow.goto(BASE + "/panel"); await ow.wait_for_timeout(800)
+        await ow.click("[data-v=ayar]"); await ow.wait_for_timeout(600); await ow.screenshot(path=OUT + "05a_settings_qr.png")
         await ow.click("main [data-act=card]"); await ow.wait_for_timeout(1500)
         ok("login card (QR image) opens", await ow.locator(".sc-ov img").count() == 1)
         await ow.screenshot(path=OUT + "05b_card_overlay.png")
