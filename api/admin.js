@@ -1,4 +1,4 @@
-// Shop owner only: shop settings, link name, team (stilists with or without a login).
+// Shop owner only: shop settings, link name, team (kuaförs with or without a login).
 import { send, fail, body, query, handle, getCfg, saveCfg, hallJSON, hgetJSON, hsetJSON, redis, currentUser, userView, hashPass, normUser, clip, rid,
   toMin, trNow, K, OPEN, STEPS, DURS, setSlug, barberView } from "./_lib.js";
 
@@ -43,7 +43,7 @@ export default handle(async (req, res) => {
     return send(res, 200, { cfg: next, slug: u.shopObj.slug });
   }
   if (a === "addBarber") {   // a new chair, optionally with its own login
-    const name = clip(b.name, 40); if (!name) return fail(res, 400, "Stilistin adını yaz.");
+    const name = clip(b.name, 40); if (!name) return fail(res, 400, "Kuaförün adını yaz.");
     const step = STEPS.includes(+b.step) ? +b.step : 30;
     let username = null;
     if (b.username) {
@@ -52,21 +52,21 @@ export default handle(async (req, res) => {
       if (String(b.password || "").length < 8) return fail(res, 400, "Şifre en az 8 karakter olmalı.");
       if (await hgetJSON(UK, username)) return fail(res, 400, "Bu kullanıcı adı alınmış.");
     }
-    if (c.barbers.filter(x => x.active !== false).length >= 20) return fail(res, 400, "En fazla 20 stilist eklenebilir.");
+    if (c.barbers.filter(x => x.active !== false).length >= 20) return fail(res, 400, "En fazla 20 kuaför eklenebilir.");
     const barberId = "b" + rid(4);
     c.barbers = [...c.barbers, { id: barberId, name, title: clip(b.title, 40), step }]; await saveCfg(S, c);
-    if (username) await hsetJSON(UK, username, { username, name, role: "stilist", barberId, ver: 1, createdAt: Date.now(), ...hashPass(b.password) });
+    if (username) await hsetJSON(UK, username, { username, name, role: "kuaför", barberId, ver: 1, createdAt: Date.now(), ...hashPass(b.password) });
     return send(res, 200, { ok: true, barberId });
   }
   if (a === "barber") {     // rename, show/hide a chair
-    const i = c.barbers.findIndex(x => x.id === b.barberId); if (i < 0) return fail(res, 404, "Stilist bulunamadı.");
+    const i = c.barbers.findIndex(x => x.id === b.barberId); if (i < 0) return fail(res, 404, "Kuaför bulunamadı.");
     const nb = { ...c.barbers[i] };
     if (b.name) nb.name = clip(b.name, 40);
     if (b.title !== undefined) nb.title = clip(b.title, 40);
     if (typeof b.active === "boolean") {
-      if (!b.active && await futureOpen(nb.id)) return fail(res, 400, "Bu stilistin açık randevuları var. Önce onları taşı ya da iptal et.");
+      if (!b.active && await futureOpen(nb.id)) return fail(res, 400, "Bu kuaförün açık randevuları var. Önce onları taşı ya da iptal et.");
       nb.active = b.active;
-      if (!c.barbers.some((x, j) => (j === i ? nb.active : x.active !== false))) return fail(res, 400, "En az bir stilist randevu almalı.");
+      if (!c.barbers.some((x, j) => (j === i ? nb.active : x.active !== false))) return fail(res, 400, "En az bir kuaför randevu almalı.");
     }
     c.barbers[i] = nb; await saveCfg(S, c);
     const users = await hallJSON(UK);
@@ -74,7 +74,7 @@ export default handle(async (req, res) => {
     return send(res, 200, { ok: true });
   }
   if (a === "login") {      // give an existing chair a login, or reset / close / open it
-    const barber = c.barbers.find(x => x.id === b.barberId); if (!barber) return fail(res, 404, "Stilist bulunamadı.");
+    const barber = c.barbers.find(x => x.id === b.barberId); if (!barber) return fail(res, 404, "Kuaför bulunamadı.");
     const users = await hallJSON(UK);
     let t = Object.values(users).find(x => x.barberId === barber.id);
     if (!t) {
@@ -82,7 +82,7 @@ export default handle(async (req, res) => {
       if (username.length < 3) return fail(res, 400, "Kullanıcı adı en az 3 harf olmalı (a-z, 0-9).");
       if (users[username]) return fail(res, 400, "Bu kullanıcı adı alınmış.");
       if (String(b.password || "").length < 8) return fail(res, 400, "Şifre en az 8 karakter olmalı.");
-      t = { username, name: barber.name, role: "stilist", barberId: barber.id, ver: 1, createdAt: Date.now(), ...hashPass(b.password) };
+      t = { username, name: barber.name, role: "kuaför", barberId: barber.id, ver: 1, createdAt: Date.now(), ...hashPass(b.password) };
     } else {
       if (t.username === u.username && b.disabled) return fail(res, 400, "Kendi hesabını kapatamazsın.");
       if (b.password) { if (String(b.password).length < 8) return fail(res, 400, "Şifre en az 8 karakter olmalı."); Object.assign(t, hashPass(b.password), { ver: (t.ver || 1) + 1 }); }
@@ -92,13 +92,13 @@ export default handle(async (req, res) => {
     return send(res, 200, { ok: true });
   }
   if (a === "removeBarber") {
-    const barber = c.barbers.find(x => x.id === b.barberId); if (!barber) return fail(res, 404, "Stilist bulunamadı.");
+    const barber = c.barbers.find(x => x.id === b.barberId); if (!barber) return fail(res, 404, "Kuaför bulunamadı.");
     if (barber.id === u.barberId) return fail(res, 400, "Kendi koltuğunu silemezsin; istersen gizle.");
-    if (await futureOpen(barber.id)) return fail(res, 400, "Bu stilistin açık randevuları var. Önce onları taşı ya da iptal et.");
+    if (await futureOpen(barber.id)) return fail(res, 400, "Bu kuaförün açık randevuları var. Önce onları taşı ya da iptal et.");
     const users = await hallJSON(UK);
     for (const x of Object.values(users)) if (x.barberId === barber.id) await redis("HDEL", UK, x.username);
     c.barbers = c.barbers.map(x => x.id === barber.id ? { ...x, active: false, removed: true } : x);
-    if (!c.barbers.some(x => x.active !== false)) return fail(res, 400, "En az bir stilist randevu almalı.");
+    if (!c.barbers.some(x => x.active !== false)) return fail(res, 400, "En az bir kuaför randevu almalı.");
     await saveCfg(S, c);
     return send(res, 200, { ok: true });
   }

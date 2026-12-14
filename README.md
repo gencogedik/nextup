@@ -1,26 +1,26 @@
 # NextUp — kuaförler için online randevu
 
-Çok salonlu bir platform. Her kuaförün kendi bağlantısı, stilistleri ve randevuları var.
+Çok salonlu bir platform. Her kuaförün kendi bağlantısı, kuaförleri ve randevuları var.
 
 | Adres | Kimin için | Ne yapar |
 |---|---|---|
 | `/` | Herkes | Ürün sayfası; kuaförün bağlantı adını yazıp gider |
-| `/<salon>` (örn. `/salon-01`) | Müşteri | Stilisti ve saati seçer, talep gönderir, durumunu ve ne kadar kaldığını görür, iptal eder |
-| `/panel` | Salon sahibi ve stilistler | Salon kodu + kullanıcı adı + şifre ile girer |
+| `/<salon>` (örn. `/salon-01`) | Müşteri | Kuaförü ve saati seçer, talep gönderir, durumunu ve ne kadar kaldığını görür, iptal eder |
+| `/panel` | Salon sahibi ve kuaförler | Salon kodu + kullanıcı adı + şifre ile girer |
 | `/yonetim` | Sen (NextUp'ı satan kişi) | Salon hesabı oluşturur, sahip şifresini yeniler, salonu açar/kapatır |
 
 ## Randevu akışı
 
 1. Müşteri saati seçer → randevu **onay bekliyor** olarak düşer (saat tutulur).
-2. Stilist panelinde **Onayla** ya da **Reddet** (isteğe bağlı neden). Reddedilince saat açılır.
+2. Kuaför panelinde **Onayla** ya da **Reddet** (isteğe bağlı neden). Reddedilince saat açılır.
 3. Aynı telefon numarasıyla aynı salonda **tek açık randevu** olur; yenisi için eskisi iptal edilmeli.
-4. Telefonla alınan randevular stilist panelinden eklenir ve doğrudan onaylıdır.
+4. Telefonla alınan randevular kuaför panelinden eklenir ve doğrudan onaylıdır.
 
-## Stilistler
+## Kuaförler
 
-- Her stilistin kendi **randevu dilimi** (10–60 dk), çalışma saatleri, öğle arası ve izinli günleri var.
-- Stilist girişi olan stilist yalnızca kendi ajandasını, müşterilerini ve saatlerini görür.
-- Sahip; stilistleri ekler, düzenler, gizler, siler, giriş hesabı verir ve şifre yeniler.
+- Her kuaförün kendi **randevu dilimi** (10–60 dk), çalışma saatleri, öğle arası ve izinli günleri var.
+- Kuaför girişi olan kuaför yalnızca kendi ajandasını, müşterilerini ve saatlerini görür.
+- Sahip; kuaförleri ekler, düzenler, gizler, siler, giriş hesabı verir ve şifre yeniler.
 
 ## Kurulum (Vercel)
 
@@ -35,7 +35,7 @@ Eski tek salonlı sürümün verileri, yönetici hesabı kurulurken kendiliğind
 ## Güvenlik
 
 - Şifreler `scrypt` ile saklanır; oturumlar `HttpOnly` imzalı çerezlerle tutulur; giriş denemeleri sınırlıdır.
-- Aynı saate iki randevu, stilistin gününü 5 dakikalık birimlere bölen atomik kilitlerle engellenir (Redis `SET NX`).
+- Aynı saate iki randevu, kuaförün gününü 5 dakikalık birimlere bölen atomik kilitlerle engellenir (Redis `SET NX`).
 - Müşteri sayfası diğer müşterilerin adını ya da telefonunu almaz; sadece dolu aralıkları görür.
 - Salonların verileri birbirinden ayrıdır; bir salonun hesabı başka salona giremez.
 

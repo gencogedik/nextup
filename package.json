@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NextUp — kuaförler için online randevu: müşteri sayfası ve stilist paneli",
+  "description": "NextUp — kuaförler için online randevu: müşteri sayfası ve kuaför paneli",
   "scripts": {
     "dev": "node dev.mjs"
   },

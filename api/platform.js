@@ -107,9 +107,9 @@ export default handle(async (req, res) => {
       const shop = { id, slug, name: `Salon ${slug.split("-").pop()}`, createdAt: Date.now() + i, by: me.username };
       await hsetJSON("shops", id, shop); await redis("HSET", "slugs", slug, id);
       const chair = "b" + rid(4);
-      await saveCfg(id, { ...DEFAULT_CFG, shopName: shop.name, barbers: [{ id: chair, name: "Stilist", step: 30 }] });
+      await saveCfg(id, { ...DEFAULT_CFG, shopName: shop.name, barbers: [{ id: chair, name: "Kuaför", step: 30 }] });
       const username = slug.replace(/-/g, ""), password = username + "123";   // first password: <username>123
-      await hsetJSON(K(id, "users"), username, { username, name: "Stilist", role: "sahip", barberId: chair, ver: 1, createdAt: Date.now(), ...hashPass(password) });
+      await hsetJSON(K(id, "users"), username, { username, name: "Kuaför", role: "sahip", barberId: chair, ver: 1, createdAt: Date.now(), ...hashPass(password) });
       made.push({ id, slug, username, password });
     }
     return send(res, 200, { made });
@@ -190,35 +190,35 @@ export default handle(async (req, res) => {
     await redis("HDEL", UK, u.username); await redis("HDEL", K(s.id, "push"), u.username);
     return send(res, 200, { ok: true });
   }
-  if (a === "userAdd") {      // add another login (owner or stilist) to a shop
+  if (a === "userAdd") {      // add another login (owner or kuaför) to a shop
     const username = normUser(b.username), name = clip(b.name, 40) || "Salon sahibi";
     if (username.length < 3) return fail(res, 400, "Kullanıcı adı en az 3 harf olmalı (a-z, 0-9).");
     if (await hgetJSON(UK, username)) return fail(res, 400, "Bu kullanıcı adı bu salonda zaten var.");
     const password = b.password ? String(b.password) : username + "123";
     if (password.length < 6) return fail(res, 400, "Şifre en az 6 karakter olmalı.");
     let barberId = null;
-    if (b.role === "stilist") {   // an stilist login always comes with their own chair, so customers can pick them
+    if (b.role === "kuaför") {   // an kuaför login always comes with their own chair, so customers can pick them
       const c = await getCfg(s.id); barberId = "b" + rid(4);
-      c.barbers = [...c.barbers, { id: barberId, name: name === "Salon sahibi" ? "Stilist" : name, step: 30 }]; await saveCfg(s.id, c);
+      c.barbers = [...c.barbers, { id: barberId, name: name === "Salon sahibi" ? "Kuaför" : name, step: 30 }]; await saveCfg(s.id, c);
     }
-    await hsetJSON(UK, username, { username, name, role: b.role === "stilist" ? "stilist" : "sahip", barberId, ver: 1, createdAt: Date.now(), ...hashPass(password) });
+    await hsetJSON(UK, username, { username, name, role: b.role === "kuaför" ? "kuaför" : "sahip", barberId, ver: 1, createdAt: Date.now(), ...hashPass(password) });
     return send(res, 200, { username, password });
   }
   if (a === "giveChair") {     // a login without a chair (or a hidden one): give / reopen it
     const u = await getUser(); if (!u) return;
     const c = await getCfg(s.id);
     if (u.barberId && c.barbers.some(x => x.id === u.barberId)) c.barbers = c.barbers.map(x => x.id === u.barberId ? { ...x, active: true, removed: false } : x);
-    else { u.barberId = "b" + rid(4); c.barbers = [...c.barbers, { id: u.barberId, name: u.name && u.name !== "Salon sahibi" ? u.name : "Stilist", step: 30 }]; await hsetJSON(UK, u.username, u); }
+    else { u.barberId = "b" + rid(4); c.barbers = [...c.barbers, { id: u.barberId, name: u.name && u.name !== "Salon sahibi" ? u.name : "Kuaför", step: 30 }]; await hsetJSON(UK, u.username, u); }
     await saveCfg(s.id, c);
     return send(res, 200, { ok: true });
   }
-  if (a === "openChair") {   // a shop with no active stilist: give the owner a chair so customers can book
+  if (a === "openChair") {   // a shop with no active kuaför: give the owner a chair so customers can book
     const c = await getCfg(s.id);
     if (c.barbers.some(x => x.active !== false)) return send(res, 200, { ok: true });
     const users = Object.values(await hallJSON(UK));
     const owner = users.find(x => x.role === "sahip"); if (!owner) return fail(res, 404, "Bu salonun sahip hesabı yok; önce bir sahip hesabı ekle.");
     if (owner.barberId && c.barbers.some(x => x.id === owner.barberId)) c.barbers = c.barbers.map(x => x.id === owner.barberId ? { ...x, active: true, removed: false } : x);
-    else { const id = "b" + rid(4); c.barbers = [...c.barbers, { id, name: owner.name && owner.name !== "Salon sahibi" ? owner.name : "Stilist", step: 30 }]; owner.barberId = id; await hsetJSON(UK, owner.username, owner); }
+    else { const id = "b" + rid(4); c.barbers = [...c.barbers, { id, name: owner.name && owner.name !== "Salon sahibi" ? owner.name : "Kuaför", step: 30 }]; owner.barberId = id; await hsetJSON(UK, owner.username, owner); }
     await saveCfg(s.id, c);
     return send(res, 200, { ok: true });
   }

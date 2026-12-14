@@ -1,4 +1,4 @@
-// NextUp login card (QR) and QR scanner, shared by the stilist panel and the admin panel.
+// NextUp login card (QR) and QR scanner, shared by the kuaför panel and the admin panel.
 (function () {
   const CDN_QR = "/assets/vendor/qrcode.js";
   const CDN_JSQR = "/assets/vendor/jsQR.js";
@@ -38,7 +38,7 @@
     const cham = (x, y, w, h, c) => { ctx.beginPath(); ctx.moveTo(x + c, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h - c); ctx.lineTo(x + w - c, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + c); ctx.closePath(); };
     ctx.fillStyle = INK; cham(lx, ly, lw, lh, ch); ctx.fill(); ctx.fillStyle = PAPER; cham(lx + 5, ly + 5, lw - 10, lh - 10, ch - 3); ctx.fill();
     ctx.fillStyle = INK; ctx.font = `800 62px ${HEAD}`; ctx.textAlign = "center"; ctx.fillText("NextUp", lx + lw / 2, ly + 77); ctx.textAlign = "left";
-    ctx.fillStyle = SOFT; ctx.font = `500 30px ${MONO}`; track("STİLİST // GİRİŞ KARTI", 90, 300, 7);
+    ctx.fillStyle = SOFT; ctx.font = `500 30px ${MONO}`; track("KUAFÖR // GİRİŞ KARTI", 90, 300, 7);
     // salon name
     ctx.fillStyle = INK; ctx.font = `800 104px ${HEAD}`;
     const shopLines = wrap(ctx, d.shopName || "Salon", W - 180).slice(0, 2); let y = 410;
@@ -55,10 +55,10 @@
     // who
     y = py + box + 100;
     ctx.fillStyle = INK; ctx.font = `800 84px ${HEAD}`; ctx.fillText(wrap(ctx, d.name || d.username, W - 180)[0], 86, y);
-    ctx.fillStyle = SOFT; ctx.font = `500 32px ${MONO}`; track((d.username + (d.role === "sahip" ? " // SALON SAHİBİ" : " // STİLİST")).toLocaleUpperCase("tr-TR"), 90, y + 62, 5);
+    ctx.fillStyle = SOFT; ctx.font = `500 32px ${MONO}`; track((d.username + (d.role === "sahip" ? " // SALON SAHİBİ" : " // KUAFÖR")).toLocaleUpperCase("tr-TR"), 90, y + 62, 5);
     ctx.fillStyle = INK; ctx.fillRect(90, y + 100, W - 180, 3);
     ctx.font = `400 34px ${HEAD}`; y += 160;
-    for (const ln of wrap(ctx, "Stilist panelinde QR ile giriş'e bas ve bu kartı okut. Telefon kamerasıyla okutmak da olur.", W - 180)) { ctx.fillText(ln, 90, y); y += 46; }
+    for (const ln of wrap(ctx, "Kuaför panelinde QR ile giriş'e bas ve bu kartı okut. Telefon kamerasıyla okutmak da olur.", W - 180)) { ctx.fillText(ln, 90, y); y += 46; }
     ctx.fillStyle = RED; ctx.font = `500 26px ${MONO}`; track("BU KART GİRİŞ ANAHTARIDIR. MÜŞTERİYLE PAYLAŞMA.", 90, Math.min(H - 70, y + 50), 2);
     const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
     return { blob, url: cv.toDataURL("image/png") };
@@ -75,7 +75,7 @@
     const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
     ov.innerHTML = `<img alt="Giriş kartı: ${esc(d.name || d.username)}" src="${out.url}">
       <div class="sc-acts"><button class="y" data-x="full">Tam ekran göster</button>${canShare ? `<button data-x="share">Paylaş</button>` : ""}<button data-x="dl">Resmi indir</button>${opts.onRenew ? `<button class="ghost" data-x="renew">Yeni kart (eskisi çalışmaz)</button>` : ""}<button class="ghost" data-x="close">Kapat</button></div>
-      <p class="sc-note">Kartı stilistin telefonuna gönder ya da ekranda okut. Kart kaybolursa “Yeni kart” ile eskisini iptal et.</p>`;
+      <p class="sc-note">Kartı kuaförün telefonuna gönder ya da ekranda okut. Kart kaybolursa “Yeni kart” ile eskisini iptal et.</p>`;
     ov.onclick = async (e) => {
       const x = e.target.dataset && e.target.dataset.x; if (e.target === ov) return close(); if (!x) return;
       if (x === "close") close();

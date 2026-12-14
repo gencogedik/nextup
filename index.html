@@ -35,23 +35,6 @@ section.step > .h { display: grid; gap: 6px }
 section.step > .h h2 { font-size: 2rem }
 section.step > .h .sub { font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
 
-/* women / men: coloured rules, like the rarity columns */
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
-.seg button { padding: 10px 2px 8px; text-align: left; border-top: 4px solid var(--hair); font-family: var(--mono); font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--soft) }
-.seg button[data-v="kadin"][aria-pressed="true"] { border-color: var(--pink); color: var(--pink-ink) }
-.seg button[data-v="erkek"][aria-pressed="true"] { border-color: var(--blue); color: var(--blue-ink) }
-.seg button b { display: block; font-family: var(--serif); font-size: 1.9rem; letter-spacing: -.05em; text-transform: none; margin-top: 2px }
-
-/* services: a price list */
-.svcs { display: grid; border-top: 1px solid var(--ink) }
-.svc { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: baseline; text-align: left; padding: 14px 4px; border-bottom: 1px solid var(--hair) }
-.svc b { font-weight: 700; font-size: 1.08rem; letter-spacing: -.01em }
-.svc .d { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft) }
-.svc .p { font-family: var(--mono); font-weight: 500; min-width: 5.5em; text-align: right }
-.svc:hover { background: var(--card) }
-.svc[aria-pressed="true"] { background: var(--ink); color: #fff; padding-inline: 12px }
-.svc[aria-pressed="true"] .d { color: #bdbdbd }
-
 .barbers { display: grid; border-top: 1px solid var(--ink) }
 .bcard { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; text-align: left; padding: 12px 4px; border-bottom: 1px solid var(--hair) }
 .bcard b { font-weight: 700 }
@@ -105,7 +88,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--ink); 
 <div class="wrap">
   <header class="top"><a class="brand" id="brand" href="/"><span>NextUp</span></a><div class="right"><button class="btn light sm" data-act="mine" id="mineBtn" hidden>Randevularım</button></div></header>
   <main id="app"><div class="empty" style="margin-top:30px">Yükleniyor…</div></main>
-  <footer><span id="foot">NextUp</span><a class="link small" id="stilistLink" href="/panel">Stilist girişi</a></footer>
+  <footer><span id="foot">NextUp</span><a class="link small" id="stilistLink" href="/panel">Kuaför girişi</a></footer>
 </div>
 <div class="nextbar" id="nextbar" aria-live="polite"></div>
 <div id="sheet"></div>
@@ -153,9 +136,7 @@ function dayLong(d) { const rel = d === today() ? "Bugün, " : d === addDays(tod
 const svc = (id) => S.cfg.services.find(s => s.id === id);
 const bar = (id) => S.cfg.barbers.find(b => b.id === id);
 const solo = () => S.cfg.barbers.length === 1;
-const who = () => solo() ? S.cfg.barbers[0].name : "Salon";
-const groups = () => { const g = new Set(S.cfg.services.map(s => s.grp || "")); return g.has("kadin") && g.has("erkek") ? ["kadin", "erkek"] : null; };
-const visibleServices = () => { const g = groups(); return g ? S.cfg.services.filter(s => !s.grp || s.grp === sel.grp) : S.cfg.services; };
+const who = () => S ? S.cfg.shopName : "Kuaför";   // one hairdresser: the page carries her name
 function nowMin() { const t = new Date(Date.now() + 3 * 3600e3); return t.getUTCHours() * 60 + t.getUTCMinutes(); }
 function busyOf() { const o = {}; for (const [d, b, t, dur] of S.busy) (o[d + "|" + b] ||= []).push([toMin(t), toMin(t) + dur]); return o; }
 function barberTimes(b, d, dur, busy) {   // start times for one stylist on one day
@@ -207,12 +188,8 @@ function render() {
   if (manage) { bar0(); return renderManage(); }
   if (done) { bar0(); return renderDone(); }
   if (view === "mine") { bar0(); return renderMine(); }
-  const g = groups();
-  if (g && !g.includes(sel.grp)) sel.grp = store.get("grp", "kadin");
-  const list = visibleServices();
-  if (!list.some(x => x.id === sel.service)) { sel.service = list[0]?.id; sel.m = null; }
-  if (sel.barber !== "any" && !bar(sel.barber)) sel.barber = "any";
-  if (solo()) sel.barber = c.barbers[0].id;
+  sel.service = c.services[0]?.id;   // one appointment length, set by the hairdresser
+  sel.barber = c.barbers[0].id;   // one hairdresser per salon
   const s = svc(sel.service), busy = busyOf(), days = daysList();
   if (!sel.date || !days.includes(sel.date) || dayClosed(sel.date)) { sel.date = days.find(d => !dayClosed(d) && times(d, s.dur, busy).some(x => x.ok)) || days.find(d => !dayClosed(d)) || today(); sel.m = null; }
   const ts = times(sel.date, s.dur, busy), fast = earliestFor(sel.barber);
@@ -225,17 +202,11 @@ function render() {
     ${fast ? `<div class="nextfree"><span class="k">Sıradaki boş yer${sel.barber !== "any" && !solo() ? ", " + esc(bar(sel.barber).name) : ""}</span><span class="v">${dayName(fast.d)} ${fmt(fast.m)}</span><button class="btn y" data-act="fast" data-d="${fast.d}" data-m="${fast.m}">Bunu tut</button></div>` : ""}
   </section>
   ${opens.length ? `<div class="state" style="margin-top:14px"><span class="dot"></span><span>Açık randevun var: ${opens.map(o => `<b>${esc(dayLong(o.date))} ${esc(o.time)}</b>`).join(", ")}. Yeni bir saat için önce onu iptal et. <button class="link" data-act="mine">Randevularım</button></span></div>` : ""}
-  <section class="step"><div class="h"><span class="lbl">01 // Hizmet</span><h2>Ne yaptıracaksın?</h2></div>
-    ${g ? `<div class="seg" role="group" aria-label="Kimin için">${["kadin", "erkek"].map(k => `<button data-act="grp" data-v="${k}" aria-pressed="${sel.grp === k}">${S.cfg.services.filter(x => x.grp === k).length} hizmet<b>${k === "kadin" ? "Kadın" : "Erkek"}</b></button>`).join("")}</div>` : ""}
-    <div class="svcs">${list.map(x => `<button class="svc" data-act="svc" data-v="${x.id}" aria-pressed="${sel.service === x.id}"><b>${esc(x.name)}</b><span class="d">${durText(x.dur)}</span></button>`).join("")}</div></section>
-  ${c.barbers.length > 1 ? `<section class="step"><div class="h"><span class="lbl">02 // Stilist</span><h2>Kiminle?</h2></div>
-    <div class="barbers">
-      <button class="bcard" data-act="barber" data-v="any" aria-pressed="${sel.barber === "any"}"><b>Fark etmez</b><span class="s">İlk boş olan</span><span class="nx">${fast && sel.barber === "any" ? fmt(fast.m) : ""}</span></button>
-      ${c.barbers.map(b => { const e = earliestFor(b.id); return `<button class="bcard" data-act="barber" data-v="${b.id}" aria-pressed="${sel.barber === b.id}"><b>${esc(b.name)}</b><span class="s">${b.title ? esc(b.title) : e ? "En erken " + dayName(e.d).toLocaleLowerCase("tr-TR") : "Yakında boş yer yok"}</span><span class="nx">${e ? fmt(e.m) : ""}</span></button>`; }).join("")}
-    </div></section>` : ""}
-  <section class="step"><div class="h"><span class="lbl">${c.barbers.length > 1 ? "03" : "02"} // Gün</span><h2>Hangi gün?</h2></div>
+
+
+  <section class="step"><div class="h"><span class="lbl">01 // Gün</span><h2>Hangi gün?</h2></div>
     <div class="days">${days.map(d => `<button class="day" data-act="day" data-v="${d}" aria-pressed="${sel.date === d}" ${dayClosed(d) ? "disabled" : ""}><span class="dn">${dayName(d)}</span><span class="dd">${dn(d)}</span><span class="dm">${dm(d)}</span></button>`).join("")}</div></section>
-  <section class="step"><div class="h"><span class="lbl">${c.barbers.length > 1 ? "04" : "03"} // Saat</span><h2>${esc(dayLong(sel.date))}</h2></div>
+  <section class="step"><div class="h"><span class="lbl">02 // Saat</span><h2>${esc(dayLong(sel.date))}</h2></div>
     ${ts.some(x => x.ok) ? grp("Sabah", ts.filter(x => x.m < 720)) + grp("Öğleden sonra", ts.filter(x => x.m >= 720 && x.m < 1020)) + grp("Akşam", ts.filter(x => x.m >= 1020))
       : `<div class="empty"><b>${dayClosed(sel.date) ? "Bu gün kapalı." : "Bu gün dolu."}</b>${fast ? ` En yakın boş yer ${dayLong(fast.d).toLocaleLowerCase("tr-TR")}, ${fmt(fast.m)}.` : ""}</div>`}
   </section>`;
@@ -246,7 +217,7 @@ function bar0() { $("nextbar").classList.remove("on"); document.body.classList.r
 function renderBar() {
   const nb = $("nextbar"), s = svc(sel.service);
   if (sel.m == null || !s || sheet) return bar0();
-  nb.innerHTML = `<button data-act="go"><span class="t">${fmt(sel.m)}</span><span class="w"><span>${esc(dayLong(sel.date))}</span><span>${esc(s.name)}, ${durText(s.dur)}</span></span><span class="go">Devam et</span></button>`;
+  nb.innerHTML = `<button data-act="go"><span class="t">${fmt(sel.m)}</span><span class="w"><span>${esc(dayLong(sel.date))}</span><span>${durText(s.dur)} ayrıldı</span></span><span class="go">Devam et</span></button>`;
   nb.classList.add("on"); document.body.classList.add("barred");
 }
 function pickBarber(d, m, dur) { const busy = busyOf(); const list = sel.barber === "any" ? S.cfg.barbers : [bar(sel.barber)]; return list.find(b => barberTimes(b, d, dur, busy).some(t => t.m === m && t.ok)) || null; }
@@ -257,14 +228,14 @@ function renderSheet() {
   const s = svc(sel.service), me = store.get("who", {}), b = pickBarber(sheet.d, sheet.m, s.dur);
   w.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
     <div><h2 id="sh">${fmt(sheet.m)}</h2><span class="soft">${esc(dayLong(sheet.d))}, ${until(sheet.d, fmt(sheet.m))}</span></div>
-    <div class="rows"><div><span>Hizmet</span><span>${esc(s.name)}</span></div>${S.cfg.barbers.length > 1 ? `<div><span>Stilist</span><span>${b ? esc(b.name) : "—"}</span></div>` : ""}
+    <div class="rows">${S.cfg.barbers.length > 1 ? `<div><span>Kuaför</span><span>${b ? esc(b.name) : "—"}</span></div>` : ""}
       <div><span>Süre</span><span>${fmt(sheet.m)}–${fmt(sheet.m + s.dur)}</span></div></div>
     <form id="f" class="grid2" novalidate>
       <label class="fld" for="fn"><span>Adın</span><input id="fn" autocomplete="name" value="${esc(sheet.name ?? me.name ?? "")}" placeholder="Ad soyad"></label>
       <label class="fld" for="fp"><span>Telefonun</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(sheet.phone ?? me.phone ?? "")}" placeholder="05xx xxx xx xx"></label>
-      <label class="fld" for="fo" style="grid-column:1/-1"><span>Notun <span class="soft">(isteğe bağlı)</span></span><textarea id="fo" maxlength="240" placeholder="Uçlardan 5 cm, kahküller kalsın…">${esc(sheet.note || "")}</textarea></label>
+      <label class="fld" for="fo" style="grid-column:1/-1"><span>Ne yaptıracaksın? <span class="soft">(isteğe bağlı)</span></span><textarea id="fo" maxlength="240" placeholder="Kesim, fön, boya…">${esc(sheet.note || "")}</textarea></label>
     </form>
-    <p class="soft small" style="margin:0">${esc(b ? b.name : who())} onaylayınca randevun kesinleşir.</p>
+    <p class="soft small" style="margin:0">${esc(who())} onaylayınca randevun kesinleşir.</p>
     ${sheet.err ? `<div class="err">${esc(sheet.err)}${sheet.code === "open" && myList().length ? ` <button class="link" data-act="mine">Randevularım</button>` : ""}</div>` : ""}
     <div class="acts"><button class="btn light" data-act="close">Vazgeç</button><button class="btn" data-act="confirm" ${sending ? "disabled" : ""}>${sending ? "Gönderiliyor…" : "Randevuyu iste"}</button></div>
   </div></div>`;
@@ -285,7 +256,7 @@ async function confirmBook() {
 }
 const manageUrl = (id, k) => location.origin + "/" + SLUG + "?r=" + encodeURIComponent(id) + "&k=" + encodeURIComponent(k);
 function stateBox(b) {
-  const [txt, cls] = STAT[b.status] || ["", ""], n = esc(b.barberName || who());
+  const [txt, cls] = STAT[b.status] || ["", ""], n = esc(who());
   const exp = b.status === "talep" ? `${n} onaylayınca burada görünecek.` : b.status === "onayli" ? "Görüşmek üzere." :
     b.status === "red" ? `${n} bu saati alamadı. Başka bir saat seç.` : b.status === "iptal" ? (b.closedBy && b.closedBy.startsWith("dukkan") ? `${n} randevuyu iptal etti.` : "Randevuyu iptal ettin.") : "";
   const msg = b.shopMsg ? `<div class="umsg"><span class="soft small">${n} yazdı</span><p>${esc(b.shopMsg)}</p></div>` : "";
@@ -294,7 +265,7 @@ function stateBox(b) {
 function bigTime(b) {
   const live = b.status === "talep" || b.status === "onayli";
   return `<div class="big frame"><span class="t ${live ? "" : "off"}">${esc(b.time)}</span><span class="d">${esc(dayLong(b.date))}</span>
-    <span class="s">${esc(b.serviceName)}${S && S.cfg.barbers.length > 1 ? ", " + esc(b.barberName) : ""}</span>${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
+    <span class="s">${esc(durText(b.dur))}</span>${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
     ${b.note ? `<span class="soft small">Notun: ${esc(b.note)}</span>` : ""}</div>`;
 }
 function renderDone() {
@@ -312,7 +283,7 @@ async function renderMine() {
   for (const x of list) api("booking", null, "&id=" + encodeURIComponent(x.id) + "&k=" + encodeURIComponent(x.k)).then(r => {
     const b = r.booking, e = $("m-" + x.id); if (!e) return; syncMine(b);
     const live = b.status === "talep" || b.status === "onayli";
-    e.innerHTML = `<b style="color:var(--ink)">${esc(b.serviceName)}</b> <span class="tag ${b.status === "talep" ? "bekliyor" : b.status === "onayli" ? "geldi" : "iptal"}">${STAT[b.status][0]}</span>${live ? `<br><span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}${b.shopMsg ? `<br>${esc(b.barberName || who())}: ${esc(b.shopMsg)}` : ""}`;
+    e.innerHTML = `<span class="tag ${b.status === "talep" ? "bekliyor" : b.status === "onayli" ? "geldi" : "iptal"}">${STAT[b.status][0]}</span>${live ? `<br><span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}${b.shopMsg ? `<br>${esc(who())}: ${esc(b.shopMsg)}` : ""}`;
     $("t-" + x.id).innerHTML = `${esc(b.time)}<small>${esc(dayName(b.date))} ${dn(b.date)} ${dm(b.date)}</small>`;
   }).catch(() => { const e = $("m-" + x.id); if (e) e.textContent = "Bu randevu bulunamadı."; });
 }
@@ -340,7 +311,7 @@ function ics(b) {
   const s = new Date(Date.UTC(y, mo - 1, d, Math.floor(st / 60) - 3, st % 60)), e = new Date(s.getTime() + b.dur * 60000);
   const z = (t) => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), c = (v) => String(v || "").replace(/[\\;,\n]/g, " ");
   const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NextUp//TR", "METHOD:PUBLISH", "BEGIN:VEVENT", "UID:" + b.id + "@nextup", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(s), "DTEND:" + z(e),
-    "SUMMARY:" + c(S.cfg.shopName) + " - " + c(b.serviceName), "DESCRIPTION:" + c(b.barberName) + " ile randevu", "LOCATION:" + c(S.cfg.address || S.cfg.shopName),
+    "SUMMARY:" + c(S.cfg.shopName) + " randevu", "DESCRIPTION:" + c(b.note || "Kuaför randevusu"), "LOCATION:" + c(S.cfg.address || S.cfg.shopName),
     "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Saç randevun 1 saat sonra", "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar" })); a.download = "randevu-" + b.date + ".ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -352,8 +323,6 @@ document.addEventListener("click", async (e) => {
   if (a === "close" && e.target !== el && el.classList.contains("scrim")) return;
   if (a === "open") { e.preventDefault(); history.pushState({}, "", el.getAttribute("href")); return openManage(el.dataset.id, el.dataset.k); }
   switch (a) {
-    case "grp": sel.grp = el.dataset.v; store.set("grp", sel.grp); sel.m = null; render(); break;
-    case "svc": sel.service = el.dataset.v; sel.m = null; render(); break;
     case "barber": sel.barber = el.dataset.v; sel.date = null; sel.m = null; render(); break;
     case "day": sel.date = el.dataset.v; sel.m = null; render(); break;
     case "pick": sel.m = +el.dataset.m; render(); break;
