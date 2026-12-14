@@ -17,7 +17,7 @@ export default handle(async (req, res) => {
     else if (un) {   // no shop code: find the shop by username + password
       const hits = [];
       for (const s of Object.values(await hallJSON("shops"))) { const x = await hgetJSON(K(s.id, "users"), un); if (x && !x.disabled && checkPass(pw, x)) hits.push([s, x]); }
-      if (hits.length > 1) return fail(res, 409, "Bu kullanıcı adı birden fazla salonda var. Salon kodunu da yaz.", { needShop: true });
+      if (hits.length > 1) return fail(res, 409, "Bu kullanıcı adı birden fazla salonda var. Yöneticiden kullanıcı adını değiştirmesini iste.", { needShop: true });
       if (hits.length) [shop, u] = hits[0];
     }
     if (!shop || !u || u.disabled) return fail(res, 401, code ? "Salon kodu, kullanıcı adı ya da şifre hatalı." : "Kullanıcı adı ya da şifre hatalı.");

@@ -166,18 +166,18 @@ function renderAuth(err, forgot, needShop) {
     <div class="or"><span>ya da</span></div>
     <label class="fld" for="lUser"><span>Kullanıcı adı</span><input id="lUser" autocomplete="username" autocapitalize="none"></label>
     <label class="fld" for="lPass"><span>Şifre</span><input id="lPass" type="password" autocomplete="current-password"></label>
-    ${needShop || pre ? `<label class="fld" for="lShop"><span>Salon kodu ${needShop ? "" : '<span class="soft">(isteğe bağlı)</span>'}</span><input id="lShop" autocapitalize="none" value="${esc(pre)}" placeholder="kuaför-01"></label>`
-      : `<button type="button" class="link small soft" data-act="showShop" style="justify-self:start">Salon kodu ekle</button>`}
+    
+
     ${err ? `<div class="err">${esc(err)}</div>` : ""}<button class="btn full" type="submit">Giriş yap</button>
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><button type="button" class="link small" data-act="forgot">Şifremi unuttum</button><a class="link small soft" href="${pre ? "/" + esc(pre) : "/"}">Müşteri sayfası</a></div></form>`;
   $("loginF").onsubmit = async (e) => { e.preventDefault();
-    const sh = $("lShop") ? $("lShop").value : "", un = $("lUser").value, pw = $("lPass").value;
+    const sh = "", un = $("lUser").value, pw = $("lPass").value;
     try { const r = await fetch("/api/auth?action=login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ shop: sh, username: un, password: pw }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const ns = !!j.needShop; renderAuth(j.error || "Bağlantı hatası. Tekrar dene.", false, ns || !!sh); if ($("lUser")) $("lUser").value = un; if ($("lPass")) $("lPass").value = pw; if (ns && $("lShop")) $("lShop").focus(); return; }
       me = j.user; shopSlug = j.shop.slug; lsSet("nextup_salon", shopSlug); boot2(); }
     catch (x) { renderAuth("Bağlantı hatası. Tekrar dene."); } };
-  setTimeout(() => { const f = needShop ? $("lShop") : $("lUser"); f && !err && f.focus(); }, 30);
+  setTimeout(() => { const f = $("lUser"); f && !err && f.focus(); }, 30);
 }
 
 /* ---------- shell ---------- */
