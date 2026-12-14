@@ -1,4 +1,4 @@
-// Platform admin (the person who sells Sırada to barbershops): create shop accounts, reset owner passwords, open/close shops.
+// Platform admin (the person who sells NextUp to barbershops): create shop accounts, reset owner passwords, open/close shops.
 import crypto from "node:crypto";
 import { send, fail, body, query, ip, rateLimit, handle, redis, hallJSON, hgetJSON, hsetJSON, getCfg, saveCfg, hashPass, checkPass,
   adminCookie, clearAdminCookie, currentAdmin, normUser, rid, genPass, K, DEFAULT_CFG, setSlug, validSlug, migrateLegacy, hasDb, OPEN,
@@ -86,7 +86,7 @@ export default handle(async (req, res) => {
     return send(res, 200, { shops: out });
   }
   if (req.method === "GET" && a === "shop") {   // one shop's accounts, for the admin's detail view
-    const s = await hgetJSON("shops", String(query(req).id || "")); if (!s) return fail(res, 404, "Dükkân bulunamadı.");
+    const s = await hgetJSON("shops", String(query(req).id || "")); if (!s) return fail(res, 404, "Salon bulunamadı.");
     const [users, c] = await Promise.all([hallJSON(K(s.id, "users")), getCfg(s.id)]);
     const chair = (id) => { const x = c.barbers.find(y => y.id === id && !y.removed); return x && x.active !== false ? x.name : null; };
     return send(res, 200, { shop: { id: s.id, slug: s.slug, name: c.shopName, disabled: !!s.disabled, note: s.note || "", barbers: c.barbers.filter(x => x.active !== false).length },
@@ -97,26 +97,26 @@ export default handle(async (req, res) => {
 
   if (a === "create") {   // bulk-create ready-to-sell shop accounts
     const count = Math.max(1, Math.min(50, Math.round(+b.count || 1)));
-    const prefix = (String(b.prefix || "berber").toLowerCase().replace(/[^a-z0-9]/g, "") || "berber").slice(0, 20);
+    const prefix = (String(b.prefix || "salon").toLowerCase().replace(/[^a-z0-9]/g, "") || "salon").slice(0, 20);
     const made = [];
     let n = 1;
     for (let i = 0; i < count; i++) {
       let slug; do { slug = `${prefix}-${String(n).padStart(2, "0")}`; n++; } while (await redis("HGET", "slugs", slug));
       if (!validSlug(slug)) return fail(res, 400, "Geçersiz önek.");
       const id = "d" + rid(5);
-      const shop = { id, slug, name: `Berber ${slug.split("-").pop()}`, createdAt: Date.now() + i, by: me.username };
+      const shop = { id, slug, name: `Salon ${slug.split("-").pop()}`, createdAt: Date.now() + i, by: me.username };
       await hsetJSON("shops", id, shop); await redis("HSET", "slugs", slug, id);
       const chair = "b" + rid(4);
-      await saveCfg(id, { ...DEFAULT_CFG, shopName: shop.name, barbers: [{ id: chair, name: "Usta", step: 30 }] });
+      await saveCfg(id, { ...DEFAULT_CFG, shopName: shop.name, barbers: [{ id: chair, name: "Stilist", step: 30 }] });
       const username = slug.replace(/-/g, ""), password = username + "123";   // first password: <username>123
-      await hsetJSON(K(id, "users"), username, { username, name: "Usta", role: "sahip", barberId: chair, ver: 1, createdAt: Date.now(), ...hashPass(password) });
+      await hsetJSON(K(id, "users"), username, { username, name: "Stilist", role: "sahip", barberId: chair, ver: 1, createdAt: Date.now(), ...hashPass(password) });
       made.push({ id, slug, username, password });
     }
     return send(res, 200, { made });
   }
   if (a === "deleteShops") {  // delete the selected shops (the list's checkboxes)
     const ids = Array.isArray(b.ids) ? b.ids.slice(0, 200).map(String) : [];
-    if (!ids.length) return fail(res, 400, "Silinecek dükkân seç.");
+    if (!ids.length) return fail(res, 400, "Silinecek salon seç.");
     if (b.confirm !== true) return fail(res, 400, "Silmeyi onayla.");
     let n = 0; for (const id of ids) { const x = await hgetJSON("shops", id); if (x) { await purgeShop(x); n++; } }
     return send(res, 200, { deleted: n });
@@ -129,11 +129,11 @@ export default handle(async (req, res) => {
     return send(res, 200, { deleted: all.length });
   }
   const s = await hgetJSON("shops", String(b.id || ""));
-  if (!s) return fail(res, 404, "Dükkân bulunamadı.");
+  if (!s) return fail(res, 404, "Salon bulunamadı.");
   if (a === "resetOwner") {
     const users = await hallJSON(K(s.id, "users"));
     const owner = Object.values(users).find(x => x.role === "sahip");
-    if (!owner) return fail(res, 404, "Bu dükkânın sahip hesabı yok.");
+    if (!owner) return fail(res, 404, "Bu salonun sahip hesabı yok.");
     const password = owner.username + "123";
     Object.assign(owner, hashPass(password), { ver: (owner.ver || 1) + 1, disabled: false });
     await hsetJSON(K(s.id, "users"), owner.username, owner);
@@ -142,7 +142,7 @@ export default handle(async (req, res) => {
   const UK = K(s.id, "users");
   const getUser = async () => { const u = await hgetJSON(UK, normUser(b.username)); if (!u) { fail(res, 404, "Hesap bulunamadı."); return null; } return u; };
   if (a === "rename") {
-    const name = clip(b.name, 40); if (!name) return fail(res, 400, "Dükkân adını yaz.");
+    const name = clip(b.name, 40); if (!name) return fail(res, 400, "Salon adını yaz.");
     const c = await getCfg(s.id); c.shopName = name; await saveCfg(s.id, c);
     s.name = name; await hsetJSON("shops", s.id, s);
     return send(res, 200, { ok: true });
@@ -152,7 +152,7 @@ export default handle(async (req, res) => {
     const nu = normUser(b.newUsername);
     if (nu.length < 3) return fail(res, 400, "Kullanıcı adı en az 3 harf olmalı (a-z, 0-9).");
     if (nu === u.username) return send(res, 200, { ok: true });
-    if (await hgetJSON(UK, nu)) return fail(res, 400, "Bu kullanıcı adı bu dükkânda zaten var.");
+    if (await hgetJSON(UK, nu)) return fail(res, 400, "Bu kullanıcı adı bu salonda zaten var.");
     await redis("HDEL", UK, u.username);
     await hsetJSON(UK, nu, { ...u, username: nu, ver: (u.ver || 1) + 1 });
     const subs = await hgetJSON(K(s.id, "push"), u.username); if (subs) { await hsetJSON(K(s.id, "push"), nu, subs); await redis("HDEL", K(s.id, "push"), u.username); }
@@ -186,50 +186,50 @@ export default handle(async (req, res) => {
   if (a === "userDelete") {
     const u = await getUser(); if (!u) return;
     const users = Object.values(await hallJSON(UK));
-    if (u.role === "sahip" && users.filter(x => x.role === "sahip").length < 2) return fail(res, 400, "Dükkânın tek sahip hesabı silinemez; önce şifresini ya da kullanıcı adını değiştir.");
+    if (u.role === "sahip" && users.filter(x => x.role === "sahip").length < 2) return fail(res, 400, "Salonun tek sahip hesabı silinemez; önce şifresini ya da kullanıcı adını değiştir.");
     await redis("HDEL", UK, u.username); await redis("HDEL", K(s.id, "push"), u.username);
     return send(res, 200, { ok: true });
   }
-  if (a === "userAdd") {      // add another login (owner or usta) to a shop
-    const username = normUser(b.username), name = clip(b.name, 40) || "Dükkân sahibi";
+  if (a === "userAdd") {      // add another login (owner or stilist) to a shop
+    const username = normUser(b.username), name = clip(b.name, 40) || "Salon sahibi";
     if (username.length < 3) return fail(res, 400, "Kullanıcı adı en az 3 harf olmalı (a-z, 0-9).");
-    if (await hgetJSON(UK, username)) return fail(res, 400, "Bu kullanıcı adı bu dükkânda zaten var.");
+    if (await hgetJSON(UK, username)) return fail(res, 400, "Bu kullanıcı adı bu salonda zaten var.");
     const password = b.password ? String(b.password) : username + "123";
     if (password.length < 6) return fail(res, 400, "Şifre en az 6 karakter olmalı.");
     let barberId = null;
-    if (b.role === "usta") {   // an usta login always comes with their own chair, so customers can pick them
+    if (b.role === "stilist") {   // an stilist login always comes with their own chair, so customers can pick them
       const c = await getCfg(s.id); barberId = "b" + rid(4);
-      c.barbers = [...c.barbers, { id: barberId, name: name === "Dükkân sahibi" ? "Usta" : name, step: 30 }]; await saveCfg(s.id, c);
+      c.barbers = [...c.barbers, { id: barberId, name: name === "Salon sahibi" ? "Stilist" : name, step: 30 }]; await saveCfg(s.id, c);
     }
-    await hsetJSON(UK, username, { username, name, role: b.role === "usta" ? "usta" : "sahip", barberId, ver: 1, createdAt: Date.now(), ...hashPass(password) });
+    await hsetJSON(UK, username, { username, name, role: b.role === "stilist" ? "stilist" : "sahip", barberId, ver: 1, createdAt: Date.now(), ...hashPass(password) });
     return send(res, 200, { username, password });
   }
   if (a === "giveChair") {     // a login without a chair (or a hidden one): give / reopen it
     const u = await getUser(); if (!u) return;
     const c = await getCfg(s.id);
     if (u.barberId && c.barbers.some(x => x.id === u.barberId)) c.barbers = c.barbers.map(x => x.id === u.barberId ? { ...x, active: true, removed: false } : x);
-    else { u.barberId = "b" + rid(4); c.barbers = [...c.barbers, { id: u.barberId, name: u.name && u.name !== "Dükkân sahibi" ? u.name : "Usta", step: 30 }]; await hsetJSON(UK, u.username, u); }
+    else { u.barberId = "b" + rid(4); c.barbers = [...c.barbers, { id: u.barberId, name: u.name && u.name !== "Salon sahibi" ? u.name : "Stilist", step: 30 }]; await hsetJSON(UK, u.username, u); }
     await saveCfg(s.id, c);
     return send(res, 200, { ok: true });
   }
-  if (a === "openChair") {   // a shop with no active usta: give the owner a chair so customers can book
+  if (a === "openChair") {   // a shop with no active stilist: give the owner a chair so customers can book
     const c = await getCfg(s.id);
     if (c.barbers.some(x => x.active !== false)) return send(res, 200, { ok: true });
     const users = Object.values(await hallJSON(UK));
-    const owner = users.find(x => x.role === "sahip"); if (!owner) return fail(res, 404, "Bu dükkânın sahip hesabı yok; önce bir sahip hesabı ekle.");
+    const owner = users.find(x => x.role === "sahip"); if (!owner) return fail(res, 404, "Bu salonun sahip hesabı yok; önce bir sahip hesabı ekle.");
     if (owner.barberId && c.barbers.some(x => x.id === owner.barberId)) c.barbers = c.barbers.map(x => x.id === owner.barberId ? { ...x, active: true, removed: false } : x);
-    else { const id = "b" + rid(4); c.barbers = [...c.barbers, { id, name: owner.name && owner.name !== "Dükkân sahibi" ? owner.name : "Usta", step: 30 }]; owner.barberId = id; await hsetJSON(UK, owner.username, owner); }
+    else { const id = "b" + rid(4); c.barbers = [...c.barbers, { id, name: owner.name && owner.name !== "Salon sahibi" ? owner.name : "Stilist", step: 30 }]; owner.barberId = id; await hsetJSON(UK, owner.username, owner); }
     await saveCfg(s.id, c);
     return send(res, 200, { ok: true });
   }
   if (a === "enter") {        // open this shop's panel with owner rights (8-hour session, marked as admin)
     const users = Object.values(await hallJSON(UK));
     const owner = users.find(x => x.role === "sahip" && !x.disabled) || users.find(x => x.role === "sahip");
-    if (!owner) return fail(res, 404, "Bu dükkânın sahip hesabı yok; önce bir sahip hesabı ekle.");
+    if (!owner) return fail(res, 404, "Bu salonun sahip hesabı yok; önce bir sahip hesabı ekle.");
     return send(res, 200, { ok: true, slug: s.slug }, { "Set-Cookie": sessionCookie(s.id, owner, me.username) });
   }
   if (a === "deleteShop") {   // removes the shop from the platform; its link stops working
-    if (b.confirm !== s.slug) return fail(res, 400, "Silmek için dükkân kodunu aynen yaz.");
+    if (b.confirm !== s.slug) return fail(res, 400, "Silmek için salon kodunu aynen yaz.");
     await purgeShop(s);
     return send(res, 200, { ok: true });
   }

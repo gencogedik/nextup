@@ -17,19 +17,19 @@ export default handle(async (req, res) => {
     else if (un) {   // no shop code: find the shop by username + password
       const hits = [];
       for (const s of Object.values(await hallJSON("shops"))) { const x = await hgetJSON(K(s.id, "users"), un); if (x && !x.disabled && checkPass(pw, x)) hits.push([s, x]); }
-      if (hits.length > 1) return fail(res, 409, "Bu kullanıcı adı birden fazla dükkânda var. Dükkân kodunu da yaz.", { needShop: true });
+      if (hits.length > 1) return fail(res, 409, "Bu kullanıcı adı birden fazla salonda var. Salon kodunu da yaz.", { needShop: true });
       if (hits.length) [shop, u] = hits[0];
     }
-    if (!shop || !u || u.disabled) return fail(res, 401, code ? "Dükkân kodu, kullanıcı adı ya da şifre hatalı." : "Kullanıcı adı ya da şifre hatalı.");
-    if (shop.disabled) return fail(res, 403, "Bu dükkânın hesabı kapalı. Sırada ile iletişime geç.");
+    if (!shop || !u || u.disabled) return fail(res, 401, code ? "Salon kodu, kullanıcı adı ya da şifre hatalı." : "Kullanıcı adı ya da şifre hatalı.");
+    if (shop.disabled) return fail(res, 403, "Bu salonun hesabı kapalı. NextUp ile iletişime geç.");
     return send(res, 200, { user: userView(u), shop: { id: shop.id, slug: shop.slug } }, { "Set-Cookie": sessionCookie(shop.id, u) });
   }
   if (req.method === "POST" && a === "card") {   // QR login card
     if (!(await rateLimit("card:" + ip(req), 20, 900))) return fail(res, 429, "Çok fazla deneme. 15 dakika sonra tekrar dene.");
     const hit = await userByCard(body(req).k);
-    if (!hit) return fail(res, 401, "Bu giriş kartı geçersiz ya da yenilenmiş. Dükkân sahibinden yeni kart iste.");
-    if (hit.rec.disabled) return fail(res, 403, "Bu hesabın girişi kapalı. Dükkân sahibine sor.");
-    if (hit.shop.disabled) return fail(res, 403, "Bu dükkânın hesabı kapalı. Sırada ile iletişime geç.");
+    if (!hit) return fail(res, 401, "Bu giriş kartı geçersiz ya da yenilenmiş. Salon sahibinden yeni kart iste.");
+    if (hit.rec.disabled) return fail(res, 403, "Bu hesabın girişi kapalı. Salon sahibine sor.");
+    if (hit.shop.disabled) return fail(res, 403, "Bu salonun hesabı kapalı. NextUp ile iletişime geç.");
     return send(res, 200, { user: userView(hit.rec), shop: { id: hit.shop.id, slug: hit.shop.slug } }, { "Set-Cookie": sessionCookie(hit.shop.id, hit.rec) });
   }
   if (req.method === "POST" && a === "logout") return send(res, 200, { ok: true }, { "Set-Cookie": clearCookie() });

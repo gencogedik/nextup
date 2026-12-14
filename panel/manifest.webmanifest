@@ -1,16 +1,16 @@
 {
-  "id": "/usta",
-  "name": "Sırada Usta",
-  "short_name": "Sırada Usta",
-  "description": "Berber randevu talepleri, ajanda ve bildirimler",
+  "id": "/panel",
+  "name": "NextUp Stilist",
+  "short_name": "NextUp Stilist",
+  "description": "Kuaför randevu talepleri, ajanda ve bildirimler",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "/usta",
+  "start_url": "/panel",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f0e7",
-  "theme_color": "#f4f0e7",
+  "background_color": "#f4f6f5",
+  "theme_color": "#f4f6f5",
   "categories": [
     "business",
     "productivity"

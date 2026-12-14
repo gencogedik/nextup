@@ -6,8 +6,8 @@ import { send, fail, body, query, ip, rateLimit, handle, getCfg, publicCfg, hall
 export default handle(async (req, res) => {
   const q = query(req), a = q.action;
   const shop = await shopBySlug(q.shop);
-  if (!shop) return fail(res, 404, "Dükkân bulunamadı. Bağlantıyı kontrol et.");
-  if (shop.disabled) return fail(res, 403, "Bu dükkân şu an online randevu almıyor.");
+  if (!shop) return fail(res, 404, "Salon bulunamadı. Bağlantıyı kontrol et.");
+  if (shop.disabled) return fail(res, 403, "Bu salon şu an online randevu almıyor.");
   const c = await getCfg(shop.id);
   if (req.method === "GET" && a === "init") {
     const now = trNow(), from = now.date, to = addDays(now.date, Number(c.horizon) - 1);
@@ -27,7 +27,7 @@ export default handle(async (req, res) => {
     const r = await createBooking(shop.id, c, body(req), { source: "online" });
     if (r.error) return fail(res, r.code === "taken" ? 409 : r.code === "open" ? 423 : 400, r.error, { code: r.code || null });
     const nb = r.booking;
-    await notifyShop(shop.id, nb.barberId, { title: "Yeni randevu talebi", body: `${nb.name} · ${nb.serviceName} · ${trDay(nb.date)} ${nb.time}${c.barbers.length > 1 ? " · " + ((c.barbers.find(x => x.id === nb.barberId) || {}).name || "") : ""}`, tag: "bk-" + nb.id, url: "/usta" });
+    await notifyShop(shop.id, nb.barberId, { title: "Yeni randevu talebi", body: `${nb.name} · ${nb.serviceName} · ${trDay(nb.date)} ${nb.time}${c.barbers.length > 1 ? " · " + ((c.barbers.find(x => x.id === nb.barberId) || {}).name || "") : ""}`, tag: "bk-" + nb.id, url: "/panel" });
     return send(res, 200, { booking: customerView(r.booking, c), key: r.key });
   }
   if (req.method === "POST" && a === "cancel") {
@@ -35,9 +35,9 @@ export default handle(async (req, res) => {
     const bk = await hgetJSON(K(shop.id, "bk"), String(b.id || ""));
     if (!bk || bk.keyHash !== sha(b.k || "")) return fail(res, 404, "Randevu bulunamadı.");
     if (!OPEN.has(bk.status)) return send(res, 200, { booking: customerView(bk, c) });
-    if (!canCancel(bk, c)) return fail(res, 400, `İptal için en geç ${c.cancelHours} saat önce haber vermelisin. Dükkânı ara.`);
+    if (!canCancel(bk, c)) return fail(res, 400, `İptal için en geç ${c.cancelHours} saat önce haber vermelisin. Salonu ara.`);
     await closeBooking(shop.id, bk, "iptal", "musteri");
-    await notifyShop(shop.id, bk.barberId, { title: "Randevu iptal edildi", body: `${bk.name} · ${trDay(bk.date)} ${bk.time} randevusunu iptal etti. Saat boşaldı.`, tag: "bk-" + bk.id, url: "/usta" });
+    await notifyShop(shop.id, bk.barberId, { title: "Randevu iptal edildi", body: `${bk.name} · ${trDay(bk.date)} ${bk.time} randevusunu iptal etti. Saat boşaldı.`, tag: "bk-" + bk.id, url: "/panel" });
     return send(res, 200, { booking: customerView(bk, c) });
   }
   return fail(res, 404, "Bilinmeyen istek.");

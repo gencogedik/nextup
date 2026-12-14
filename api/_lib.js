@@ -99,7 +99,7 @@ export function startTs(date, time) { return Date.parse(date + "T00:00:00Z") - T
 export const K = (shop, name) => `s:${shop}:${name}`;
 export const slugify = (s) => String(s || "").toLocaleLowerCase("tr-TR").replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
-const RESERVED = new Set(["api", "usta", "yonetim", "assets", "admin", "www", "index", "favicon", "robots"]);
+const RESERVED = new Set(["api", "panel", "stilist", "usta", "yonetim", "assets", "admin", "www", "index", "favicon", "robots"]);
 export const validSlug = (s) => /^[a-z0-9][a-z0-9-]{1,29}$/.test(s) && !RESERVED.has(s);
 export async function shopBySlug(slug) { const id = await redis("HGET", "slugs", String(slug || "").toLowerCase()); if (!id) return null; const s = await hgetJSON("shops", id); return s || null; }
 export async function shopById(id) { return id ? hgetJSON("shops", id) : null; }
@@ -107,7 +107,7 @@ export async function setSlug(shop, slug) {
   slug = String(slug || "").toLowerCase();
   if (!validSlug(slug)) return "Bağlantı adı 2-30 karakter olmalı; küçük harf, rakam ve tire kullan.";
   const cur = await redis("HGET", "slugs", slug);
-  if (cur && cur !== shop.id) return "Bu bağlantı adı başka bir dükkânda kullanılıyor.";
+  if (cur && cur !== shop.id) return "Bu bağlantı adı başka bir salonda kullanılıyor.";
   if (shop.slug && shop.slug !== slug) await redis("HDEL", "slugs", shop.slug);
   await redis("HSET", "slugs", slug, shop.id);
   shop.slug = slug; await hsetJSON("shops", shop.id, shop);
@@ -117,16 +117,17 @@ export async function setSlug(shop, slug) {
 /* ================= config & barbers ================= */
 export const UNIT = 5;                      // lock granularity in minutes
 export const STEPS = [10, 15, 20, 30, 40, 45, 60];
-export const DURS = [10, 15, 20, 30, 40, 45, 60, 75, 90, 120];
+export const DURS = [10, 15, 20, 30, 40, 45, 60, 75, 90, 120, 150, 180, 210, 240];
 export const DEFAULT_CFG = {
-  shopName: "Yeni berber", address: "", phone: "",
+  shopName: "Yeni salon", address: "", phone: "",
   open: "09:00", close: "20:00", breakStart: "", breakEnd: "",
   closed: [1], horizon: 14, minNotice: 30, cancelHours: 2,
   services: [
-    { id: "s1", name: "Saç kesimi", dur: 30, price: 400 },
-    { id: "s2", name: "Sakal tıraşı", dur: 20, price: 250 },
-    { id: "s3", name: "Saç + sakal", dur: 45, price: 600 },
-    { id: "s4", name: "Çocuk tıraşı", dur: 20, price: 300 }
+    { id: "s1", name: "Kesim + fön", dur: 60, price: 900 },
+    { id: "s2", name: "Fön", dur: 30, price: 400 },
+    { id: "s3", name: "Dip boya", dur: 90, price: 1500 },
+    { id: "s4", name: "Balyaj", dur: 180, price: 4000 },
+    { id: "s5", name: "Keratin bakım", dur: 120, price: 2500 }
   ],
   barbers: []
 };
@@ -147,9 +148,9 @@ export const publicCfg = (c) => ({ shopName: c.shopName, address: c.address, pho
 // Is start time m a valid slot for this barber on this date for a service of `dur` minutes?
 export function slotOk(c, b, date, m, dur) {
   const s = sched(c, b);
-  if (s.closed.includes(weekday(date))) return "Usta bu gün çalışmıyor.";
+  if (s.closed.includes(weekday(date))) return "Stilist bu gün çalışmıyor.";
   const o = toMin(s.open), cl = toMin(s.close);
-  if (isNaN(m) || m < o || m + dur > cl || (m - o) % s.step) return "Bu saat ustanın çalışma saatleri dışında.";
+  if (isNaN(m) || m < o || m + dur > cl || (m - o) % s.step) return "Bu saat stilistin çalışma saatleri dışında.";
   const bs = toMin(s.breakStart), be = toMin(s.breakEnd);
   if (!isNaN(bs) && !isNaN(be) && bs < be && m < be && bs < m + dur) return "Bu saat öğle arasına denk geliyor.";
   return null;
@@ -178,7 +179,7 @@ export const OPEN = new Set(["talep", "onayli"]);
 export function validPhone(p) { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("90") && d.length === 12) d = "0" + d.slice(2); if (d.length === 10 && d[0] === "5") d = "0" + d; return /^05\d{9}$/.test(d) ? d : null; }
 const endTs = (b) => startTs(b.date, b.time) + b.dur * 60e3;
 export const isOpen = (b) => OPEN.has(b.status) && endTs(b) > Date.now();
-// One open booking per customer phone *per barber*: each usta keeps their own queue.
+// One open booking per customer phone *per barber*: each stilist keeps their own queue.
 const actKey = (shop, barberId, phone) => `act:${shop}:${barberId}:${phone}`;
 export async function claimPhone(shop, barberId, phone, id) {
   if (!phone) return true;   // bookings without a phone are not limited
@@ -199,7 +200,7 @@ export async function createBooking(shop, c, { serviceId, barberId, date, time, 
   if (!isDate(date)) return { error: "Geçersiz gün." };
   const now = trNow();
   if (date < now.date || date > addDays(now.date, Number(c.horizon) - 1)) return { error: "Bu gün için randevu açık değil." };
-  if (c.closed.includes(weekday(date)) && !activeBarbers(c).some(b => !sched(c, b).closed.includes(weekday(date)))) return { error: "Dükkân bu gün kapalı." };
+  if (c.closed.includes(weekday(date)) && !activeBarbers(c).some(b => !sched(c, b).closed.includes(weekday(date)))) return { error: "Salon bu gün kapalı." };
   const m = toMin(time);
   if (meta.source === "online" && date === now.date && m <= now.min + Number(c.minNotice || 0)) return { error: "Bu saat için artık çok geç; daha ileri bir saat seç." };
   if (meta.source !== "online" && date === now.date && m < now.min) return { error: "Geçmiş bir saate randevu eklenemez." };
@@ -208,7 +209,7 @@ export async function createBooking(shop, c, { serviceId, barberId, date, time, 
   // online customers must leave a phone; a barber adding a booking by hand may skip it
   if (ph === null || (!ph && meta.source === "online")) return { error: "Telefonu 05xx xxx xx xx biçiminde yaz." };
   const order = barberId && barberId !== "any" ? activeBarbers(c).filter(b => b.id === barberId) : activeBarbers(c);
-  if (!order.length) return { error: "Usta bulunamadı." };
+  if (!order.length) return { error: "Stilist bulunamadı." };
   const cands = order.filter(b => !slotOk(c, b, date, m, s.dur));
   if (!cands.length) return { error: slotOk(c, order[0], date, m, s.dur) || "Bu saat uygun değil." };
   const id = rid(9);
@@ -218,7 +219,7 @@ export async function createBooking(shop, c, { serviceId, barberId, date, time, 
     if (await lockRange(shop, date, b.id, m, s.dur, id)) { chosen = b; break; }
     if (ph) await redis("DEL", actKey(shop, b.id, ph));
   }
-  if (!chosen && blockedByOpen === cands.length) return { error: cands.length === 1 ? `${cands[0].name} ile zaten açık bir randevun var. Yeni randevu için önce onu iptal et.` : "Bu ustalarla zaten açık randevun var. Yeni randevu için önce onu iptal et.", code: "open" };
+  if (!chosen && blockedByOpen === cands.length) return { error: cands.length === 1 ? `${cands[0].name} ile zaten açık bir randevun var. Yeni randevu için önce onu iptal et.` : "Bu stilistlerle zaten açık randevun var. Yeni randevu için önce onu iptal et.", code: "open" };
   if (!chosen) return { error: "Bu saat az önce doldu. Başka bir saat seç.", code: "taken" };
   const key = rid(16);
   const bk = { id, date, time: fmt(m), dur: s.dur, serviceId: s.id, serviceName: s.name, price: Number(s.price) || 0, barberId: chosen.id,
@@ -235,10 +236,10 @@ export async function closeBooking(shop, bk, status, by) {
   return bk;
 }
 export const customerView = (bk, c) => ({ id: bk.id, date: bk.date, time: bk.time, dur: bk.dur, serviceName: bk.serviceName, price: bk.price, barberId: bk.barberId,
-  barberName: (c.barbers.find(b => b.id === bk.barberId) || {}).name || "Usta", name: bk.name, note: bk.note, status: bk.status, closedBy: bk.closedBy || null, shopMsg: bk.shopMsg || "" });
+  barberName: (c.barbers.find(b => b.id === bk.barberId) || {}).name || "Stilist", name: bk.name, note: bk.note, status: bk.status, closedBy: bk.closedBy || null, shopMsg: bk.shopMsg || "" });
 
 /* ================= auth ================= */
-const SECRET = process.env.SESSION_SECRET || (DB_SECRET ? sha("sirada-session:" + DB_SECRET) : "dev-only-secret");
+const SECRET = process.env.SESSION_SECRET || (DB_SECRET ? sha("nextup-session:" + DB_SECRET) : "dev-only-secret");
 export function hashPass(pw, salt = rid(12)) { return { salt, hash: crypto.scryptSync(String(pw), salt, 32).toString("base64url") }; }
 export function checkPass(pw, u) { if (!u || !u.salt) return false; const h = crypto.scryptSync(String(pw), u.salt, 32); const t = Buffer.from(u.hash, "base64url"); return t.length === h.length && crypto.timingSafeEqual(h, t); }
 function sign(p) { const d = Buffer.from(JSON.stringify(p)).toString("base64url"); return d + "." + crypto.createHmac("sha256", SECRET).update(d).digest("base64url"); }
@@ -278,7 +279,7 @@ export async function migrateLegacy() {
   const legacy = await getJSON("cfg");
   if (!legacy || (await redis("GET", "migrated")) === "1") return null;
   const id = "d" + rid(5);
-  let slug = slugify(legacy.shopName) || "berber";
+  let slug = slugify(legacy.shopName) || "salon";
   if (!validSlug(slug) || (await redis("HGET", "slugs", slug))) slug = slug + "-" + rid(2).toLowerCase();
   const shop = { id, slug, name: legacy.shopName, createdAt: Date.now(), legacy: true };
   await hsetJSON("shops", id, shop); await redis("HSET", "slugs", slug, id);
@@ -310,7 +311,7 @@ export async function purgeShop(shop) {
 let _vapid = null;
 export function vapid() {
   if (_vapid) return _vapid;
-  const priv = crypto.createHmac("sha256", SECRET).update("sirada-vapid-v1").digest();
+  const priv = crypto.createHmac("sha256", SECRET).update("nextup-vapid-v1").digest();
   const ec = crypto.createECDH("prime256v1"); ec.setPrivateKey(priv);
   return (_vapid = { publicKey: ec.getPublicKey().toString("base64url"), privateKey: priv.toString("base64url") });
 }
@@ -327,7 +328,7 @@ export async function dropPushSub(shop, username, endpoint) {
   if (list.length) await hsetJSON(PK(shop), username, list); else await redis("HDEL", PK(shop), username);
 }
 export async function pushCount(shop, username) { return ((await hgetJSON(PK(shop), username)) || []).length; }
-// send to the usta who owns the chair and to every shop owner
+// send to the stilist who owns the chair and to every shop owner
 export async function notifyShop(shop, barberId, payload) {
   const users = Object.values(await hallJSON(K(shop, "users")));
   return notifyUsers(shop, [...new Set(users.filter(u => !u.disabled && (u.role === "sahip" || (barberId && u.barberId === barberId))).map(u => u.username))], payload);
@@ -336,7 +337,7 @@ export async function notifyUsers(shop, to, payload) {
   try {
     if (!to.length) return 0;
     const { default: webpush } = await import("web-push");
-    const v = vapid(); webpush.setVapidDetails("mailto:destek@sirada.app", v.publicKey, v.privateKey);
+    const v = vapid(); webpush.setVapidDetails("mailto:destek@nextup.app", v.publicKey, v.privateKey);
     const body = JSON.stringify(payload); let sent = 0;
     await Promise.race([Promise.allSettled(to.map(async (un) => {
       const subs = (await hgetJSON(PK(shop), un)) || []; const dead = [];
@@ -348,7 +349,7 @@ export async function notifyUsers(shop, to, payload) {
 }
 
 /* ================= login cards (QR) ================= */
-// A card holds a long random key; scanning it signs that usta in. Making a new card cancels the old one.
+// A card holds a long random key; scanning it signs that stilist in. Making a new card cancels the old one.
 export async function getCard(shop, username, renew) {
   const rec = await hgetJSON(K(shop, "users"), username); if (!rec) return null;
   if (!rec.card || renew) { rec.card = { t: rid(18), at: Date.now() }; await hsetJSON(K(shop, "users"), rec.username, rec); }

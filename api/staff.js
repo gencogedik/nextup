@@ -1,4 +1,4 @@
-// Barber panel API. Ustas see and change only their own chair; the shop owner sees every chair.
+// Barber panel API. Stilists see and change only their own chair; the shop owner sees every chair.
 import { send, fail, body, query, handle, getCfg, saveCfg, hallJSON, hgetJSON, hsetJSON, redis, currentUser, userView, createBooking, closeBooking,
   lockRange, unlockRange, claimPhone, releasePhone, toMin, fmt, isDate, trNow, addDays, slotOk, sched, barberView, clip, rid, K, OPEN, isOpen,
   STEPS, UNIT, startTs, vapid, savePushSub, dropPushSub, pushCount, notifyUsers, getCard } from "./_lib.js";
@@ -13,7 +13,7 @@ export default handle(async (req, res) => {
   const mine = (barberId) => owner || barberId === u.barberId;
   const q = query(req), a = q.action, c = await getCfg(S);
   const BK = K(S, "bk"), BL = K(S, "bl");
-  // QR login card: owner for anyone in the shop, usta only for themself
+  // QR login card: owner for anyone in the shop, stilist only for themself
   if (a === "card" && (req.method === "GET" || req.method === "POST")) {
     const want = String(q.u || (req.method === "POST" ? body(req).u : "") || u.username);
     if (!owner && want !== u.username) return fail(res, 403, "Sadece kendi kartını görebilirsin.");
@@ -26,7 +26,7 @@ export default handle(async (req, res) => {
   if (req.method === "GET" && a === "pushKey") return send(res, 200, { key: vapid().publicKey, devices: await pushCount(S, u.username) });
   if (req.method === "POST" && a === "pushOn") { if (u.imp) return fail(res, 400, "Yönetici modunda bildirim açılamaz."); const ok = await savePushSub(S, u.username, body(req).sub); return ok ? send(res, 200, { ok: true, devices: await pushCount(S, u.username) }) : fail(res, 400, "Bildirim kaydı alınamadı."); }
   if (req.method === "POST" && a === "pushOff") { await dropPushSub(S, u.username, body(req).endpoint ? String(body(req).endpoint) : null); return send(res, 200, { ok: true }); }
-  if (req.method === "POST" && a === "pushTest") { const n = await notifyUsers(S, [u.username], { title: "Sırada bildirimleri açık", body: "Yeni randevu talepleri bu cihaza böyle gelecek.", tag: "test", url: "/usta" }); return n ? send(res, 200, { sent: n }) : fail(res, 400, "Bu cihaza bildirim gönderilemedi. Bildirimleri yeniden aç."); }
+  if (req.method === "POST" && a === "pushTest") { const n = await notifyUsers(S, [u.username], { title: "NextUp bildirimleri açık", body: "Yeni randevu talepleri bu cihaza böyle gelecek.", tag: "test", url: "/panel" }); return n ? send(res, 200, { sent: n }) : fail(res, 400, "Bu cihaza bildirim gönderilemedi. Bildirimleri yeniden aç."); }
 
   if (req.method === "GET" && a === "agenda") {
     const now = trNow();
@@ -65,7 +65,7 @@ export default handle(async (req, res) => {
   if (a === "schedule") {   // a barber's own slot length, hours, break and days off
     const target = owner && b.barberId ? b.barberId : u.barberId;
     if (!target || !mine(target)) return fail(res, 403, "Sadece kendi çalışma saatlerini değiştirebilirsin.");
-    const i = c.barbers.findIndex(x => x.id === target); if (i < 0) return fail(res, 404, "Usta bulunamadı.");
+    const i = c.barbers.findIndex(x => x.id === target); if (i < 0) return fail(res, 404, "Stilist bulunamadı.");
     const nb = { ...c.barbers[i] };
     if (b.step !== undefined) { if (!STEPS.includes(+b.step)) return fail(res, 400, "Geçersiz randevu dilimi."); nb.step = +b.step; }
     if (b.title !== undefined) nb.title = clip(b.title, 40);
@@ -84,7 +84,7 @@ export default handle(async (req, res) => {
   }
   if (a === "book") {
     const target = owner ? b.barberId : u.barberId;
-    if (!target) return fail(res, 400, "Usta seç.");
+    if (!target) return fail(res, 400, "Stilist seç.");
     const r = await createBooking(S, c, { ...b, barberId: target }, { source: "telefon", by: u.username });
     if (r.error) return fail(res, r.code === "taken" ? 409 : 400, r.error);
     return send(res, 200, { booking: clean(r.booking) });
@@ -119,7 +119,7 @@ export default handle(async (req, res) => {
 
   const bk = await hgetJSON(BK, String(b.id || ""));
   if (!bk) return fail(res, 404, "Randevu bulunamadı.");
-  if (!mine(bk.barberId)) return fail(res, 403, "Bu randevu başka bir ustanın.");
+  if (!mine(bk.barberId)) return fail(res, 403, "Bu randevu başka bir stilistin.");
   const save = async () => { bk.updatedAt = Date.now(); await hsetJSON(BK, bk.id, bk); return send(res, 200, { booking: clean(bk) }); };
 
   if (a === "approve") { if (bk.status !== "talep") return fail(res, 400, "Bu randevu onay beklemiyor."); bk.status = "onayli"; bk.approvedBy = u.username; bk.approvedAt = Date.now(); bk.shopMsg = clip(b.msg, 160); return save(); }
@@ -127,7 +127,7 @@ export default handle(async (req, res) => {
   if (a === "status") {
     if (!["geldi", "gelmedi", "onayli"].includes(b.status)) return fail(res, 400, "Geçersiz durum.");
     if (!["onayli", "geldi", "gelmedi"].includes(bk.status)) return fail(res, 400, "Önce randevuyu onayla ya da geri al.");
-    if (b.status === "onayli") { if (!(await claimPhone(S, bk.barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin bu ustada başka açık randevusu var."); bk.status = "onayli"; return save(); }
+    if (b.status === "onayli") { if (!(await claimPhone(S, bk.barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin bu stilistte başka açık randevusu var."); bk.status = "onayli"; return save(); }
     await closeBooking(S, bk, b.status, "dukkan:" + u.username); return send(res, 200, { booking: clean(bk) });
   }
   if (a === "note") { bk.staffNote = clip(b.staffNote, 300); return save(); }
@@ -135,19 +135,19 @@ export default handle(async (req, res) => {
   if (a === "restore") {
     if (!["iptal", "red"].includes(bk.status)) return send(res, 200, { booking: clean(bk) });
     if (startTs(bk.date, bk.time) < Date.now()) return fail(res, 400, "Geçmiş bir randevu geri alınamaz.");
-    if (!(await claimPhone(S, bk.barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin bu ustada başka açık randevusu var.");
+    if (!(await claimPhone(S, bk.barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin bu stilistte başka açık randevusu var.");
     if (!(await lockRange(S, bk.date, bk.barberId, toMin(bk.time), bk.dur, bk.id))) { await releasePhone(S, bk); return fail(res, 409, "Bu saat artık dolu; önce saati değiştir."); }
     bk.status = "onayli"; bk.closedBy = null; return save();
   }
   if (a === "move") {
     if (!OPEN.has(bk.status)) return fail(res, 400, "Kapanmış randevu taşınamaz.");
     const date = b.date, m = toMin(b.time), barberId = owner && b.barberId ? b.barberId : bk.barberId;
-    const barber = c.barbers.find(x => x.id === barberId); if (!barber) return fail(res, 404, "Usta bulunamadı.");
+    const barber = c.barbers.find(x => x.id === barberId); if (!barber) return fail(res, 404, "Stilist bulunamadı.");
     if (!isDate(date)) return fail(res, 400, "Geçersiz gün.");
     const err = slotOk(c, barber, date, m, bk.dur); if (err) return fail(res, 400, err);
     const nw = trNow(); if (date < nw.date || (date === nw.date && m < nw.min)) return fail(res, 400, "Geçmiş bir saate taşınamaz.");
     if (date === bk.date && fmt(m) === bk.time && barberId === bk.barberId) return send(res, 200, { booking: clean(bk) });
-    if (barberId !== bk.barberId && !(await claimPhone(S, barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin o ustada zaten açık randevusu var.");
+    if (barberId !== bk.barberId && !(await claimPhone(S, barberId, bk.phone, bk.id))) return fail(res, 409, "Bu müşterinin o stilistte zaten açık randevusu var.");
     if (!(await lockRange(S, date, barberId, m, bk.dur, bk.id))) { if (barberId !== bk.barberId) await releasePhone(S, { ...bk, barberId }); return fail(res, 409, "Bu saat dolu."); }
     if (barberId !== bk.barberId) await releasePhone(S, bk);
     const keep = new Set(); if (date === bk.date && barberId === bk.barberId) for (let x = m; x < m + bk.dur; x += UNIT) keep.add(x);

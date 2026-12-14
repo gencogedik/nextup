@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sırada · Berber randevusu</title>
-<meta name="description" content="Berber randevunu birkaç saniyede al.">
-<meta name="theme-color" content="#f4f0e7">
+<title>NextUp · Kuaför randevusu</title>
+<meta name="description" content="Kuaför randevunu birkaç saniyede al.">
+<meta name="theme-color" content="#f4f6f5">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/base.css?v=4">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/base.css?v=nu1">
 <style>
 header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px 6px }
-header.top .shop { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none }
+header.top .shop { font-family: var(--serif); font-weight: 800; letter-spacing: -.02em; font-size: 1.35rem; line-height: 1.1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none }
 .hero { padding-block: 26px 4px; display: grid; gap: 10px }
 .hero h1 { font-size: clamp(2.6rem, 11vw, 4rem) }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem; color: var(--soft) }
@@ -28,19 +27,17 @@ section.step > .h h2 { font-size: 1.45rem }
 .bcard { display: grid; grid-template-columns: 44px 1fr; gap: 2px 12px; align-items: center; text-align: left; padding: 12px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--hair) }
 .bcard:hover { box-shadow: inset 0 0 0 1.5px var(--hair-2) }
 .bcard[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink) }
-.bcard .av { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--on-band) }
+.bcard .av { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--ink) }
 .bcard b { font-weight: 600; line-height: 1.2 }
 .bcard .s { font-size: .82rem; color: var(--soft); line-height: 1.3 }
 .bcard .nx { grid-column: 2; font-size: .82rem; font-family: var(--mono) }
-.ticket { display: grid; gap: 4px; padding: 22px 20px; border-radius: 16px; background: var(--card) }
-.ticket .t { font-family: var(--mono); font-size: 3rem; font-weight: 600; line-height: 1 }
 .count { font-family: var(--mono); font-weight: 600 }
 .done { padding-block: 28px 0; display: grid; gap: 14px }
 .state { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r); background: var(--card); font-size: .93rem }
 .state .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--band); box-shadow: 0 0 0 4px color-mix(in srgb, var(--band) 35%, transparent) }
 .state.ok .dot { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent) }
-.umsg { margin-top: 8px; padding: 10px 14px; border-left: 3px solid var(--band); background: var(--card); border-radius: 0 var(--r) var(--r) 0 }
-.umsg p { margin: 4px 0 0; font-family: var(--serif, Georgia, serif); font-size: 1.02rem; line-height: 1.4 }
+.umsg { margin-top: 8px; padding: 12px 14px; background: var(--band-soft); border-radius: var(--r) }
+.umsg p { margin: 4px 0 0; font-size: 1.05rem; font-weight: 500; line-height: 1.45 }
 .state.bad .dot { background: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 20%, transparent) }
 .mine { display: grid; border-top: 1px solid var(--hair); margin-top: 8px }
 .mine > a { display: grid; grid-template-columns: 70px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hair); text-decoration: none }
@@ -52,22 +49,22 @@ section.step > .h h2 { font-size: 1.45rem }
 .land form input { flex: 1 1 220px }
 .feat { display: grid; gap: 0; border-top: 1px solid var(--hair); margin-top: 10px }
 .feat > div { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair) }
-.feat .n { font-family: var(--mono); color: var(--soft) }
+.feat .n { font-family: var(--serif); font-weight: 800; color: var(--band-ink) }
 footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--soft) }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="shop" id="shop" href="/">Sırada</a><button class="link small" data-act="mine" id="mineBtn" hidden>Randevularım</button></header>
+  <header class="top"><a class="shop" id="shop" href="/">NextUp</a><button class="link small" data-act="mine" id="mineBtn" hidden>Randevularım</button></header>
   <main id="app"><div class="empty" style="margin-top:30px">Yükleniyor…</div></main>
-  <footer><span id="foot">Sırada · online berber randevusu</span><a class="link" id="ustaLink" href="/usta">Usta girişi</a></footer>
+  <footer><span id="foot">NextUp · online kuaför randevusu</span><a class="link" id="stilistLink" href="/panel">Stilist girişi</a></footer>
 </div>
 <div id="sheet"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DAYS = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"], DAYS_L = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 const MON = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-const COLORS = ["#f6d24a", "#eeb2c4", "#bccaa9", "#e9a07c", "#b9c4e8", "#d9c3f0"];
+const COLORS = ["#fde3d8", "#d6ebe3", "#e8e2f4", "#fbecc4", "#dbe9f6", "#f3dde4"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
@@ -140,13 +137,14 @@ function myList() { return store.get("mine", []); }
 
 /* ---------- landing (no shop in the address) ---------- */
 function renderLanding() {
-  document.title = "Sırada · Berber randevusu";
-  $("app").innerHTML = `<section class="land"><h1>Sıra<span class="band">da.</span></h1>
-    <p class="soft" style="margin:0;font-size:1.05rem">Berberler için online randevu. Müşteri tek dokunuşla saat seçer, usta onaylar, kimse dükkânda beklemez.</p>
-    <form id="goF"><input id="goS" placeholder="Berberinin bağlantı adı, örn. berber-01" autocapitalize="none" aria-label="Berber bağlantı adı"><button class="btn" type="submit">Randevu al</button></form>
-    <div class="feat"><div><span class="n">01</span><span><b>Müşteri saati seçer.</b> <span class="soft">Ustayı, günü ve boş saati görür; adını ve telefonunu yazıp talep gönderir.</span></span></div>
-      <div><span class="n">02</span><span><b>Usta onaylar.</b> <span class="soft">Talep usta paneline düşer; onaylanınca randevu kesinleşir.</span></span></div>
-      <div><span class="n">03</span><span><b>Müşteri zamanında gelir.</b> <span class="soft">Ne kadar kaldığını görür, takvimine hatırlatma ekler.</span></span></div></div>
+  document.title = "NextUp · Kuaför randevusu";
+  $("app").innerHTML = `<section class="land"><h1>Sıradaki <span class="band">sensin.</span></h1>
+    <p class="soft" style="margin:0;font-size:1.08rem">Kuaför randevusu fiş gibi: saatini seç, stilistin onaylasın, salona gittiğinde sıran hazır olsun.</p>
+    <div class="ticket" aria-label="Örnek randevu fişi" style="max-width:340px"><span class="lbl">Cumartesi, 20 Aralık</span><span class="t">14:30</span><span class="count">2 gün 3 sa sonra</span><span class="cut" aria-hidden="true"></span><span>Balyaj · Nil · 4.000 ₺</span></div>
+    <form id="goF"><input id="goS" placeholder="Salonun bağlantı adı, örn. salon-nil" autocapitalize="none" aria-label="Salon bağlantı adı"><button class="btn" type="submit">Randevu al</button></form>
+    <div class="feat"><div><span class="n">1</span><span><b>Müşteri saati seçer.</b> <span class="soft">Stilisti, günü ve boş saati görür; adını ve telefonunu yazıp talep gönderir.</span></span></div>
+      <div><span class="n">2</span><span><b>Stilist onaylar.</b> <span class="soft">Talep stilist paneline düşer; onaylanınca randevu kesinleşir.</span></span></div>
+      <div><span class="n">3</span><span><b>Müşteri zamanında gelir.</b> <span class="soft">Ne kadar kaldığını görür, takvimine hatırlatma ekler.</span></span></div></div>
   </section>`;
   $("goF").onsubmit = (e) => { e.preventDefault(); const v = $("goS").value.trim().toLowerCase().replace(/^.*\//, "").replace(/\s+/g, "-"); if (v) location.href = "/" + encodeURIComponent(v); };
 }
@@ -155,7 +153,7 @@ function renderLanding() {
 function render() {
   if (!S) return;
   $("shop").textContent = S.cfg.shopName; $("shop").href = "/" + SLUG; document.title = S.cfg.shopName + " · Randevu al";
-  $("foot").textContent = S.cfg.shopName; $("ustaLink").href = "/usta?d=" + encodeURIComponent(SLUG);
+  $("foot").textContent = S.cfg.shopName; $("stilistLink").href = "/panel?d=" + encodeURIComponent(SLUG);
   $("mineBtn").hidden = !myList().length || view === "mine";
   const app = $("app");
   if (S.setup) { app.innerHTML = `<div class="hero"><h1>Yakında <span class="band">açılıyor.</span></h1><p class="soft">${esc(S.cfg.shopName)} online randevuya henüz başlamadı.</p></div>`; return; }
@@ -173,13 +171,13 @@ function render() {
   app.innerHTML = `
   <section class="hero"><h1>Sıranı <span class="band">al.</span></h1>
     <div class="meta">${c.address ? `<span>${esc(c.address)}</span>` : ""}${c.phone ? `<span>Tel <span class="mono">${esc(c.phone)}</span></span>` : ""}<span>${esc(c.open)}–${esc(c.close)}</span></div></section>
-  ${opens.length ? `<div class="state" style="margin-top:14px"><span class="dot"></span><span>Açık randevun var: ${opens.map(o => `<b>${esc(o.barberId && bar(o.barberId) ? bar(o.barberId).name + ", " : "")}${esc(dayLong(o.date))} ${esc(o.time)}</b>`).join(" · ")}. Aynı ustadan yeni randevu için önce onu iptal et; diğer ustalardan alabilirsin. <button class="link" data-act="mine">Randevularım</button></span></div>` : ""}
+  ${opens.length ? `<div class="state" style="margin-top:14px"><span class="dot"></span><span>Açık randevun var: ${opens.map(o => `<b>${esc(o.barberId && bar(o.barberId) ? bar(o.barberId).name + ", " : "")}${esc(dayLong(o.date))} ${esc(o.time)}</b>`).join(" · ")}. Aynı stilistten yeni randevu için önce onu iptal et; diğer stilistlerdan alabilirsin. <button class="link" data-act="mine">Randevularım</button></span></div>` : ""}
   ${fast ? `<div class="quick"><span><span class="soft small">En erken boş saat${sel.barber !== "any" ? " · " + esc(bar(sel.barber).name) : ""}</span><br><b>${dayName(fast.d)} ${fmt(fast.m)}</b></span><button class="btn y sm" data-act="fast" data-d="${fast.d}" data-m="${fast.m}">Bu saati al</button></div>` : ""}
   <section class="step"><div class="h"><h2>Hizmet</h2></div>
     <div class="chips">${c.services.map(x => `<button class="chip" data-act="svc" data-v="${x.id}" aria-pressed="${sel.service === x.id}"><b>${esc(x.name)}</b><span class="soft">${x.dur} dk · ${tl(x.price)}</span></button>`).join("")}</div></section>
-  ${c.barbers.length > 1 ? `<section class="step"><div class="h"><h2>Usta</h2><span class="soft small">${c.barbers.length} usta</span></div>
+  ${c.barbers.length > 1 ? `<section class="step"><div class="h"><h2>Stilist</h2><span class="soft small">${c.barbers.length} stilist</span></div>
     <div class="barbers">
-      <button class="bcard" data-act="barber" data-v="any" aria-pressed="${sel.barber === "any"}"><span class="av" style="background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--hair-2);color:var(--ink)">?</span><b>Fark etmez</b><span class="s">İlk boş ustaya yazılırsın</span></button>
+      <button class="bcard" data-act="barber" data-v="any" aria-pressed="${sel.barber === "any"}"><span class="av" style="background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--hair-2);color:var(--ink)">?</span><b>Fark etmez</b><span class="s">İlk boş stiliste yazılırsın</span></button>
       ${c.barbers.map((b, i) => { const e = earliestFor(b.id); return `<button class="bcard" data-act="barber" data-v="${b.id}" aria-pressed="${sel.barber === b.id}"><span class="av" style="background:${COLORS[i % COLORS.length]}">${esc(ini(b.name))}</span>
         <b>${esc(b.name)}</b><span class="s">${b.title ? esc(b.title) + " · " : ""}${b.step} dk'da bir</span><span class="nx">${e ? "En erken " + dayName(e.d) + " " + fmt(e.m) : "Yakında boş yer yok"}</span></button>`; }).join("")}
     </div></section>` : ""}
@@ -199,14 +197,14 @@ function renderSheet() {
   w.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
     <h2 id="sh">${esc(dayLong(sheet.d))}, <span class="band">${fmt(sheet.m)}</span></h2>
     <span class="soft small" style="margin-top:-8px">${until(sheet.d, fmt(sheet.m))}</span>
-    <div class="rows"><div><span>Hizmet</span><span>${esc(s.name)}</span></div><div><span>Usta</span><span>${b ? esc(b.name) : "—"}</span></div>
-      <div><span>Süre</span><span>${fmt(sheet.m)}–${fmt(sheet.m + s.dur)}</span></div><div><span>Ücret (dükkânda)</span><span>${tl(s.price)}</span></div></div>
+    <div class="rows"><div><span>Hizmet</span><span>${esc(s.name)}</span></div><div><span>Stilist</span><span>${b ? esc(b.name) : "—"}</span></div>
+      <div><span>Süre</span><span>${fmt(sheet.m)}–${fmt(sheet.m + s.dur)}</span></div><div><span>Ücret (salonda)</span><span>${tl(s.price)}</span></div></div>
     <form id="f" class="grid2" novalidate>
       <label class="fld" for="fn"><span>Ad soyad</span><input id="fn" autocomplete="name" value="${esc(sheet.name ?? who.name ?? "")}" placeholder="Ahmet Yılmaz"></label>
       <label class="fld" for="fp"><span>Telefon</span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(sheet.phone ?? who.phone ?? "")}" placeholder="05xx xxx xx xx"></label>
-      <label class="fld" for="fo" style="grid-column:1/-1"><span>Not <span class="soft">(isteğe bağlı)</span></span><textarea id="fo" maxlength="240" placeholder="Örn. yanlar 2 numara">${esc(sheet.note || "")}</textarea></label>
+      <label class="fld" for="fo" style="grid-column:1/-1"><span>Not <span class="soft">(isteğe bağlı)</span></span><textarea id="fo" maxlength="240" placeholder="Örn. Uçlardan 5 cm alınsın">${esc(sheet.note || "")}</textarea></label>
     </form>
-    <p class="soft small" style="margin:0">Talebin ustaya gider; usta onaylayınca randevun kesinleşir. Her ustada aynı anda tek açık randevun olabilir.</p>
+    <p class="soft small" style="margin:0">Talebin stiliste gider; stilist onaylayınca randevun kesinleşir. Her stilistte aynı anda tek açık randevun olabilir.</p>
     ${sheet.err ? `<div class="err">${esc(sheet.err)}${sheet.code === "open" && myList().length ? ` <button class="link" data-act="mine">Randevularım</button>` : ""}</div>` : ""}
     <div class="acts"><button class="btn light" data-act="close">Vazgeç</button><button class="btn" data-act="confirm" ${sending ? "disabled" : ""}>${sending ? "Gönderiliyor…" : "Talep gönder"}</button></div>
   </div></div>`;
@@ -228,16 +226,16 @@ async function confirmBook() {
 const manageUrl = (id, k) => location.origin + "/" + SLUG + "?r=" + encodeURIComponent(id) + "&k=" + encodeURIComponent(k);
 function stateBox(b) {
   const [txt, cls] = STAT[b.status] || ["", ""];
-  const exp = b.status === "talep" ? "Usta talebini gördüğünde onaylayacak. Bu sayfadan durumunu takip edebilirsin." : b.status === "onayli" ? "Randevun kesinleşti. Zamanında gel, ödemeyi dükkânda yaparsın." :
-    b.status === "red" ? "Usta bu saati onaylayamadı. Başka bir saat seçebilirsin." : b.status === "iptal" ? (b.closedBy && b.closedBy.startsWith("dukkan") ? "Dükkân randevuyu iptal etti." : "Randevuyu iptal ettin.") : "";
-  const msg = b.shopMsg ? `<div class="umsg"><span class="soft small">${esc(b.barberName || "Usta")} not bıraktı</span><p>“${esc(b.shopMsg)}”</p></div>` : "";
+  const exp = b.status === "talep" ? "Stilist talebini gördüğünde onaylayacak. Bu sayfadan durumunu takip edebilirsin." : b.status === "onayli" ? "Randevun kesinleşti. Zamanında gel, ödemeyi salonda yaparsın." :
+    b.status === "red" ? "Stilist bu saati onaylayamadı. Başka bir saat seçebilirsin." : b.status === "iptal" ? (b.closedBy && b.closedBy.startsWith("dukkan") ? "Salon randevuyu iptal etti." : "Randevuyu iptal ettin.") : "";
+  const msg = b.shopMsg ? `<div class="umsg"><span class="soft small">${esc(b.barberName || "Stilist")} not bıraktı</span><p>“${esc(b.shopMsg)}”</p></div>` : "";
   return `<div class="state ${cls}"><span class="dot"></span><span><b>${txt}.</b> ${exp}</span></div>${msg}`;
 }
 function ticket(b) {
   const live = b.status === "talep" || b.status === "onayli";
-  return `<div class="ticket"><span class="lbl">${esc(dayLong(b.date))}</span><span class="t" style="${live ? "" : "text-decoration:line-through;color:var(--soft)"}">${b.time}</span>
+  return `<div class="ticket"><span class="lbl">${esc(dayLong(b.date))}</span><span class="t" style="${live ? "" : "text-decoration:line-through;opacity:.55"}">${b.time}</span>
     ${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
-    <span>${esc(b.serviceName)} · ${esc(b.barberName)} · ${tl(b.price)}</span>${b.note ? `<span class="soft small">Notun: ${esc(b.note)}</span>` : ""}</div>`;
+    <span class="cut" aria-hidden="true"></span><span>${esc(b.serviceName)} · ${esc(b.barberName)} · ${tl(b.price)}</span>${b.note ? `<span class="soft small">Notun: ${esc(b.note)}</span>` : ""}</div>`;
 }
 function renderDone() {
   const b = done;
@@ -255,7 +253,7 @@ async function renderMine() {
   for (const x of list) api("booking", null, "&id=" + encodeURIComponent(x.id) + "&k=" + encodeURIComponent(x.k)).then(r => {
     const b = r.booking, e = $("m-" + x.id); if (!e) return; syncMine(b);
     const live = b.status === "talep" || b.status === "onayli";
-    e.innerHTML = `${esc(b.serviceName)} · ${esc(b.barberName)} <span class="tag ${b.status === "talep" ? "bekliyor" : b.status === "onayli" ? "geldi" : "iptal"}">${STAT[b.status][0]}</span>${live ? `<br><span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}${b.shopMsg ? `<br><span class="soft small">Usta: “${esc(b.shopMsg)}”</span>` : ""}`;
+    e.innerHTML = `${esc(b.serviceName)} · ${esc(b.barberName)} <span class="tag ${b.status === "talep" ? "bekliyor" : b.status === "onayli" ? "geldi" : "iptal"}">${STAT[b.status][0]}</span>${live ? `<br><span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}${b.shopMsg ? `<br><span class="soft small">Stilist: “${esc(b.shopMsg)}”</span>` : ""}`;
     $("t-" + x.id).innerHTML = `${esc(b.time)}<small>${esc(dayName(b.date))} ${dn(b.date)} ${dm(b.date)}</small>`;
   }).catch(() => { const e = $("m-" + x.id); if (e) e.textContent = "Bulunamadı"; });
 }
@@ -268,7 +266,7 @@ function renderManage() {
   $("app").innerHTML = `<section class="done"><span class="lbl">Randevun</span>${ticket(b)}${stateBox(b)}
     ${live ? `<button class="btn y full" data-act="ics">Takvime ekle · 1 saat önce hatırlat</button>
       ${m.canCancel ? (m.ask ? `<div class="note"><b>${b.status === "talep" ? "Talep geri çekilsin mi?" : "Randevu iptal edilsin mi?"}</b> Saat başkalarına açılır.<div class="acts" style="margin-top:10px"><button class="btn light" data-act="noCancel">Vazgeç</button><button class="btn danger" data-act="doCancel">Evet, iptal et</button></div></div>`
-        : `<button class="btn danger full" data-act="askCancel">${b.status === "talep" ? "Talebi geri çek" : "Randevuyu iptal et"}</button>`) : `<p class="soft small" style="margin:0">İptal süresi geçti. Gelemeyeceksen dükkânı ara${S.cfg.phone ? `: <span class="mono" style="color:var(--ink)">${esc(S.cfg.phone)}</span>` : ""}.</p>`}
+        : `<button class="btn danger full" data-act="askCancel">${b.status === "talep" ? "Talebi geri çek" : "Randevuyu iptal et"}</button>`) : `<p class="soft small" style="margin:0">İptal süresi geçti. Gelemeyeceksen salonu ara${S.cfg.phone ? `: <span class="mono" style="color:var(--ink)">${esc(S.cfg.phone)}</span>` : ""}.</p>`}
       <div><button class="btn light" data-act="book">Randevu sayfasına dön</button></div>`
       : `<div><button class="btn" data-act="book">Yeni randevu al</button></div>`}</section>`;
 }
@@ -282,10 +280,10 @@ function ics(b) {
   const [y, mo, d] = b.date.split("-").map(Number), st = toMin(b.time);
   const s = new Date(Date.UTC(y, mo - 1, d, Math.floor(st / 60) - 3, st % 60)), e = new Date(s.getTime() + b.dur * 60000);
   const z = (t) => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), c = (v) => String(v || "").replace(/[\\;,\n]/g, " ");
-  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sirada//TR", "METHOD:PUBLISH", "BEGIN:VEVENT", "UID:" + b.id + "@sirada", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(s), "DTEND:" + z(e),
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NextUp//TR", "METHOD:PUBLISH", "BEGIN:VEVENT", "UID:" + b.id + "@nextup", "DTSTAMP:" + z(new Date()), "DTSTART:" + z(s), "DTEND:" + z(e),
     "SUMMARY:" + c(S.cfg.shopName) + " - " + c(b.serviceName), "DESCRIPTION:" + c(b.barberName) + " ile randevu", "LOCATION:" + c(S.cfg.address || S.cfg.shopName),
-    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Berber randevun 1 saat sonra", "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar" })); a.download = "berber-randevu-" + b.date + ".ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Kuaför randevun 1 saat sonra", "TRIGGER:-PT1H", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar" })); a.download = "randevu-" + b.date + ".ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch { prompt("Kopyala:", t); } }
 
@@ -318,7 +316,7 @@ setInterval(() => document.querySelectorAll("[data-until]").forEach(el => { cons
 
 async function load() {
   try { S = await api("init"); if (!sheet) render(); }
-  catch (e) { if (!S) $("app").innerHTML = `<div class="hero"><h1>Dükkân <span class="band">bulunamadı.</span></h1><p class="soft">${esc(e.message)}</p><div><a class="btn light" href="/">Ana sayfa</a></div></div>`; }
+  catch (e) { if (!S) $("app").innerHTML = `<div class="hero"><h1>Salon <span class="band">bulunamadı.</span></h1><p class="soft">${esc(e.message)}</p><div><a class="btn light" href="/">Ana sayfa</a></div></div>`; }
 }
 (async () => {
   if (!SLUG) { $("mineBtn").hidden = true; return renderLanding(); }

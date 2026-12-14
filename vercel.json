@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/usta/manifest.webmanifest",
+      "source": "/panel/manifest.webmanifest",
       "headers": [
         {
           "key": "Content-Type",

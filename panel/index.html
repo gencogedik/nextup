@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Usta paneli · Sırada</title>
+<title>Stilist paneli · NextUp</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f0e7">
+<meta name="theme-color" content="#f4f6f5">
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="manifest" href="/usta/manifest.webmanifest">
+<link rel="manifest" href="/panel/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/app-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sırada Usta">
+<meta name="apple-mobile-web-app-title" content="NextUp Stilist">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/assets/base.css?v=4">
+<link rel="stylesheet" href="/assets/fonts.css?v=1">
+<link rel="stylesheet" href="/assets/base.css?v=nu1">
 <script src="/assets/card.js?v=1" defer></script>
 <style>
 .or { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: .85rem }
@@ -25,13 +24,13 @@ body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) }
 .wrap { max-width: 880px }
 .auth { max-width: 400px; margin: 8vh auto 0; display: grid; gap: 18px }
 .auth h1 { font-size: 2.6rem }
-.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--band); display: grid; place-items: center }
+.mark { width: 44px; height: 44px; display: grid; place-items: center } .mark svg { width: 44px; height: 44px }
 header.top { display: flex; align-items: center; gap: 12px; padding-block: 16px 10px; border-bottom: 1px solid var(--hair) }
 header.top .shop { margin-right: auto; min-width: 0 }
-header.top .shop b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+header.top .shop b { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; font-size: 1.3rem; display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .me { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; font-weight: 600; font-size: .9rem }
 .me:hover { background: var(--card) }
-.av { width: 30px; height: 30px; border-radius: 50%; background: var(--band); color: var(--on-band); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
+.av { width: 30px; height: 30px; border-radius: 50%; background: var(--band-soft); color: var(--ink); display: grid; place-items: center; font-size: .78rem; font-weight: 700; flex: none }
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: center; gap: 4px; background: var(--paper); border-top: 1px solid var(--hair); padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) }
 nav.tabs button { flex: 1; max-width: 150px; display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; font-size: .78rem; font-weight: 600; color: var(--soft); position: relative }
 nav.tabs button svg { width: 22px; height: 22px }
@@ -42,10 +41,10 @@ nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min
 .ph h1 { font-size: clamp(2rem, 7vw, 2.8rem) }
 .ph .acts > .btn { flex: none }
 .sum { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: .92rem }
-.sum b { font-family: var(--mono) }
+.sum b { font-family: var(--serif); font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums }
 .inbox { margin-top: 14px; border-radius: 14px; background: var(--card); padding: 4px 14px }
 .inbox > .h { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px }
-.inbox > .h b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem }
+.inbox > .h b { font-family: var(--serif); font-weight: 700; font-size: 1.3rem }
 .req { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--hair); align-items: center }
 .req .tm { font-family: var(--mono); font-weight: 600; line-height: 1.15 }
 .req .tm small { display: block; font-family: var(--sans); font-weight: 500; font-size: .75rem; color: var(--soft) }
@@ -70,7 +69,7 @@ nav.tabs .badge { position: absolute; top: 2px; left: 50%; margin-left: 6px; min
 .gap .mono { font-size: .82rem }
 .blk { background: repeating-linear-gradient(-45deg, transparent 0 7px, var(--hair) 7px 8px) }
 .cn { font-size: .92rem }
-.sn { font-size: .9rem; color: var(--soft); border-left: 2px solid var(--hair-2); padding-left: 8px }
+.sn { font-size: .9rem; color: var(--soft); background: var(--paper); border-radius: 8px; padding: 6px 10px }
 .sec { padding-block: 22px 0; display: grid; gap: 12px }
 .sec > h2 { font-size: 1.45rem }
 .erow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: center }
@@ -106,8 +105,8 @@ const MON = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "E
 const ST = { talep: "Onay bekliyor", onayli: "Onaylı", geldi: "Geldi", gelmedi: "Gelmedi", iptal: "İptal", red: "Reddedildi" };
 const TAG = { talep: "bekliyor", onayli: "mut", geldi: "geldi", gelmedi: "gelmedi", iptal: "iptal", red: "iptal" };
 const OPEN = ["talep", "onayli"];
-const STEPS = [10, 15, 20, 30, 40, 45, 60], DURS = [10, 15, 20, 30, 40, 45, 60, 75, 90, 120];
-const COLORS = ["#f6d24a", "#eeb2c4", "#bccaa9", "#e9a07c", "#b9c4e8", "#d9c3f0"];
+const STEPS = [10, 15, 20, 30, 40, 45, 60], DURS = [10, 15, 20, 30, 40, 45, 60, 75, 90, 120, 150, 180, 210, 240];
+const COLORS = ["#fde3d8", "#d6ebe3", "#e8e2f4", "#fbecc4", "#dbe9f6", "#f3dde4"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
@@ -133,11 +132,11 @@ async function call(path, data) {
 const ICON = {
   ajanda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   musteri: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>',
-  ustalar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6M15 15c2.2-.2 4.2 1 5 3.6"/></svg>',
+  stilistler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6M15 15c2.2-.2 4.2 1 5 3.6"/></svg>',
   saatler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   ayar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
 };
-const SCISSORS = '<svg width="24" height="24" viewBox="0 0 26 26"><g fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="7" r="3.3"/><circle cx="6" cy="19" r="3.3"/><path d="M9 8.6 23 17M9 17.4 23 9"/></g></svg>';
+const SCISSORS = '<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><defs><mask id="nu-m"><rect width="32" height="32" rx="7" fill="#fff"/><circle cx="0" cy="16" r="4.2" fill="#000"/><circle cx="32" cy="16" r="4.2" fill="#000"/></mask></defs><rect width="32" height="32" rx="7" fill="#134e44" mask="url(#nu-m)"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#e8673f" stroke-width="3.2" stroke-linecap="round"/></svg>';
 
 let me = null, shopSlug = null, page = "ajanda", A = null, range = null;
 let date = null, filter = "all", openId = null, cancelAsk = null, rejectAsk = null;
@@ -147,27 +146,27 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 /* ---------- login ---------- */
 async function cardLogin(k) {
-  try { const j = await call("/api/auth?action=card", { k }); me = j.user; shopSlug = j.shop.slug; lsSet("sirada_shop", shopSlug); toast("Hoş geldin, " + me.name); boot2(); }
+  try { const j = await call("/api/auth?action=card", { k }); me = j.user; shopSlug = j.shop.slug; lsSet("nextup_salon", shopSlug); toast("Hoş geldin, " + me.name); boot2(); }
   catch (x) { renderAuth(x.message); }
 }
 function renderAuth(err, forgot, needShop) {
   $("sheet").innerHTML = "";
-  const pre = new URLSearchParams(location.search).get("d") || lsGet("sirada_shop");
+  const pre = new URLSearchParams(location.search).get("d") || lsGet("nextup_salon");
   if (forgot) {
     $("root").innerHTML = `<div class="auth"><div class="mark">${SCISSORS}</div><div><h1>Şifre <span class="band">yenileme</span></h1></div>
-      <div class="note"><b>Usta isen:</b> dükkân sahibinden iste, Ustalar bölümünden yeni şifre verir.</div>
-      <div class="note"><b>Dükkân sahibiysen:</b> sana bu hesabı veren Sırada yetkilisinden iste; yönetim panelinden yeni şifre oluşturur.</div>
+      <div class="note"><b>Stilist isen:</b> salon sahibinden iste, Stilistler bölümünden yeni şifre verir.</div>
+      <div class="note"><b>Salon sahibiysen:</b> sana bu hesabı veren NextUp yetkilisinden iste; yönetim panelinden yeni şifre oluşturur.</div>
       <button class="btn light" data-act="backLogin">Girişe dön</button></div>`;
     return;
   }
   $("root").innerHTML = `<form class="auth" id="loginF" novalidate><div class="mark">${SCISSORS}</div>
-    <div><h1>Usta <span class="band">girişi</span></h1><p class="soft" style="margin:8px 0 0">Giriş kartın varsa QR'ı okut, yoksa kullanıcı adı ve şifrenle gir.</p></div>
+    <div><h1>Stilist <span class="band">girişi</span></h1><p class="soft" style="margin:8px 0 0">Giriş kartın varsa QR'ı okut, yoksa kullanıcı adı ve şifrenle gir.</p></div>
     <button type="button" class="btn full y" data-act="qrLogin" style="gap:10px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 12h8"/></svg>QR ile giriş</button>
     <div class="or"><span>ya da</span></div>
     <label class="fld" for="lUser"><span>Kullanıcı adı</span><input id="lUser" autocomplete="username" autocapitalize="none"></label>
     <label class="fld" for="lPass"><span>Şifre</span><input id="lPass" type="password" autocomplete="current-password"></label>
-    ${needShop || pre ? `<label class="fld" for="lShop"><span>Dükkân kodu ${needShop ? "" : '<span class="soft">(isteğe bağlı)</span>'}</span><input id="lShop" autocapitalize="none" value="${esc(pre)}" placeholder="berber-01"></label>`
-      : `<button type="button" class="link small soft" data-act="showShop" style="justify-self:start">Dükkân kodu ekle</button>`}
+    ${needShop || pre ? `<label class="fld" for="lShop"><span>Salon kodu ${needShop ? "" : '<span class="soft">(isteğe bağlı)</span>'}</span><input id="lShop" autocapitalize="none" value="${esc(pre)}" placeholder="kuaför-01"></label>`
+      : `<button type="button" class="link small soft" data-act="showShop" style="justify-self:start">Salon kodu ekle</button>`}
     ${err ? `<div class="err">${esc(err)}</div>` : ""}<button class="btn full" type="submit">Giriş yap</button>
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><button type="button" class="link small" data-act="forgot">Şifremi unuttum</button><a class="link small soft" href="${pre ? "/" + esc(pre) : "/"}">Müşteri sayfası</a></div></form>`;
   $("loginF").onsubmit = async (e) => { e.preventDefault();
@@ -175,14 +174,14 @@ function renderAuth(err, forgot, needShop) {
     try { const r = await fetch("/api/auth?action=login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ shop: sh, username: un, password: pw }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { const ns = !!j.needShop; renderAuth(j.error || "Bağlantı hatası. Tekrar dene.", false, ns || !!sh); if ($("lUser")) $("lUser").value = un; if ($("lPass")) $("lPass").value = pw; if (ns && $("lShop")) $("lShop").focus(); return; }
-      me = j.user; shopSlug = j.shop.slug; lsSet("sirada_shop", shopSlug); boot2(); }
+      me = j.user; shopSlug = j.shop.slug; lsSet("nextup_salon", shopSlug); boot2(); }
     catch (x) { renderAuth("Bağlantı hatası. Tekrar dene."); } };
   setTimeout(() => { const f = needShop ? $("lShop") : $("lUser"); f && !err && f.focus(); }, 30);
 }
 
 /* ---------- shell ---------- */
 const owner = () => me && me.role === "sahip";
-function pages() { return owner() ? [["ajanda", "Ajanda"], ["musteri", "Müşteriler"], ["ustalar", "Ustalar"], ["ayar", "Ayarlar"]] : [["ajanda", "Ajanda"], ["musteri", "Müşteriler"], ["saatler", "Saatlerim"]]; }
+function pages() { return owner() ? [["ajanda", "Ajanda"], ["musteri", "Müşteriler"], ["stilistler", "Stilistler"], ["ayar", "Ayarlar"]] : [["ajanda", "Ajanda"], ["musteri", "Müşteriler"], ["saatler", "Saatlerim"]]; }
 const reqMsg = {}; // per-request note to the customer, kept across re-renders
 function typing() { const a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox"; }
 function render(force) {
@@ -190,11 +189,11 @@ function render(force) {
   if (!force && (typing() || sheet)) { pending = true; return; }
   pending = false;
   const c = A ? A.cfg : null, pc = A ? A.pending.length : 0;
-  document.title = (pc ? `(${pc}) ` : "") + (c ? c.shopName + " · " : "") + "Usta paneli";
-  $("root").innerHTML = `${me.imp ? `<div class="note" style="margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:var(--ink);color:var(--paper)"><span><b style="color:var(--band)">Yönetici modu.</b> Bu dükkâna ${esc(me.imp)} olarak, sahip yetkisiyle girdin.</span><span class="acts" style="flex:none"><a class="btn y sm" href="/yonetim">Yönetime dön</a><button class="btn sm" style="background:var(--paper);color:var(--ink)" data-act="logout">Dükkândan çık</button></span></div>` : ""}<header class="top"><div class="shop"><b>${esc(c ? c.shopName : "")}</b><span class="lbl">${owner() ? "Dükkân sahibi" : "Usta paneli"}</span></div>
+  document.title = (pc ? `(${pc}) ` : "") + (c ? c.shopName + " · " : "") + "Stilist paneli";
+  $("root").innerHTML = `${me.imp ? `<div class="note" style="margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:var(--ink);color:var(--paper)"><span><b style="color:var(--band)">Yönetici modu.</b> Bu salona ${esc(me.imp)} olarak, sahip yetkisiyle girdin.</span><span class="acts" style="flex:none"><a class="btn y sm" href="/yonetim">Yönetime dön</a><button class="btn sm" style="background:var(--paper);color:var(--ink)" data-act="logout">Salondan çık</button></span></div>` : ""}<header class="top"><div class="shop"><b>${esc(c ? c.shopName : "")}</b><span class="lbl">${owner() ? "Salon sahibi" : "Stilist paneli"}</span></div>
     <button class="me" data-act="go" data-v="hesap" aria-label="Hesabım"><span class="av">${esc(ini(me.name))}</span><span>${esc(me.name)}</span></button></header>
     <nav class="tabs" aria-label="Menü">${pages().map(([k, l]) => `<button data-act="go" data-v="${k}" ${page === k ? 'aria-current="page"' : ""}>${ICON[k]}<span>${l}</span>${k === "ajanda" && pc ? `<span class="badge">${pc}</span>` : ""}</button>`).join("")}</nav>
-    <main id="main">${!A ? `<p class="soft" style="padding-top:24px">Yükleniyor…</p>` : page === "ajanda" ? vAgenda() : page === "musteri" ? vCust() : page === "ustalar" ? vTeam() : page === "ayar" ? vSettings() : page === "saatler" ? vHours(me.barberId, true) : vAccount()}</main>`;
+    <main id="main">${!A ? `<p class="soft" style="padding-top:24px">Yükleniyor…</p>` : page === "ajanda" ? vAgenda() : page === "musteri" ? vCust() : page === "stilistler" ? vTeam() : page === "ayar" ? vSettings() : page === "saatler" ? vHours(me.barberId, true) : vAccount()}</main>`;
 }
 document.addEventListener("focusout", () => setTimeout(() => { if (pending && !typing() && !sheet) render(); }, 0));
 async function loadAgenda(force) {
@@ -207,7 +206,7 @@ async function loadAgenda(force) {
 /* ---------- agenda ---------- */
 const barbers = () => A.cfg.barbers.filter(b => b.active);
 const B = (id) => A.cfg.barbers.find(b => b.id === id);
-const bname = (id) => (B(id) || {}).name || "Usta";
+const bname = (id) => (B(id) || {}).name || "Stilist";
 function dayLong(d) { const n = nowTR().date; return (d === n ? "Bugün" : d === addDays(n, 1) ? "Yarın" : d === addDays(n, -1) ? "Dün" : DAYS_L[wd(d)]) + ", " + dnum(d) + " " + dmon(d); }
 function dshort(d) { const n = nowTR().date; return d === n ? "Bugün" : d === addDays(n, 1) ? "Yarın" : DAYS[wd(d)]; }
 function busyIv(barberId, d, ignore) {
@@ -217,8 +216,8 @@ function busyIv(barberId, d, ignore) {
   return iv;
 }
 function freeOpts(barberId, d, dur, ignore, cur) {
-  const b = B(barberId); if (!b) return `<option value="">Usta yok</option>`;
-  if (b.closed.includes(wd(d))) return `<option value="">Usta bu gün çalışmıyor</option>`;
+  const b = B(barberId); if (!b) return `<option value="">Stilist yok</option>`;
+  if (b.closed.includes(wd(d))) return `<option value="">Stilist bu gün çalışmıyor</option>`;
   const iv = busyIv(barberId, d, ignore), n = nowTR(), bs = toMin(b.breakStart), be = toMin(b.breakEnd), o = [];
   for (let m = toMin(b.open); m + dur <= toMin(b.close); m += b.step) {
     if (d < n.date || (d === n.date && m < n.min)) continue; if (bs < be && m < be && bs < m + dur) continue;
@@ -253,7 +252,7 @@ function vAgenda() {
   items.sort((a, b) => a.t - b.t || (a.k === "g") - (b.k === "g"));
   const strip = Array.from({ length: 16 }, (_, i) => addDays(n.date, i - 1));
   const noChair = !barbers().length;
-  return `${noChair ? `<div class="note" style="margin-top:16px;box-shadow:inset 0 0 0 1.5px var(--bad)"><b>Müşteri sayfan şu an kapalı: hiç usta yok.</b> Müşterilerin randevu alabilmesi için ${owner() ? `kendi koltuğunu aç ya da usta ekle.<div class="acts" style="margin-top:10px"><button class="btn sm" data-act="chair" data-v="1">Ben de müşteri alıyorum</button><button class="btn light sm" data-act="go" data-v="ustalar">Usta ekle</button></div>` : "dükkân sahibinin bir usta koltuğu açması gerekiyor."}</div>` : ""}
+  return `${noChair ? `<div class="note" style="margin-top:16px;box-shadow:inset 0 0 0 1.5px var(--bad)"><b>Müşteri sayfan şu an kapalı: hiç stilist yok.</b> Müşterilerin randevu alabilmesi için ${owner() ? `kendi koltuğunu aç ya da stilist ekle.<div class="acts" style="margin-top:10px"><button class="btn sm" data-act="chair" data-v="1">Ben de müşteri alıyorum</button><button class="btn light sm" data-act="go" data-v="stilistler">Stilist ekle</button></div>` : "salon sahibinin bir stilist koltuğu açması gerekiyor."}</div>` : ""}
   <div class="ph"><div><span class="lbl">${esc(dayLong(date))}${closed ? " · kapalı" : ""}</span><h1>${date === n.date ? "Bugün" : esc(dshort(date) + " " + dnum(date) + " " + dmon(date))}</h1></div>
     <div class="acts"><button class="btn" data-act="newBook">+ Randevu</button><button class="btn light" data-act="newBlock">Saat kapat</button></div></div>
   ${A.pending.length ? `<div class="inbox"><div class="h"><b>Onay bekleyen ${A.pending.length} talep</b><span class="soft small">Onaylayınca kesinleşir</span></div>
@@ -265,16 +264,16 @@ function vAgenda() {
   ${pushCard(true)}
   <div class="days">${strip.map(d => `<button class="day" data-act="day" data-v="${d}" aria-pressed="${d === date}">${A.counts[d] ? `<span class="cnt">${A.counts[d]}</span>` : ""}<span class="dn">${dshort(d)}</span><span class="dd">${dnum(d)}</span><span class="dm">${dmon(d)}</span></button>`).join("")}
     <label class="day" style="cursor:pointer" title="Başka gün"><span class="dn">Diğer</span><span class="dd">…</span><input type="date" id="pick" value="${date}" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Gün seç"></label></div>
-  ${owner() && barbers().length > 1 ? `<div class="tgl" style="margin-top:8px"><button data-act="filter" data-v="all" aria-pressed="${filter === "all"}">Tüm ustalar</button>${barbers().map(b => `<button data-act="filter" data-v="${b.id}" aria-pressed="${filter === b.id}">${esc(b.name)}</button>`).join("")}</div>` : ""}
+  ${owner() && barbers().length > 1 ? `<div class="tgl" style="margin-top:8px"><button data-act="filter" data-v="all" aria-pressed="${filter === "all"}">Tüm stilistler</button>${barbers().map(b => `<button data-act="filter" data-v="${b.id}" aria-pressed="${filter === b.id}">${esc(b.name)}</button>`).join("")}</div>` : ""}
   <div class="sum"><span><b>${act.length}</b> randevu</span><span><b>${day.filter(b => b.status === "talep").length}</b> onay bekliyor</span><span><b>${day.filter(b => b.status === "geldi").length}</b> geldi</span><span><b>${tl(ciro)}</b> ciro</span>
     <span class="soft">Son 7 gün ${A.stats.online7} online · gelmeme %${A.stats.noshow}</span>${fbar ? `<span class="soft">${fbar.step} dk dilim</span>` : ""}</div>
   <div class="list">${items.map(i => i.k === "b" ? rowB(i.b) : i.k === "k" ? rowK(i.g) : i.k === "br" ? `<div class="gap blk"><span class="mono">${fmt(i.s)}</span><span>Öğle arası · ${fmt(i.s)}–${fmt(i.e)}</span></div>` : `<div class="gap"><span class="mono">${fmt(i.s)}</span><span>Boş · ${fmt(i.s)}–${fmt(i.e)}</span></div>`).join("")
-    || `<div class="empty" style="margin-top:14px"><b>${closed ? "Kapalı gün." : "Randevu yok."}</b> ${owner() && filter === "all" && !closed ? "Boş aralıkları görmek için bir usta seç. " : ""}Müşteriler online talep gönderdikçe yukarıda onayına düşer; telefonla arayanları “+ Randevu” ile ekle.</div>`}</div>`;
+    || `<div class="empty" style="margin-top:14px"><b>${closed ? "Kapalı gün." : "Randevu yok."}</b> ${owner() && filter === "all" && !closed ? "Boş aralıkları görmek için bir stilist seç. " : ""}Müşteriler online talep gönderdikçe yukarıda onayına düşer; telefonla arayanları “+ Randevu” ile ekle.</div>`}</div>`;
 }
 function rowK(g) { return `<div class="row blk"><span class="tm">${g.time}<small>${fmt(toMin(g.time) + g.dur)}</small></span><div class="x"><b>${esc(g.label)}</b><span class="soft small">${owner() ? esc(bname(g.barberId)) + " · " : ""}Müşterilere kapalı</span></div><div class="q"><button class="btn light sm" data-act="unblock" data-v="${g.id}">Aç</button></div></div>`; }
 function rowB(b) {
   const open = openId === b.id, v = A.visits[b.phone] || 0, live = OPEN.includes(b.status);
-  const who = b.source === "online" ? "Online talep" : `Telefon · ${esc(A.names[b.by] || "dükkân")} ekledi`;
+  const who = b.source === "online" ? "Online talep" : `Telefon · ${esc(A.names[b.by] || "salon")} ekledi`;
   const wa = `https://wa.me/9${b.phone}?text=${encodeURIComponent(`Merhaba ${b.name}, ${A.cfg.shopName} randevunuz ${dayLong(b.date)} saat ${b.time}. Görüşmek üzere!`)}`;
   const q = b.status === "talep" ? `<button class="btn sm" data-act="approve" data-id="${b.id}">Onayla</button><button class="btn light sm" data-act="open" data-v="${b.id}">Detay</button>`
     : b.status === "onayli" ? `<button class="btn sm" data-act="st" data-id="${b.id}" data-v="geldi">Geldi</button><button class="btn light sm" data-act="st" data-id="${b.id}" data-v="gelmedi">Gelmedi</button>`
@@ -286,12 +285,12 @@ function rowB(b) {
     <div class="q">${q}</div>
     ${open ? `<div class="det">
       ${b.phone ? `<div class="line"><a class="btn light sm" href="tel:${b.phone}">Ara · ${esc(pretty(b.phone))}</a><a class="btn light sm" href="${wa}" target="_blank" rel="noopener">WhatsApp mesajı</a></div>` : `<span class="soft small">Telefon numarası girilmemiş.</span>`}
-      <label class="fld" for="sn-${b.id}"><span>Usta notu <span class="soft">(müşteri görmez)</span></span><textarea id="sn-${b.id}" maxlength="300" placeholder="Örn. 3 numara, kare sakal">${esc(b.staffNote)}</textarea></label>
+      <label class="fld" for="sn-${b.id}"><span>Stilist notu <span class="soft">(müşteri görmez)</span></span><textarea id="sn-${b.id}" maxlength="300" placeholder="Örn. 7.1 küllü kahve, 30 dk beklesin">${esc(b.staffNote)}</textarea></label>
       <div><button class="btn light sm" data-act="note" data-id="${b.id}">Notu kaydet</button></div>
       ${live ? `<div class="line"><label class="fld" for="mvD-${b.id}"><span>Yeni gün</span><input type="date" id="mvD-${b.id}" value="${b.date}" min="${nowTR().date}" data-mv="${b.id}"></label>
         <label class="fld" for="mvT-${b.id}"><span>Yeni saat</span><select id="mvT-${b.id}">${freeOpts(b.barberId, b.date, b.dur, b.id, b.time)}</select></label><button class="btn sm" data-act="move" data-id="${b.id}">Taşı</button></div>
       ${cancelAsk === b.id ? `<div class="line"><span style="font-weight:600;align-self:center">İptal edilsin mi?</span><button class="btn light sm" data-act="cancelNo">Vazgeç</button><button class="btn danger sm" data-act="cancelYes" data-id="${b.id}">Evet, iptal et</button></div>` : `<div><button class="btn danger sm" data-act="cancelAsk" data-id="${b.id}">Randevuyu iptal et</button></div>`}`
-      : `<span class="soft small">${b.status === "red" ? "Reddedildi" + (b.rejectReason ? " · müşteriye not: " + esc(b.rejectReason) : "") : b.status === "iptal" ? "İptal eden: " + (b.closedBy === "musteri" ? "müşteri" : "dükkân") : ""}</span>`}
+      : `<span class="soft small">${b.status === "red" ? "Reddedildi" + (b.rejectReason ? " · müşteriye not: " + esc(b.rejectReason) : "") : b.status === "iptal" ? "İptal eden: " + (b.closedBy === "musteri" ? "müşteri" : "salon") : ""}</span>`}
       ${b.shopMsg && b.status !== "red" ? `<span class="soft small">Müşteriye notun: “${esc(b.shopMsg)}”</span>` : ""}
       ${b.history && b.history.length ? `<span class="soft small">Taşındı: ${b.history.map(h => esc(h.from.slice(5) + " → " + h.to.slice(5))).join(", ")}</span>` : ""}
     </div>` : ""}</div>`;
@@ -307,10 +306,10 @@ function renderSheet() {
   if (sheet.kind === "book") {
     if (sheet.barber === "all") sheet.barber = (bs[0] || {}).id;
     const s = c.services.find(x => x.id === sheet.svc) || c.services[0]; sheet.svc = s.id;
-    w.innerHTML = `<div class="scrim" data-act="close"><form class="sheet" id="bf" novalidate><h2>Randevu <span class="band">ekle</span></h2><p class="soft small" style="margin:-8px 0 0">Telefonla ya da dükkânda alınan randevular doğrudan onaylı kaydedilir.</p>
+    w.innerHTML = `<div class="scrim" data-act="close"><form class="sheet" id="bf" novalidate><h2>Randevu <span class="band">ekle</span></h2><p class="soft small" style="margin:-8px 0 0">Telefonla ya da salonda alınan randevular doğrudan onaylı kaydedilir.</p>
       <div class="grid2">
         <label class="fld" for="bSvc"><span>Hizmet</span><select id="bSvc" data-re>${c.services.map(x => `<option value="${x.id}" ${x.id === s.id ? "selected" : ""}>${esc(x.name)} · ${x.dur} dk · ${tl(x.price)}</option>`).join("")}</select></label>
-        ${bs.length > 1 ? `<label class="fld" for="bBar"><span>Usta</span><select id="bBar" data-re>${bs.map(b => `<option value="${b.id}" ${b.id === sheet.barber ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></label>` : ""}
+        ${bs.length > 1 ? `<label class="fld" for="bBar"><span>Stilist</span><select id="bBar" data-re>${bs.map(b => `<option value="${b.id}" ${b.id === sheet.barber ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select></label>` : ""}
         <label class="fld" for="bDate"><span>Gün</span><input type="date" id="bDate" value="${sheet.date}" min="${nowTR().date}" data-re></label>
         <label class="fld" for="bTime"><span>Saat</span><select id="bTime">${freeOpts(sheet.barber, sheet.date, s.dur, null, sheet.time)}</select></label>
         <label class="fld" for="bName"><span>Müşteri adı</span><input id="bName" value="${esc(sheet.name || "")}" autocomplete="off"></label>
@@ -324,7 +323,7 @@ function renderSheet() {
     const opts = []; for (let m = toMin(b.open); m <= toMin(b.close); m += 5) opts.push(fmt(m));
     w.innerHTML = `<div class="scrim" data-act="close"><form class="sheet" id="kf" novalidate><h2>Saat <span class="band">kapat</span></h2><p class="soft" style="margin:0">Mola, izin ya da dışarıdaki iş için. Bu aralık müşterilere dolu görünür.</p>
       <div class="grid2">
-        ${owner() ? `<label class="fld" for="kBar"><span>Usta</span><select id="kBar" data-re><option value="all" ${sheet.barber === "all" ? "selected" : ""}>Tüm ustalar</option>${bs.map(x => `<option value="${x.id}" ${x.id === sheet.barber ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>` : ""}
+        ${owner() ? `<label class="fld" for="kBar"><span>Stilist</span><select id="kBar" data-re><option value="all" ${sheet.barber === "all" ? "selected" : ""}>Tüm stilistler</option>${bs.map(x => `<option value="${x.id}" ${x.id === sheet.barber ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>` : ""}
         <label class="fld" for="kDate"><span>Gün</span><input type="date" id="kDate" value="${sheet.date}" min="${nowTR().date}"></label>
         <label class="fld" for="kFrom"><span>Başlangıç</span><select id="kFrom">${opts.slice(0, -1).map(o => `<option>${o}</option>`).join("")}</select></label>
         <label class="fld" for="kTo"><span>Bitiş</span><select id="kTo">${opts.slice(1).map((o, i) => `<option ${i === 11 ? "selected" : ""}>${o}</option>`).join("")}</select></label>
@@ -361,20 +360,20 @@ function vCust() {
       || `<div class="empty">${q ? "Aramaya uyan müşteri yok." : "<b>Henüz müşteri yok.</b> Randevular geldikçe burası kendiliğinden dolar."}</div>`}</div>`;
 }
 
-/* ---------- barber hours (own page for ustas, inside Ustalar for the owner) ---------- */
+/* ---------- barber hours (own page for stilists, inside Stilistler for the owner) ---------- */
 function hoursForm(b, prefix) {
   const hrs = []; for (let m = 360; m <= 1430; m += 10) hrs.push(fmt(m));
   const sel = (id, v, empty) => `<select id="${id}">${empty ? `<option value="">${empty}</option>` : ""}${hrs.map(h => `<option ${h === v ? "selected" : ""}>${h}</option>`).join("")}</select>`;
   const own = b.ownHours;
   return `<div class="grid2">
       <label class="fld" for="${prefix}step"><span>Randevu dilimi</span><select id="${prefix}step">${STEPS.map(s => `<option value="${s}" ${b.step === s ? "selected" : ""}>${s} dakikada bir</option>`).join("")}</select></label>
-      <label class="fld" for="${prefix}title"><span>Unvan <span class="soft">(müşteri görür)</span></span><input id="${prefix}title" maxlength="40" value="${esc(b.title || "")}" placeholder="Örn. Sakal ustası"></label></div>
+      <label class="fld" for="${prefix}title"><span>Unvan <span class="soft">(müşteri görür)</span></span><input id="${prefix}title" maxlength="40" value="${esc(b.title || "")}" placeholder="Örn. Renk uzmanı"></label></div>
     <label class="switch"><input type="checkbox" id="${prefix}own" ${own ? "checked" : ""} data-own="${prefix}"> Kendi çalışma saatlerim var</label>
     <div id="${prefix}hrs" ${own ? "" : "hidden"} class="sec" style="padding:0">
       <div class="grid2"><label class="fld" for="${prefix}open"><span>Başlangıç</span>${sel(prefix + "open", b.open)}</label><label class="fld" for="${prefix}close"><span>Bitiş</span>${sel(prefix + "close", b.close)}</label>
         <label class="fld" for="${prefix}bs"><span>Öğle arası başı</span>${sel(prefix + "bs", b.breakStart, "Ara yok")}</label><label class="fld" for="${prefix}be"><span>Öğle arası sonu</span>${sel(prefix + "be", b.breakEnd, "Ara yok")}</label></div>
       <div class="fld"><span>İzinli günler</span><div class="tgl" id="${prefix}closed">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-act="hday" data-v="${d}" aria-pressed="${b.closed.includes(d)}">${DAYS_L[d]}</button>`).join("")}</div></div></div>
-    ${own ? "" : `<p class="soft small" style="margin:0">Kapalıyken dükkânın saatleri geçerli: ${esc(A.cfg.open)}–${esc(A.cfg.close)}.</p>`}`;
+    ${own ? "" : `<p class="soft small" style="margin:0">Kapalıyken salonun saatleri geçerli: ${esc(A.cfg.open)}–${esc(A.cfg.close)}.</p>`}`;
 }
 function readHours(prefix, barberId) {
   const v = (k) => ($(prefix + k) || {}).value;
@@ -396,10 +395,10 @@ function vHours(barberId, standalone, list) {
 function vTeam() {
   if (!team) { call("/api/admin?action=team").then(r => { team = r; render(true); }).catch(e => toast(e.message)); return `<p class="soft" style="padding-top:24px">Yükleniyor…</p>`; }
   const meChair = team.barbers.find(b => b.id === me.barberId);
-  return `<div class="ph"><div><span class="lbl">${team.barbers.filter(b => b.active).length} usta randevu alıyor</span><h1>Ustalar</h1></div><div class="acts"><button class="btn" data-act="addOpen">+ Usta ekle</button></div></div>
+  return `<div class="ph"><div><span class="lbl">${team.barbers.filter(b => b.active).length} stilist randevu alıyor</span><h1>Stilistler</h1></div><div class="acts"><button class="btn" data-act="addOpen">+ Stilist ekle</button></div></div>
     ${editB === "new" ? addForm() : ""}
-    <div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px"><span><b>Ben de müşteri alıyorum</b><br>Açıksa müşteriler seni de usta olarak seçebilir.</span><button class="btn ${meChair && meChair.active ? "" : "light"} sm" data-act="chair" data-v="${meChair && meChair.active ? 0 : 1}">${meChair && meChair.active ? "Açık" : "Kapalı"}</button></div>
-    <div class="cards">${team.barbers.map((b, i) => bCard(b, i)).join("") || `<div class="empty"><b>Henüz usta yok.</b> “+ Usta ekle” ile ilk koltuğu oluştur ya da kendi koltuğunu aç.</div>`}</div>`;
+    <div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px"><span><b>Ben de müşteri alıyorum</b><br>Açıksa müşteriler seni de stilist olarak seçebilir.</span><button class="btn ${meChair && meChair.active ? "" : "light"} sm" data-act="chair" data-v="${meChair && meChair.active ? 0 : 1}">${meChair && meChair.active ? "Açık" : "Kapalı"}</button></div>
+    <div class="cards">${team.barbers.map((b, i) => bCard(b, i)).join("") || `<div class="empty"><b>Henüz stilist yok.</b> “+ Stilist ekle” ile ilk koltuğu oluştur ya da kendi koltuğunu aç.</div>`}</div>`;
 }
 function bCard(b, i) {
   const open = editB === b.id, l = b.login;
@@ -412,20 +411,20 @@ function bCard(b, i) {
       <div class="sec" style="padding-top:6px"><h2 style="font-size:1.2rem">Giriş hesabı</h2>
         ${l ? `<div class="line"><label class="fld" for="pw-${b.id}"><span>Yeni şifre <span class="soft">(${esc(l.username)})</span></span><input id="pw-${b.id}" type="text" autocomplete="off" placeholder="En az 8 karakter"></label><button class="btn light sm" data-act="resetPw" data-v="${b.id}">Şifreyi değiştir</button><button class="btn sm" data-act="card" data-u="${esc(l.username)}">Giriş kartı</button>
             ${l.role !== "sahip" ? `<button class="btn light sm" data-act="toggleLogin" data-v="${b.id}" data-d="${l.disabled ? 0 : 1}">${l.disabled ? "Girişi aç" : "Girişi kapat"}</button>` : ""}</div>`
-          : `<div class="line"><label class="fld" for="lu-${b.id}"><span>Kullanıcı adı</span><input id="lu-${b.id}" autocapitalize="none" placeholder="usta"></label><label class="fld" for="lp-${b.id}"><span>Şifre</span><input id="lp-${b.id}" type="text" value="${genPw()}"></label><button class="btn light sm" data-act="giveLogin" data-v="${b.id}">Giriş hesabı ver</button></div>`}
+          : `<div class="line"><label class="fld" for="lu-${b.id}"><span>Kullanıcı adı</span><input id="lu-${b.id}" autocapitalize="none" placeholder="stilist"></label><label class="fld" for="lp-${b.id}"><span>Şifre</span><input id="lp-${b.id}" type="text" value="${genPw()}"></label><button class="btn light sm" data-act="giveLogin" data-v="${b.id}">Giriş hesabı ver</button></div>`}
       </div>
-      ${b.id !== me.barberId ? `<div class="line" style="border-top:1px solid var(--hair);padding-top:12px"><button class="btn light sm" data-act="hideB" data-v="${b.id}" data-d="${b.active ? 0 : 1}">${b.active ? "Müşterilerden gizle" : "Yeniden göster"}</button><button class="btn danger sm" data-act="delB" data-v="${b.id}">Ustayı sil</button></div>` : ""}` : ""}
+      ${b.id !== me.barberId ? `<div class="line" style="border-top:1px solid var(--hair);padding-top:12px"><button class="btn light sm" data-act="hideB" data-v="${b.id}" data-d="${b.active ? 0 : 1}">${b.active ? "Müşterilerden gizle" : "Yeniden göster"}</button><button class="btn danger sm" data-act="delB" data-v="${b.id}">Stilisti sil</button></div>` : ""}` : ""}
   </div>`;
 }
 function addForm() {
-  return `<form class="bc" id="addF" novalidate style="margin-bottom:12px"><h2 style="font-size:1.4rem">Yeni usta</h2>
+  return `<form class="bc" id="addF" novalidate style="margin-bottom:12px"><h2 style="font-size:1.4rem">Yeni stilist</h2>
     <div class="grid2"><label class="fld" for="aName"><span>Ad</span><input id="aName" maxlength="40" placeholder="Örn. Emre"></label>
-      <label class="fld" for="aTitle"><span>Unvan <span class="soft">(isteğe bağlı)</span></span><input id="aTitle" maxlength="40" placeholder="Örn. Sakal ustası"></label>
+      <label class="fld" for="aTitle"><span>Unvan <span class="soft">(isteğe bağlı)</span></span><input id="aTitle" maxlength="40" placeholder="Örn. Renk uzmanı"></label>
       <label class="fld" for="aStep"><span>Randevu dilimi</span><select id="aStep">${STEPS.map(s => `<option value="${s}" ${s === 30 ? "selected" : ""}>${s} dakikada bir</option>`).join("")}</select></label></div>
-    <label class="switch"><input type="checkbox" id="aLogin" checked> Ustaya giriş hesabı ver <span class="soft" style="font-weight:400">(kendi ajandasını görür, talepleri onaylar)</span></label>
+    <label class="switch"><input type="checkbox" id="aLogin" checked> Stiliste giriş hesabı ver <span class="soft" style="font-weight:400">(kendi ajandasını görür, talepleri onaylar)</span></label>
     <div class="grid2" id="aLoginF"><label class="fld" for="aUser"><span>Kullanıcı adı</span><input id="aUser" autocapitalize="none" placeholder="emre"></label><label class="fld" for="aPass"><span>Geçici şifre</span><input id="aPass" type="text" value="${genPw()}"></label></div>
-    <div class="acts"><button type="button" class="btn light" data-act="addClose">Vazgeç</button><button class="btn" type="submit">Ustayı ekle</button></div>
-    <p class="soft small" style="margin:0">Ustaya dükkân kodunu (<span class="mono">${esc(shopSlug)}</span>), kullanıcı adını ve şifreyi ilet; /usta adresinden girer.</p></form>`;
+    <div class="acts"><button type="button" class="btn light" data-act="addClose">Vazgeç</button><button class="btn" type="submit">Stilisti ekle</button></div>
+    <p class="soft small" style="margin:0">Stiliste salon kodunu (<span class="mono">${esc(shopSlug)}</span>), kullanıcı adını ve şifreyi ilet; /panel adresinden girer.</p></form>`;
 }
 function genPw() { const a = "abcdefghjkmnpqrstuvwxyz23456789"; return Array.from(crypto.getRandomValues(new Uint8Array(10)), x => a[x % a.length]).join(""); }
 
@@ -439,13 +438,13 @@ function vSettings() {
   const link = location.origin + "/" + shopSlug;
   return `<div class="ph"><div><span class="lbl">Müşteri sayfasında görünür</span><h1>Ayarlar</h1></div></div>
     <div class="linkbox"><span class="soft small">Müşteri bağlantın</span><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Kopyala</button><a class="btn light sm" href="/${esc(shopSlug)}" target="_blank" rel="noopener">Aç</a></div>
-    <div class="sec"><h2>Dükkân</h2><div class="grid2">
-      <label class="fld" for="cShop"><span>Dükkân adı</span><input id="cShop" maxlength="40" value="${esc(c.shopName)}"></label>
+    <div class="sec"><h2>Salon</h2><div class="grid2">
+      <label class="fld" for="cShop"><span>Salon adı</span><input id="cShop" maxlength="40" value="${esc(c.shopName)}"></label>
       <label class="fld" for="cSlug"><span>Bağlantı adı</span><input id="cSlug" maxlength="30" autocapitalize="none" value="${esc(c.slug)}"></label>
       <label class="fld" for="cAddr"><span>Adres</span><input id="cAddr" maxlength="90" value="${esc(c.address)}" placeholder="Mahalle, sokak, ilçe"></label>
       <label class="fld" for="cPhone"><span>Telefon</span><input id="cPhone" maxlength="20" type="tel" value="${esc(c.phone)}" placeholder="0216 xxx xx xx"></label></div>
       <p class="soft small" style="margin:0">Bağlantı adını değiştirirsen eski bağlantı çalışmaz; yenisini müşterilerinle paylaş.</p></div>
-    <div class="sec"><h2>Dükkân saatleri</h2><p class="soft small" style="margin:-6px 0 0">Kendi saatini ayarlamayan ustalar bu saatlerle çalışır.</p><div class="grid2">
+    <div class="sec"><h2>Salon saatleri</h2><p class="soft small" style="margin:-6px 0 0">Kendi saatini ayarlamayan stilistler bu saatlerle çalışır.</p><div class="grid2">
       <label class="fld" for="cOpen"><span>Açılış</span>${sel("cOpen", c.open)}</label><label class="fld" for="cClose"><span>Kapanış</span>${sel("cClose", c.close)}</label>
       <label class="fld" for="cBs"><span>Öğle arası başı</span>${sel("cBs", c.breakStart, "Ara yok")}</label><label class="fld" for="cBe"><span>Öğle arası sonu</span>${sel("cBe", c.breakEnd, "Ara yok")}</label></div>
       <div class="fld"><span>Kapalı günler</span><div class="tgl">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-act="closed" data-v="${d}" aria-pressed="${c.closed.includes(d)}">${DAYS_L[d]}</button>`).join("")}</div></div></div>
@@ -481,7 +480,7 @@ function pushState() {
 }
 const b64u = (s) => { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, ch => ch.charCodeAt(0)); };
 async function swReg() { return navigator.serviceWorker.register("/sw.js", { scope: "/" }); }
-async function pushSync() {   // on start: keep this device's subscription linked to the signed-in usta
+async function pushSync() {   // on start: keep this device's subscription linked to the signed-in stilist
   try {
     if (!("serviceWorker" in navigator)) return;
     const reg = await swReg();
@@ -515,7 +514,7 @@ function pushCard(inAgenda) {
   if (inAgenda && (st === "on" || st === "unsupported" || st === "denied" || lsGet("push_hide") === "1" || (me && me.imp))) return "";
   const head = `<h2 style="margin:0">Telefon bildirimleri</h2>`;
   const body = st === "on" ? `<p class="soft" style="margin:6px 0 10px">Açık. Yeni randevu talebi ya da iptal gelince bu cihaza bildirim düşer.</p><div class="acts"><button class="btn light sm" data-act="pushTest">Deneme bildirimi gönder</button><button class="btn light sm" data-act="pushOff">Bu cihazda kapat</button></div>`
-    : st === "ios-install" ? `<p style="margin:6px 0 4px">iPhone'da bildirim için paneli ana ekrana ekle:</p><ol class="soft" style="margin:0 0 6px;padding-left:20px;line-height:1.6"><li>Safari'de alttaki <b>Paylaş</b> düğmesine bas (kare ve yukarı ok).</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li>Ana ekrandaki <b>Sırada Usta</b> simgesinden aç ve buradan bildirimleri aç.</li></ol>`
+    : st === "ios-install" ? `<p style="margin:6px 0 4px">iPhone'da bildirim için paneli ana ekrana ekle:</p><ol class="soft" style="margin:0 0 6px;padding-left:20px;line-height:1.6"><li>Safari'de alttaki <b>Paylaş</b> düğmesine bas (kare ve yukarı ok).</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li>Ana ekrandaki <b>NextUp Stilist</b> simgesinden aç ve buradan bildirimleri aç.</li></ol>`
     : st === "denied" ? `<p class="soft" style="margin:6px 0 0">Bu tarayıcıda bildirim izni kapalı. Telefonun ayarlarından bu site için bildirimlere izin ver, sonra sayfayı yenile.</p>`
     : st === "unsupported" ? `<p class="soft" style="margin:6px 0 0">Bu tarayıcı bildirim desteklemiyor. Android'de Chrome, iPhone'da Safari kullan.</p>`
     : `<p class="soft" style="margin:6px 0 10px">Yeni randevu talebi geldiğinde telefonuna bildirim düşsün.</p><div class="acts"><button class="btn sm" data-act="pushOn">Bildirimleri aç</button></div>`;
@@ -527,8 +526,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("mess
 async function openCard(username, renew) {
   try {
     const d = renew ? await call("/api/staff?action=card", { u: username }) : await call("/api/staff?action=card&u=" + encodeURIComponent(username));
-    if (!window.SiradaCard) return toast("Sayfa yükleniyor, tekrar dene.");
-    SiradaCard.show({ ...d, url: location.origin + "/usta?k=" + encodeURIComponent(d.token) }, { onRenew: me.imp ? null : () => openCard(username, true) });
+    if (!window.NextUpCard) return toast("Sayfa yükleniyor, tekrar dene.");
+    NextUpCard.show({ ...d, url: location.origin + "/panel?k=" + encodeURIComponent(d.token) }, { onRenew: me.imp ? null : () => openCard(username, true) });
     if (renew) toast("Yeni kart hazır, eski kart artık çalışmaz");
   } catch (x) { toast(x.message); }
 }
@@ -536,8 +535,8 @@ async function openCard(username, renew) {
 /* ---------- account ---------- */
 function vAccount() {
   const link = location.origin + "/" + shopSlug;
-  return `<div class="ph"><div><span class="lbl">${owner() ? "Dükkân sahibi" : "Usta"} · ${esc(shopSlug)}</span><h1>Hesabım</h1></div></div>
-    <div class="rows" style="max-width:520px"><div><span>Kullanıcı adı</span><span class="mono">${esc(me.username)}</span></div><div><span>Dükkân kodu</span><span class="mono">${esc(shopSlug)}</span></div></div>
+  return `<div class="ph"><div><span class="lbl">${owner() ? "Salon sahibi" : "Stilist"} · ${esc(shopSlug)}</span><h1>Hesabım</h1></div></div>
+    <div class="rows" style="max-width:520px"><div><span>Kullanıcı adı</span><span class="mono">${esc(me.username)}</span></div><div><span>Salon kodu</span><span class="mono">${esc(shopSlug)}</span></div></div>
     <div class="linkbox" style="margin-top:12px;max-width:520px"><span class="mono">${esc(link)}</span><button class="btn light sm" data-act="copy" data-v="${esc(link)}">Bağlantıyı kopyala</button></div>
     <div class="note" style="max-width:520px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Giriş kartım</b><br><span class="soft small">QR'lı kart: başka telefondan şifresiz girmek için okut.</span></span><button class="btn sm" data-act="card" data-u="${esc(me.username)}">Kartı göster</button></div>
     <div style="max-width:520px">${me.imp ? "" : pushCard(false)}</div>
@@ -559,13 +558,13 @@ document.addEventListener("click", async (e) => {
   switch (a) {
     case "forgot": renderAuth(null, true); break;
     case "backLogin": renderAuth(); break;
-    case "go": page = v; openId = null; editB = null; if (v !== "ayar") draft = null; if (v === "musteri") customers = null; if (v === "ustalar") team = null; render(true); window.scrollTo(0, 0); if (v === "ajanda") loadAgenda(true); break;
+    case "go": page = v; openId = null; editB = null; if (v !== "ayar") draft = null; if (v === "musteri") customers = null; if (v === "stilistler") team = null; render(true); window.scrollTo(0, 0); if (v === "ajanda") loadAgenda(true); break;
     case "day": date = v; openId = null; render(true); await loadAgenda(true); break;
     case "filter": filter = v; render(true); break;
     case "open": openId = openId === v ? null : v; cancelAsk = null; render(true); break;
     case "approve": { const m = (($("rm-" + id) || {}).value || reqMsg[id] || "").trim(); delete reqMsg[id]; await act("/api/staff?action=approve", { id, msg: m }, m ? "Onaylandı, notun müşteriye gitti" : "Onaylandı"); break; }
     case "rejAsk": { const i = $("rm-" + id); if (i) reqMsg[id] = i.value; rejectAsk = id; render(true); setTimeout(() => $("rm-" + id) && $("rm-" + id).focus(), 20); break; }
-    case "qrLogin": if (window.SiradaCard) SiradaCard.scan((k) => cardLogin(k)); else toast("Sayfa yükleniyor, tekrar dene."); break;
+    case "qrLogin": if (window.NextUpCard) NextUpCard.scan((k) => cardLogin(k)); else toast("Sayfa yükleniyor, tekrar dene."); break;
     case "showShop": { const u = $("lUser").value, p = $("lPass").value; renderAuth(null, false, true); $("lUser").value = u; $("lPass").value = p; $("lShop").focus(); break; }
     case "card": await openCard(el.dataset.u || me.username); break;
     case "pushOn": await pushEnable(); break;
@@ -590,16 +589,16 @@ document.addEventListener("click", async (e) => {
     case "addClose": editB = null; render(true); break;
     case "editB": editB = editB === v ? null : v; render(true); break;
     case "chair": try { await call("/api/admin?action=ownerChair", { on: v === "1" }); team = null; await loadAgenda(true); toast("Güncellendi"); } catch (x) { toast(x.message); } render(true); break;
-    case "resetPw": try { await call("/api/admin?action=login", { barberId: v, password: $("pw-" + v).value }); toast("Şifre değişti; yenisini ustaya ilet"); team = null; } catch (x) { toast(x.message); } render(true); break;
+    case "resetPw": try { await call("/api/admin?action=login", { barberId: v, password: $("pw-" + v).value }); toast("Şifre değişti; yenisini stiliste ilet"); team = null; } catch (x) { toast(x.message); } render(true); break;
     case "toggleLogin": try { await call("/api/admin?action=login", { barberId: v, disabled: el.dataset.d === "1" }); toast("Güncellendi"); team = null; } catch (x) { toast(x.message); } render(true); break;
     case "giveLogin": try { await call("/api/admin?action=login", { barberId: v, username: $("lu-" + v).value, password: $("lp-" + v).value }); toast("Giriş hesabı verildi"); team = null; } catch (x) { toast(x.message); } render(true); break;
     case "hideB": try { await call("/api/admin?action=barber", { barberId: v, active: el.dataset.d === "1" }); team = null; await loadAgenda(true); toast("Güncellendi"); } catch (x) { toast(x.message); } render(true); break;
-    case "delB": if (el.dataset.sure) { try { await call("/api/admin?action=removeBarber", { barberId: v }); editB = null; team = null; await loadAgenda(true); toast("Usta silindi"); } catch (x) { toast(x.message); } render(true); } else { el.dataset.sure = "1"; el.textContent = "Emin misin? Sil"; } break;
+    case "delB": if (el.dataset.sure) { try { await call("/api/admin?action=removeBarber", { barberId: v }); editB = null; team = null; await loadAgenda(true); toast("Stilist silindi"); } catch (x) { toast(x.message); } render(true); } else { el.dataset.sure = "1"; el.textContent = "Emin misin? Sil"; } break;
     case "closed": { const d = +v; draft.closed = draft.closed.includes(d) ? draft.closed.filter(x => x !== d) : [...draft.closed, d]; render(true); break; }
     case "addSvc": draft.services.push({ id: "s" + Date.now().toString(36), name: "Yeni hizmet", dur: 30, price: 0 }); render(true); break;
     case "delSvc": if (draft.services.length > 1) draft.services = draft.services.filter(s => s.id !== v); else toast("En az bir hizmet kalmalı"); render(true); break;
     case "resetCfg": draft = null; render(true); break;
-    case "saveCfg": try { const r = await call("/api/admin?action=config", { cfg: draft }); shopSlug = r.slug; lsSet("sirada_shop", shopSlug); draft = null; toast("Ayarlar kaydedildi"); await loadAgenda(true); } catch (x) { toast(x.message); } render(true); break;
+    case "saveCfg": try { const r = await call("/api/admin?action=config", { cfg: draft }); shopSlug = r.slug; lsSet("nextup_salon", shopSlug); draft = null; toast("Ayarlar kaydedildi"); await loadAgenda(true); } catch (x) { toast(x.message); } render(true); break;
     case "copy": try { await navigator.clipboard.writeText(v); toast("Kopyalandı"); } catch { prompt("Kopyala:", v); } break;
     case "logout": if (pushOn && !me.imp) { try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (sub) await call("/api/staff?action=pushOff", { endpoint: sub.endpoint }); } catch {} } pushOn = false;
       await call("/api/auth?action=logout", {}).catch(() => {}); me = null; A = null; renderAuth(); break;
@@ -624,7 +623,7 @@ document.addEventListener("submit", async (e) => {
   if (f.dataset.hf) { e.preventDefault(); const bid = f.dataset.hf; try { await call("/api/staff?action=schedule", readHours("h" + bid + "_", bid)); toast("Saatler kaydedildi"); team = null; await loadAgenda(true); } catch (x) { toast(x.message); } render(true); }
   if (f.dataset.rename) { e.preventDefault(); const bid = f.dataset.rename; try { await call("/api/admin?action=barber", { barberId: bid, name: $("bn-" + bid).value }); toast("Ad kaydedildi"); team = null; await loadAgenda(true); } catch (x) { toast(x.message); } render(true); }
   if (f.id === "addF") { e.preventDefault(); const login = $("aLogin").checked;
-    try { await call("/api/admin?action=addBarber", { name: $("aName").value, title: $("aTitle").value, step: +$("aStep").value, ...(login ? { username: $("aUser").value, password: $("aPass").value } : {}) }); toast("Usta eklendi"); editB = null; team = null; await loadAgenda(true); } catch (x) { toast(x.message); } render(true); }
+    try { await call("/api/admin?action=addBarber", { name: $("aName").value, title: $("aTitle").value, step: +$("aStep").value, ...(login ? { username: $("aUser").value, password: $("aPass").value } : {}) }); toast("Stilist eklendi"); editB = null; team = null; await loadAgenda(true); } catch (x) { toast(x.message); } render(true); }
   if (f.id === "pwF") { e.preventDefault(); try { await call("/api/auth?action=password", { old: $("pOld").value, password: $("pNew").value }); toast("Şifren değişti"); render(true); } catch (x) { toast(x.message); } }
   if (f.id === "nmF") { e.preventDefault(); try { const r = await call("/api/auth?action=name", { name: $("nName").value }); me = r.user; toast("Kaydedildi"); await loadAgenda(true); } catch (x) { toast(x.message); } render(true); }
 });
@@ -632,9 +631,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet &&
 
 async function boot2() { page = "ajanda"; date = null; A = null; range = null; render(true); pushSync(); await loadAgenda(true); }
 (async () => {
-  try { const r = await call("/api/auth?action=me"); me = r.user; if (r.shop) { shopSlug = r.shop.slug; lsSet("sirada_shop", shopSlug); } } catch { $("root").innerHTML = `<div class="auth"><div class="empty"><b>Bağlanılamadı.</b> Sayfayı yenile.</div></div>`; return; }
+  try { const r = await call("/api/auth?action=me"); me = r.user; if (r.shop) { shopSlug = r.shop.slug; lsSet("nextup_salon", shopSlug); } } catch { $("root").innerHTML = `<div class="auth"><div class="empty"><b>Bağlanılamadı.</b> Sayfayı yenile.</div></div>`; return; }
   const qk = new URLSearchParams(location.search).get("k");
-  if (qk) { history.replaceState(null, "", "/usta"); await cardLogin(qk); }
+  if (qk) { history.replaceState(null, "", "/panel"); await cardLogin(qk); }
   else if (!me) renderAuth(); else boot2();
   setInterval(() => { if (me && document.visibilityState === "visible" && page === "ajanda" && !sheet && !typing() && !openId && !rejectAsk) loadAgenda(true); }, 20000);
 })();
