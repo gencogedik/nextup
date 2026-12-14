@@ -1,15 +1,16 @@
 /* NextUp — shared look for the client page, the stylist panel and the admin panel.
    Square everything: no rounded corners. White stock, black ink, mono labels with wide tracking,
-   tight heavy headlines. Colour is used as coding, not decoration: pink = women, blue = men, orange = the next free slot.
+   tight heavy headlines. Colour is used as coding, not decoration: pink = women and what is next, light blue = men and secondary actions. No yellow or orange.
    Corner brackets (.frame) mark the one thing that matters on a screen. */
 :root {
   --paper: #f6f6f5; --card: #ffffff; --ink: #0b0b0b; --soft: #6b6b6b;
   --hair: #e2e2e2; --hair-2: #c9c9c9; --key: #ededed;
   --pink: #e9a9cf; --pink-ink: #a83f78;
   --blue: #80a5ec; --blue-ink: #2a5bcc;
-  --orange: #e9a35e; --orange-ink: #a5541a;
+  --sky: #a9ccf4; --sky-ink: #2a5bcc;
+  --orange: var(--sky); --orange-ink: var(--sky-ink);   /* old names */
   /* names kept for older markup */
-  --maun: var(--ink); --maun-2: #000; --karamel: var(--orange); --karamel-soft: #fbeedd;
+  --maun: var(--ink); --maun-2: #000; --karamel: var(--pink); --karamel-soft: #fbe6f1;
   --band: var(--ink); --on-band: #fff; --deep: var(--ink);
   --ok: #2b7a3e; --bad: #c0261c; --warn: #9a5b00; --scrim: rgba(11, 11, 11, .55);
   --serif: "Archivo", "Helvetica Neue", Arial, sans-serif;            /* headlines */
@@ -45,10 +46,22 @@ h2 { font-size: 1.85rem }
 .btn:active { transform: translateY(1px) }
 .btn.light { background: var(--key); color: var(--ink); box-shadow: inset 0 0 0 1px #dcdcdc, 0 2px 6px rgba(0, 0, 0, .06) }
 .btn.light:hover { background: #e4e4e4 }
-.btn.y { background: var(--orange); color: var(--ink) }
-.btn.y:hover { background: #df9346 }
+.btn.y { background: var(--sky); color: var(--ink) }
+.btn.y:hover { background: #95bdee }
 .btn.danger { background: var(--card); color: var(--bad); box-shadow: inset 0 0 0 1.5px currentColor }
 .btn.danger:hover { background: #fdf0ef }
+.btn { position: relative; overflow: visible }
+.btn::after { content: ""; position: absolute; inset: -5px; pointer-events: none; --c: var(--ink); --l: 9px; --w: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--w) no-repeat, linear-gradient(var(--c), var(--c)) left top / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--w) no-repeat, linear-gradient(var(--c), var(--c)) right top / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--w) no-repeat, linear-gradient(var(--c), var(--c)) left bottom / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--w) no-repeat, linear-gradient(var(--c), var(--c)) right bottom / var(--w) var(--l) no-repeat;
+  opacity: .9; transition: inset .12s ease-out }
+.btn:hover::after { inset: -7px }
+.btn.danger::after { --c: var(--bad) }
+.btn:disabled::after { opacity: .3 }
+.btn.sm::after { inset: -4px; --l: 7px }
 .btn.sm { min-height: 40px; padding: 0 14px; font-size: .78rem }
 .btn.full { width: 100% }
 .btn:disabled { opacity: .4; cursor: not-allowed; transform: none }
@@ -122,7 +135,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair) }
 .rows > div > :first-child { color: var(--soft) }
 .rows > div > :last-child { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums }
-.acts { display: flex; gap: 8px; flex-wrap: wrap }
+.acts { display: flex; gap: 20px 16px; flex-wrap: wrap }
 .acts > .btn { flex: 1 1 140px }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 16px; font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; transition: .2s cubic-bezier(.2, .8, .2, 1); z-index: 60; pointer-events: none; max-width: calc(100% - 32px); text-align: center }
@@ -131,3 +144,5 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .tag.bekliyor { background: var(--pink); color: var(--ink); box-shadow: none }
 .tag.geldi { color: var(--ok) } .tag.gelmedi { color: var(--warn) } .tag.iptal { color: var(--bad) } .tag.mut { color: var(--soft) }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+/* keep room for the corner marks wherever buttons sit side by side */
+html body *:has(> .btn + .btn), html body *:has(> .btn ~ .btn) { column-gap: 16px; row-gap: 20px }

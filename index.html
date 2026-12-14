@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light only">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css?v=sq1">
-<link rel="stylesheet" href="/assets/base.css?v=sq1">
+<link rel="stylesheet" href="/assets/base.css?v=sq3">
 <style>
 header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px 0; min-height: 64px }
 /* logo: a box with two chamfered corners */
@@ -24,10 +24,10 @@ header.top .right { display: flex; gap: 6px }
 .hero .where { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--mono); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft) }
 .hero .where a { color: var(--ink); text-decoration: none }
 
-/* the next free slot: orange rule on top, like a series marker */
-.nextfree { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; padding-top: 14px; border-top: 4px solid var(--orange) }
-.nextfree .k { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-ink) }
-.nextfree .v { font-family: var(--serif); font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -.05em; color: var(--orange-ink); grid-column: 1 }
+/* the next free slot: pink rule on top, like a series marker */
+.nextfree { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 14px; padding-top: 14px; border-top: 4px solid var(--pink) }
+.nextfree .k { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-ink) }
+.nextfree .v { font-family: var(--serif); font-weight: 800; font-size: 2.6rem; line-height: .95; letter-spacing: -.05em; grid-column: 1 }
 .nextfree .btn { grid-column: 2; grid-row: 1 / span 2 }
 
 section.step { padding-block: 34px 0; display: grid; gap: 12px }
@@ -44,7 +44,7 @@ section.step > .h .sub { font-family: var(--mono); font-size: .76rem; letter-spa
 
 /* services: a price list */
 .svcs { display: grid; border-top: 1px solid var(--ink) }
-.svc { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 18px; align-items: baseline; text-align: left; padding: 14px 4px; border-bottom: 1px solid var(--hair) }
+.svc { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: baseline; text-align: left; padding: 14px 4px; border-bottom: 1px solid var(--hair) }
 .svc b { font-weight: 700; font-size: 1.08rem; letter-spacing: -.01em }
 .svc .d { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft) }
 .svc .p { font-family: var(--mono); font-weight: 500; min-width: 5.5em; text-align: right }
@@ -67,7 +67,7 @@ section.step > .h .sub { font-family: var(--mono); font-size: .76rem; letter-spa
 .nextbar:not(.on) { visibility: hidden; transition: transform .2s, visibility 0s .2s }
 .nextbar.on { transform: none }
 .nextbar button { width: 100%; max-width: 792px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 16px; text-align: left; padding: 14px 16px; color: #fff }
-.nextbar .t { font-family: var(--serif); font-weight: 800; font-size: 2.4rem; line-height: .9; letter-spacing: -.05em; color: var(--orange) }
+.nextbar .t { font-family: var(--serif); font-weight: 800; font-size: 2.4rem; line-height: .9; letter-spacing: -.05em; color: var(--pink) }
 .nextbar .w { display: grid; line-height: 1.3; min-width: 0 }
 .nextbar .w span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .nextbar .w span + span { color: #bdbdbd; font-size: .9rem }
@@ -75,15 +75,15 @@ section.step > .h .sub { font-family: var(--mono); font-size: .76rem; letter-spa
 body.barred { padding-bottom: 120px }
 
 /* after booking: the time, framed */
-.done { padding-block: 26px 0; display: grid; gap: 14px }
+.done { padding-block: 26px 0; display: grid; gap: 20px }
 .big { display: grid; gap: 4px }
 .big .t { font-family: var(--serif); font-weight: 800; font-size: clamp(5.5rem, 30vw, 9rem); line-height: .85; letter-spacing: -.06em; font-variant-numeric: tabular-nums }
 .big .t.off { color: var(--hair-2); text-decoration: line-through; text-decoration-thickness: 6px }
 .big .d { font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em }
 .big .s { color: var(--soft) }
-.big .count { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-ink) }
+.big .count { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sky-ink) }
 .state { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair) }
-.state .dot { width: 10px; height: 10px; margin-top: 7px; flex: none; background: var(--orange) }
+.state .dot { width: 10px; height: 10px; margin-top: 7px; flex: none; background: var(--pink) }
 .state.ok .dot { background: var(--ok) } .state.bad .dot { background: var(--bad) }
 .umsg { padding: 14px 16px; background: var(--card); border-top: 4px solid var(--pink) }
 .umsg p { margin: 2px 0 0; font-size: 1.05rem; font-weight: 500 }
@@ -227,7 +227,7 @@ function render() {
   ${opens.length ? `<div class="state" style="margin-top:14px"><span class="dot"></span><span>Açık randevun var: ${opens.map(o => `<b>${esc(dayLong(o.date))} ${esc(o.time)}</b>`).join(", ")}. Yeni bir saat için önce onu iptal et. <button class="link" data-act="mine">Randevularım</button></span></div>` : ""}
   <section class="step"><div class="h"><span class="lbl">01 // Hizmet</span><h2>Ne yaptıracaksın?</h2></div>
     ${g ? `<div class="seg" role="group" aria-label="Kimin için">${["kadin", "erkek"].map(k => `<button data-act="grp" data-v="${k}" aria-pressed="${sel.grp === k}">${S.cfg.services.filter(x => x.grp === k).length} hizmet<b>${k === "kadin" ? "Kadın" : "Erkek"}</b></button>`).join("")}</div>` : ""}
-    <div class="svcs">${list.map(x => `<button class="svc" data-act="svc" data-v="${x.id}" aria-pressed="${sel.service === x.id}"><b>${esc(x.name)}</b><span class="d">${durText(x.dur)}</span><span class="p">${tl(x.price)}</span></button>`).join("")}</div></section>
+    <div class="svcs">${list.map(x => `<button class="svc" data-act="svc" data-v="${x.id}" aria-pressed="${sel.service === x.id}"><b>${esc(x.name)}</b><span class="d">${durText(x.dur)}</span></button>`).join("")}</div></section>
   ${c.barbers.length > 1 ? `<section class="step"><div class="h"><span class="lbl">02 // Stilist</span><h2>Kiminle?</h2></div>
     <div class="barbers">
       <button class="bcard" data-act="barber" data-v="any" aria-pressed="${sel.barber === "any"}"><b>Fark etmez</b><span class="s">İlk boş olan</span><span class="nx">${fast && sel.barber === "any" ? fmt(fast.m) : ""}</span></button>
@@ -246,7 +246,7 @@ function bar0() { $("nextbar").classList.remove("on"); document.body.classList.r
 function renderBar() {
   const nb = $("nextbar"), s = svc(sel.service);
   if (sel.m == null || !s || sheet) return bar0();
-  nb.innerHTML = `<button data-act="go"><span class="t">${fmt(sel.m)}</span><span class="w"><span>${esc(dayLong(sel.date))}</span><span>${esc(s.name)}, ${tl(s.price)}</span></span><span class="go">Devam et</span></button>`;
+  nb.innerHTML = `<button data-act="go"><span class="t">${fmt(sel.m)}</span><span class="w"><span>${esc(dayLong(sel.date))}</span><span>${esc(s.name)}, ${durText(s.dur)}</span></span><span class="go">Devam et</span></button>`;
   nb.classList.add("on"); document.body.classList.add("barred");
 }
 function pickBarber(d, m, dur) { const busy = busyOf(); const list = sel.barber === "any" ? S.cfg.barbers : [bar(sel.barber)]; return list.find(b => barberTimes(b, d, dur, busy).some(t => t.m === m && t.ok)) || null; }
@@ -257,7 +257,7 @@ function renderSheet() {
   const s = svc(sel.service), me = store.get("who", {}), b = pickBarber(sheet.d, sheet.m, s.dur);
   w.innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
     <div><h2 id="sh">${fmt(sheet.m)}</h2><span class="soft">${esc(dayLong(sheet.d))}, ${until(sheet.d, fmt(sheet.m))}</span></div>
-    <div class="rows"><div><span>${esc(s.name)}</span><span>${tl(s.price)}</span></div>${S.cfg.barbers.length > 1 ? `<div><span>Stilist</span><span>${b ? esc(b.name) : "—"}</span></div>` : ""}
+    <div class="rows"><div><span>Hizmet</span><span>${esc(s.name)}</span></div>${S.cfg.barbers.length > 1 ? `<div><span>Stilist</span><span>${b ? esc(b.name) : "—"}</span></div>` : ""}
       <div><span>Süre</span><span>${fmt(sheet.m)}–${fmt(sheet.m + s.dur)}</span></div></div>
     <form id="f" class="grid2" novalidate>
       <label class="fld" for="fn"><span>Adın</span><input id="fn" autocomplete="name" value="${esc(sheet.name ?? me.name ?? "")}" placeholder="Ad soyad"></label>
@@ -286,7 +286,7 @@ async function confirmBook() {
 const manageUrl = (id, k) => location.origin + "/" + SLUG + "?r=" + encodeURIComponent(id) + "&k=" + encodeURIComponent(k);
 function stateBox(b) {
   const [txt, cls] = STAT[b.status] || ["", ""], n = esc(b.barberName || who());
-  const exp = b.status === "talep" ? `${n} onaylayınca burada görünecek.` : b.status === "onayli" ? "Görüşmek üzere. Ödemeyi salonda yaparsın." :
+  const exp = b.status === "talep" ? `${n} onaylayınca burada görünecek.` : b.status === "onayli" ? "Görüşmek üzere." :
     b.status === "red" ? `${n} bu saati alamadı. Başka bir saat seç.` : b.status === "iptal" ? (b.closedBy && b.closedBy.startsWith("dukkan") ? `${n} randevuyu iptal etti.` : "Randevuyu iptal ettin.") : "";
   const msg = b.shopMsg ? `<div class="umsg"><span class="soft small">${n} yazdı</span><p>${esc(b.shopMsg)}</p></div>` : "";
   return `<div class="state ${cls}"><span class="dot"></span><span><b>${txt}.</b> ${exp}</span></div>${msg}`;
@@ -294,7 +294,7 @@ function stateBox(b) {
 function bigTime(b) {
   const live = b.status === "talep" || b.status === "onayli";
   return `<div class="big frame"><span class="t ${live ? "" : "off"}">${esc(b.time)}</span><span class="d">${esc(dayLong(b.date))}</span>
-    <span class="s">${esc(b.serviceName)}${S && S.cfg.barbers.length > 1 ? ", " + esc(b.barberName) : ""}, ${tl(b.price)}</span>${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
+    <span class="s">${esc(b.serviceName)}${S && S.cfg.barbers.length > 1 ? ", " + esc(b.barberName) : ""}</span>${live ? `<span class="count" data-until="${b.date} ${b.time}">${until(b.date, b.time)}</span>` : ""}
     ${b.note ? `<span class="soft small">Notun: ${esc(b.note)}</span>` : ""}</div>`;
 }
 function renderDone() {

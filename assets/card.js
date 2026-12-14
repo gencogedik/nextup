@@ -10,7 +10,7 @@
 .sc-ov img{max-width:min(420px,100%);max-height:calc(100dvh - 150px);border-radius:0;box-shadow:0 18px 50px rgba(0,0,0,.45);background:#f6f6f5}
 .sc-ov .sc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .sc-ov .sc-acts button{letter-spacing:.12em;text-transform:uppercase;font:500 .8rem/1 "JetBrains Mono",system-ui,sans-serif;border:0;border-radius:0;padding:12px 16px;background:#f6f6f5;color:#0b0b0b;cursor:pointer}
-.sc-ov .sc-acts button.y{background:#e9a35e;color:#0b0b0b}
+.sc-ov .sc-acts button.y{background:#a9ccf4;color:#0b0b0b}
 .sc-ov .sc-acts button.ghost{background:transparent;color:#f6f6f5;box-shadow:inset 0 0 0 1.5px rgba(244,246,245,.5)}
 .sc-ov .sc-note{color:#f6f6f5;font:500 .9rem/1.4 "Archivo",system-ui,sans-serif;text-align:center;max-width:420px;opacity:.85}
 .sc-full{position:fixed;inset:0;z-index:210;background:#f6f6f5;display:flex;align-items:center;justify-content:center}
@@ -20,7 +20,6 @@
 .sc-cam .sc-frame{position:absolute;inset:18%;border:3px solid #e9a9cf;border-radius:0;box-shadow:0 0 0 999px rgba(0,0,0,.35)}`;
   function style() { if (document.getElementById("sc-css")) return; const s = document.createElement("style"); s.id = "sc-css"; s.textContent = css; document.head.appendChild(s); }
 
-  const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#6b1d2c"/><path d="M10.5 22V10l11 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 22V10" fill="none" stroke="#d79a5b" stroke-width="3.2" stroke-linecap="round"/></svg>';
   const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   function wrap(ctx, text, maxW) { const words = String(text).split(/\s+/), lines = []; let cur = ""; for (const w of words) { const t = cur ? cur + " " + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
   function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
