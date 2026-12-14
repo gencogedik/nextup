@@ -49,7 +49,7 @@ async function memCmd(c) {
   }
 }
 export async function redis(...cmd) {
-  if (!hasDb) return memCmd(cmd);
+  if (!hasDb) { if (process.env.VERCEL) { const e = new Error("no-db"); e.noDb = true; throw e; } return memCmd(cmd); }
   if (useTcp) {
     const c = await tcp();
     const r = await c.sendCommand(cmd.map(String));
@@ -82,7 +82,7 @@ export async function rateLimit(key, max, sec) { const n = await redis("INCR", "
 export const rid = (n = 10) => crypto.randomBytes(n).toString("base64url").replace(/[-_]/g, "x");
 export const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("base64url");
 export const clip = (s, n) => String(s ?? "").trim().slice(0, n);
-export function handle(fn) { return async (req, res) => { try { await fn(req, res); } catch (e) { console.error(e); if (!res.writableEnded) fail(res, 500, "Sunucu hatası. Biraz sonra tekrar dene."); } }; }
+export function handle(fn) { return async (req, res) => { try { await fn(req, res); } catch (e) { console.error(e); if (e.noDb && !res.writableEnded) return fail(res, 503, "Veritabanı bağlı değil. Vercel'de Storage'dan Redis ekleyip Redeploy yap."); if (!res.writableEnded) fail(res, 500, "Sunucu hatası. Biraz sonra tekrar dene."); } }; }
 
 /* ================= time (Türkiye: UTC+3, no DST) ================= */
 const TR = 3 * 3600e3;
